@@ -1,0 +1,43 @@
+export interface SoftwareInventoryReturnView {
+  softwareTranId: number;
+  id: number;
+  selected: boolean | false;
+  softwareModelId: number;
+  softwareName: string;
+  version: string;
+  cost: string;
+  invoiceNumber: string;
+  oasCode: string;
+  vendorName: string;
+  connectionType: string;
+  fromDate: string | null;       // ISO string from backend
+  expiryDate: string | null;
+  isAssigned: boolean;
+  lastUserId: number | null;
+  workdayId: string;
+  employeeCode: string;
+  lastAssignedUser: string;
+  email: string;
+  designationId: number | null;
+  hrPosition: string;
+  contactNumber: string;
+  allocatedDate: string | null;
+  usersoftwareTransId: number | null;
+  previouslyUserId: number | null;
+  statusId: number | null;
+  status: string;
+  previouslyUser: string;
+  returnedDate: string | null;
+  returnedToUserId: number | null;
+  returnedToUser: string;
+  conditionId: number | null;
+  departmentId: number | null;
+  department: string;
+  organizationId: number | null;
+  organization: string;
+  branch: string;
+  location: string;
+  isActive: boolean;
+  returnDate?: string;
+  remark?: string;
+}

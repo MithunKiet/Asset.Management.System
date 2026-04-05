@@ -1,0 +1,71 @@
+// .vanta-bg {
+//   position: relative;
+//   width: 100%;
+//   height: 100vh;
+//   overflow: hidden;
+//   background: transparent !important; /* let Vanta's backgroundColor show */
+// }
+// .vanta-bg > canvas {
+//   position: absolute !important;
+//   inset: 0;
+//   z-index: 0;
+//   pointer-events: none;
+// }
+
+// .login-container {
+//   position: relative;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   background: rgba(255, 255, 255, 0.9);
+//   padding: 3rem 4rem;
+//   border-radius: 20px;
+//   box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+//   width: 400px;
+//   max-width: 90%;
+// }
+/* --- Background polish: subtle gradient veil for contrast --- */
+.vanta-bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.vanta-bg>canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0}
+.vanta-bg::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 60% at 50% 30%,rgba(255,255,255,.18) 0%,rgba(255,255,255,.06) 40%,rgba(0,0,0,.12) 100%);pointer-events:none}
+
+/* 50/50 split */
+.login-wrapper{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+
+/* left: brand pane */
+.login-left{display:flex;align-items:center;justify-content:center;padding:4vw;}
+.login-left img{width:min(113%,652);max-width:652;filter:drop-shadow(0 10px 25px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* right: form pane */
+.login-right{display:flex;align-items:center;justify-content:center;padding:4vw}
+.login-container{width:min(440px,92vw);padding:40px;border-radius:24px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(130%);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(5,31,60,.25),0 0 0 1px rgba(255,255,255,.15) inset}
+
+/* headings */
+.text-center.mb-11 h3{margin-bottom:.25rem;letter-spacing:.3px;font-weight:700;color:#fff}
+.text-center.mb-11 h1{font-weight:800;background:linear-gradient(180deg,#fff 0%,#a2d1ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(0,114,255,.18))}
+
+/* inputs */
+.form-label{color:#0a2a47;font-weight:700;letter-spacing:.2px}
+.form-control{height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.65)!important;color:#0a2a47;box-shadow:inset 0 1px 3px rgba(9,37,64,.12);transition:all .2s}
+.form-control::placeholder{color:rgba(10,42,71,.55)}
+.form-control:focus{border-color:rgba(0,138,255,.55);outline:none;box-shadow:0 0 0 4px rgba(0,153,255,.2), inset 0 1px 3px rgba(9,37,64,.12);background:rgba(255,255,255,.85)!important}
+.form-control.is-valid{border-color:rgba(0,200,120,.6)}
+.form-control.is-invalid{border-color:rgba(255,77,79,.8);box-shadow:0 0 0 3px rgba(255,77,79,.18)}
+.fv-plugins-message-container span[role="alert"]{display:block;margin-top:6px;font-size:.85rem;color:#b00020}
+
+/* link + button */
+a.link-primary{color:#0561ff!important;text-decoration:none;position:relative}
+a.link-primary::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:linear-gradient(90deg,rgba(5,97,255,.6),rgba(0,220,255,.6));transform:scaleX(0);transform-origin:left;transition:transform .25s}
+a.link-primary:hover::after{transform:scaleX(1)}
+.btn-primary{--btnGrad1:#5ac8fa;--btnGrad2:#2e8fff;border:0;height:50px;border-radius:14px;font-weight:700;letter-spacing:.3px;background-image:linear-gradient(135deg,var(--btnGrad1),var(--btnGrad2));color:#fff;box-shadow:0 10px 20px rgba(6,42,85,.28),0 0 0 1px rgba(255,255,255,.25) inset;transition:transform .05s,box-shadow .2s,filter .2s}
+.btn-primary:hover{filter:brightness(1.05);box-shadow:0 14px 26px rgba(6,42,85,.34),0 0 0 1px rgba(255,255,255,.25) inset}
+.btn-primary:active{transform:translateY(1px)}
+.btn-primary:disabled{filter:grayscale(.15) brightness(.95) opacity(.85);cursor:not-allowed}
+
+/* stack on small screens */
+@media (max-width: 900px){
+  .login-wrapper{grid-template-columns:1fr}
+  .login-left{display:none}
+  .login-right{padding:6vw}
+}

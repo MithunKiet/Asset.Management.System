@@ -1,0 +1,60 @@
+<div class="row g-6 g-xl-8">
+    <!-- Begin::New Requests -->
+    <div class="col">
+        <div class="card card-xl-stretch mb-xl-8">
+            <div class="card-header bg-light-info">
+                <div class="card-title d-flex justify-content-between align-items-center w-100">
+                    <div class="flex-column">
+                        <span class="card-label fw-bolder fs-6 mb-1">{{title}}</span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="card-body py-0">
+                <div class="enterprise-table-container">
+                    <div class="table-responsive">
+                        <table class="enterprise-data-table">
+                            <!-- Table Header (Sticky) -->
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Asset</th>
+                                    <th class="text-center">Planned</th>
+                                    <th class="text-center">Balance</th>
+                                    <th class="text-center">Allocated</th>
+                                </tr>
+                            </thead>
+
+                            <!-- Table Body -->
+                            <tbody>
+                                <!-- Data Rows -->
+                                <tr *ngFor="let item of summaryYearlyList" class="row-hover">
+                                    <td class="fw-semibold">{{ item.assetName }}</td>
+
+                                    <td class="text-center text-primary fw-bold">
+                                        {{ item.plannedQty }}
+                                    </td>
+
+                                    <td class="text-center text-warning fw-bold">
+                                        {{ item.balanceQty }}
+                                    </td>
+
+                                    <td class="text-center text-success fw-bold">
+                                        {{ item.allocatedQty }}
+                                    </td>
+                                </tr>
+
+                                <!-- No Data State -->
+                                <tr *ngIf="summaryYearlyList.length === 0">
+                                    <td colspan="5" class="text-center py-4 text-muted fs-6">
+                                        <i class="bi bi-inbox text-secondary fs-3"></i>
+                                        <div>No data available</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

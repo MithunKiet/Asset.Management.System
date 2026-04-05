@@ -1,0 +1,141 @@
+<div class="row g-6 g-xl-8">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+      <div class="card card-xl-stretch mb-xl-8">
+        <!-- begin::Header -->
+  
+        <div class="card-header border-0 pt-5">
+          <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bolder fs-3 mb-1">States</span>
+            <!-- <span class="text-muted mt-1 fw-bold fs-7">Over 500 members</span> -->
+          </h3>
+          <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+            title="Click to add a state">
+            <a class="btn btn-sm btn-light-primary" (click)="openStateModal()">
+              <app-keenicon name="plus" class="fs-3"></app-keenicon>
+              Add State
+            </a>
+  
+  
+          </div>
+        </div>
+        <!-- end::Header -->
+        <!-- begin::Body -->
+        <div class="card-body py-3">
+          <!-- begin::Table container -->
+          <div class="table-responsive">
+            <!-- begin::Table -->
+            <table class="table table-row-dashed table-row-gray-400 align-middle">
+              <!-- begin::Table head -->
+              <thead>
+                <tr class="fw-bolder text-muted">
+                  <th class="w-25px">
+                    Sr.No.
+                  </th>
+                  <th class="min-w-50px"></th>
+                  <th class="min-w-110px">Code</th>
+                  <th class="min-w-350px">Name</th>
+                  
+                  <th class="min-w-100px">createdDate</th>
+                  <th class="min-w-75px">Satus</th>
+  
+                </tr>
+              </thead>
+              <!-- end::Table head -->
+              <!-- begin::Table body -->
+              <tbody>
+                 
+                <tr *ngFor="let state of states; let i = index">
+                  <td>{{ i+1 }}</td>
+                  <td>
+                    <a class="btn btn-icon cursor-pointer" (click)="openStateUpdateModal(state)">
+                      <i class="bi bi-pencil-square text-info fs-4"></i>
+                    </a>
+                    <a class="btn btn-icon cursor-pointer" (click)="deleteState(state.id)">
+                      <i class="bi bi-trash text-danger fs-4" ></i>
+                    </a>
+                  </td>
+                  <td>{{ state.code }}</td>
+                  <td>{{ state.name }}</td>
+                  <td>{{ state.createdDate | date: 'dd-MM-yyyy' }}</td>
+                  <td>
+                    <div class="form-check form-check-custom form-check-solid form-check-success form-switch">
+                      <input type="checkbox" name="model.app.sidebar.default.minimize.desktop.enabled"
+                        class="form-check-input ng-valid ng-dirty ng-touched" [checked]="state.isActive" (change)="changeStateStatus(state.id)"/>
+                    </div>
+                  </td>
+                   
+                </tr>
+              </tbody>
+              <!-- end::Table body -->
+            </table>
+            <!-- end::Table -->
+          </div>
+          <!-- end::Table container -->
+        </div>
+        <!-- begin::Body -->
+  
+      </div>
+    </div>
+    <!-- end::Col -->
+  
+  
+    <!-- end::Col -->
+  </div>
+  <!-- end::Row -->
+  
+  <app-modal #modalState [modalConfig]="stateModalConfig">
+    <!-- <form (ngSubmit)="addRegion()"> -->
+    <div class="row">
+      <div class="col">
+        <div class="fv-row mb-7">
+          <label class="required fw-semibold fs-6 mb-2">State Code</label>
+          <input type="text" class="form-control form-control" name="State" [(ngModel)]="newState.code"
+          #stateCode="ngModel"  placeholder="State Code" required minlength="4" />
+          <div *ngIf="stateCode.invalid && stateCode.touched" class="text-danger">
+            <div *ngIf="stateCode.errors?.required">State Code is required.</div>
+            <div *ngIf="stateCode.errors?.minlength">State Code must be at least 2 characters long.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="fv-row mb-7">
+          <label class="required fw-semibold fs-6 mb-2">State Name</label>
+          <input type="text" class="form-control form-control" name="State" [(ngModel)]="newState.name"
+          #stateName="ngModel" placeholder="State Name" required minlength="4" />
+          <div *ngIf="stateName.invalid && stateName.touched" class="text-danger">
+            <div *ngIf="stateName.errors?.required">State Name is required.</div>
+            <div *ngIf="stateName.errors?.minlength">State Name must be at least 2 characters long.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <button type="submit" [disabled]="isLoading">Add State</button> -->
+    <!-- </form> -->
+  </app-modal>
+  
+  
+  <app-modal #modalUpdateState [modalConfig]="stateUpdateModalConfig">
+    <!-- <form (ngSubmit)="addRegion()"> -->
+    <div class="row">
+      <div class="col">
+        <div class="fv-row mb-7">
+          <label class="required fw-semibold fs-6 mb-2">State Code</label>
+          <input type="text" class="form-control form-control" name="State" [(ngModel)]="newState.code"
+            placeholder="State Code" required minlength="4" />
+        </div>
+      </div>
+      <div class="col">
+        <div class="fv-row mb-7">
+          <label class="required fw-semibold fs-6 mb-2">State Name</label>
+          <input type="text" class="form-control form-control" name="State" [(ngModel)]="newState.name"
+            placeholder="State Name" required minlength="4" />
+        </div>
+      </div>
+    </div>
+    <!-- <button type="submit" [disabled]="isLoading">Add State</button> -->
+    <!-- </form> -->
+  </app-modal>
+ 
+  
+ 

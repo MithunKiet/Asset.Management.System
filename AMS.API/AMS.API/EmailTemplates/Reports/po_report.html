@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Haier Purchase Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            font-size: 14px;
+            color: #000;
+        }
+
+        .po-info {
+            text-align: right;
+        }
+
+        .oas-code {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 20px;
+            color: #003366;
+            margin-top: 10px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        table.details td {
+            padding: 4px 0;
+            vertical-align: top;
+        }
+
+        .ckeditor-content {
+            margin-top: 10px;
+        }
+
+        .row-flex {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .block {
+            width: 48%;
+        }
+
+        .terms, .scope {
+            margin-top: 20px;
+        }
+
+            .terms ul, .scope ul {
+                padding-left: 20px;
+            }
+
+        .signatures {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer {
+            font-size: 10px;
+            text-align: center;
+            color: #555;
+            font-family: Arial;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+            margin-top: 40px;
+        }
+
+        /*.po-info-block {
+            text-align: left;
+            float: right;
+            margin-bottom: 10px;
+        }
+
+            .po-info-block table {
+                font-size: 14px;
+            }
+
+            .po-info-block td {
+                padding: 2px 4px;
+            }
+*/
+        table.details td {
+            padding: 4px 0;
+            vertical-align: top;
+            word-wrap: break-word;
+            word-break: break-word;
+            max-width: 300px;
+            white-space: normal;
+        }
+
+        .po-info-block {
+            float: right;
+            margin-bottom: 10px;
+        }
+
+            .po-info-block table {
+                font-size: 14px;
+                border-collapse: collapse;
+            }
+
+            .po-info-block td {
+                padding: 2px 8px;
+                vertical-align: top;
+                white-space: nowrap;
+            }
+
+
+    </style>
+</head>
+<body>
+
+
+
+    <!--<div class="oas-code">
+        <strong>OAS Code:</strong>
+    </div>-->
+
+    <h2>Purchase Order</h2>
+    <div class="po-info-block">
+        <table>
+            <tr>
+                <td><strong>PO NO:</strong></td>
+                <td><strong>{{PONumber}}</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Date:</strong></td>
+                <td><strong>{{PODate}}</strong></td>
+            </tr>
+            {{OASCodeRow}}
+        </table>
+    </div>
+    <div class="section">
+        <table class="details">
+            <tr><td><strong>To,<br />{{VendorName}}<br />{{VendorAddress}}<br />Email ID: {{VendorEmail}}<br />{{VendorPerson}}, Ph: {{Vendorphone}}</strong></td></tr>
+            
+           
+        </table>
+    </div>
+
+    {{Subject}}
+
+    <div class="ckeditor-content">
+        {{Ckeditor}}
+    </div>
+
+    <div class="section">
+        <br />
+        {{Detail}}
+    </div>
+
+    <div class="row-flex">
+        <div class="block">
+            {{BillingAddress}}
+        </div>
+        <div class="block">
+            {{ShippingAddress}}
+        </div>
+    </div>
+
+    {{ScopeOfWork}}
+
+
+    <div class="terms">
+        <strong>Terms & Conditions:</strong>
+        {{TermAndConditions}}
+    </div>
+
+    <div class="signatures">
+        <div>
+            For Haier Appliances (India) P. Ltd.<br><br><br>
+            <br>
+            Authorized Sign
+        </div>
+        <div>
+            For {{VendorName}}<br><br><br>
+            <br>
+            Authorized Sign
+        </div>
+    </div>
+
+
+
+</body>
+</html>

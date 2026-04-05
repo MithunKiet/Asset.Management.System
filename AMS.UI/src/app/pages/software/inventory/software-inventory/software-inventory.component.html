@@ -1,0 +1,357 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Software License Inventory</span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a model">
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openCreateSWInventory()">
+                            Add
+                        </a>
+
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadSoftwareInventoryExcel()">
+                            <i class="bi bi-download text-info fs-7"></i>
+                            Export
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (cellClicked)="onCellClicked($event)" (gridReady)="onGridReady($event)"
+                        style="width: 100%; height: 480px" [rowHeight]="rowHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+
+
+<app-modal #modalNewSoftwareInventory [modalConfig]="createLicenceInventoryModalConfig">
+    <div class="row">
+        <!-- ===== Software Information ===== -->
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="softwareModelId" class="required fw-semibold fs-6 mb-1">Software</label>
+                <div class="input-group">
+                    <select [disabled]="isEditMode" id="softwareModelId" class="form-select form-select-sm"
+                        [(ngModel)]="swinventoryRequest.softwareModelId" [ngModelOptions]="{standalone: true}">
+                        <option value="0">Select Software Name</option>
+                        <option *ngFor="let swmaster of softwareMasters" [value]="swmaster.id">
+                            {{ swmaster.softwareName }}-[{{ swmaster.version }}]
+                        </option>
+                    </select>
+                    <a class="btn btn-sm btn-light-primary" (click)="openNewSoftwareMaster()">
+                        <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="softwareTypeId" class="required fw-semibold fs-6 mb-1">Software Type</label>
+                <div class="input-group">
+                    <select id="softwareTypeId" class="form-select form-select-sm" disabled="false"
+                        [disabled]="!isEditMode_softwaretype" [(ngModel)]="swinventoryRequest.softwareTypeId"
+                        name="softwareTypeId" required>
+                        <option [ngValue]="null" disabled>Select Software type</option>
+                        <option *ngFor="let t of softwareTypes" [ngValue]="t.id">{{ t.label }}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="aboutSoftware" class="required fw-semibold fs-6 mb-1">About Software</label>
+                <input type="text" id="aboutSoftware" class="form-control form-control-sm" name="aboutSoftware"
+                    [(ngModel)]="swinventoryRequest.aboutSoftware" placeholder="Enter About Software" />
+            </div>
+        </div>
+
+
+        <!-- ===== License Details ===== -->
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="licenceTypeId" class="required fw-semibold fs-6 mb-1">Licence Type</label>
+                <div class="input-group">
+                    <select id="licenceTypeId" class="form-select form-select-sm"
+                        [(ngModel)]="swinventoryRequest.licenceTypeId" name="licenceTypeId" required>
+                        <option [ngValue]="null" disabled>Select licence type</option>
+                        <option *ngFor="let t of licenceTypes" [ngValue]="t.id">{{ t.label }}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="licensekey" class="required fw-semibold fs-6 mb-1">License Key</label>
+                <input type="text" id="licensekey" class="form-control form-control-sm" name="licenseKey"
+                    [(ngModel)]="swinventoryRequest.licenseKey" placeholder="Enter License Key" />
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="quantity" class="required fw-semibold fs-6 mb-1">Quantity</label>
+                <input type="number" id="quantity" [disabled]="isEditMode" class="form-control form-control-sm text-end"
+                    (keypress)="restrictNumericInput($event)" name="quantity" [(ngModel)]="swinventoryRequest.quantity"
+                    placeholder="Enter Quantity" />
+            </div>
+        </div>
+
+
+        <!-- ===== Dates & Term ===== -->
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label class="required fw-semibold fs-6 mb-1">From Date</label>
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput [matDatepicker]="fromDatePicker" disabled="true"
+                        [(ngModel)]="swinventoryRequest.fromDate">
+                    <mat-datepicker-toggle matIconSuffix [for]="fromDatePicker"
+                        [disabled]="isEditMode"></mat-datepicker-toggle>
+                    <mat-datepicker #fromDatePicker disabled="false"></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label class="required fw-semibold fs-6 mb-1">To Date (Expiry Date)</label>
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput [matDatepicker]="toDatePicker" disabled="true"
+                        [(ngModel)]="swinventoryRequest.toDate">
+                    <mat-datepicker-toggle matIconSuffix [for]="toDatePicker"
+                        [disabled]="isEditMode"></mat-datepicker-toggle>
+                    <mat-datepicker #toDatePicker disabled="false"></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label class="required fw-semibold fs-6 mb-1">Renewal Date</label>
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput [matDatepicker]="renewalDatePicker" disabled="true"
+                        [(ngModel)]="swinventoryRequest.renewalDate" [disabled]="!isEditMode">
+                    <mat-datepicker-toggle matIconSuffix [for]="renewalDatePicker"
+                        [disabled]="!isEditMode"></mat-datepicker-toggle>
+                    <mat-datepicker #renewalDatePicker disabled="false"></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </div>
+
+
+        <!-- ===== Procurement & Vendor ===== -->
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="vendorId" class="fw-semibold fs-6 mb-1">Vendor Name</label>
+                <div class="input-group">
+                    <select id="vendorId" class="form-select form-select-sm" [(ngModel)]="swinventoryRequest.vendorId">
+                        <option value="0">Select Vendor</option>
+                        <option *ngFor="let ven of vendorMaster" [value]="ven.id">
+                            {{ ven.name }}-[{{ ven.sapCode }}]
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="cost" class="fw-semibold fs-6 mb-1">Purchase Cost</label>
+                <input type="number" id="cost" class="form-control form-control-sm text-end" name="cost"
+                    [(ngModel)]="swinventoryRequest.cost" placeholder="Enter Purchase Cost" />
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="invoicenumber" class="fw-semibold fs-6 mb-1">Invoice No.</label>
+                <input type="text" id="invoicenumber" class="form-control form-control-sm" name="invoiceno"
+                    [(ngModel)]="swinventoryRequest.invoiceNumber" placeholder="Enter invoice number" />
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label class="required fw-semibold fs-6 mb-1">Invoice Date</label>
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput [matDatepicker]="invoicePicker" disabled="true"
+                        [(ngModel)]="swinventoryRequest.invoiceDate">
+                    <mat-datepicker-toggle matIconSuffix [for]="invoicePicker"></mat-datepicker-toggle>
+                    <mat-datepicker #invoicePicker disabled="false"></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="billinvoice" class="required fw-semibold fs-6 mb-1">Invoice upload</label>
+                <input type="file" accept=".doc,.docx,.xls,.xlsx,.pdf" class="form-control form-control-sm" #fileImport
+                    id="fileImport" name="fileImport" (change)="onFileSelected($event)" />
+            </div>
+        </div>
+
+
+        <!-- ===== Assignment & Identification ===== -->
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="departmentId" class="required fw-semibold fs-6 mb-1">Department</label>
+                <div class="input-group">
+                    <select id="departmentId" class="form-select form-select-sm"
+                        [(ngModel)]="swinventoryRequest.departmentId">
+                        <option value="0">Select Department</option>
+                        <option *ngFor="let department of departments" [value]="department.departmentId">
+                            {{ department.departmentName }}-[{{ department.departmentCode }}]
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="adminAssetCode" class="fw-semibold fs-6 mb-1">OAS Code</label>
+                <input type="text" id="adminAssetCode" class="form-control form-control-sm" name="adminAssetCode"
+                    [(ngModel)]="swinventoryRequest.oasCode" placeholder="Enter OAS Code" />
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="sapCode" class="fw-semibold fs-6 mb-1">SAP Code</label>
+                <input type="text" id="sapCode" class="form-control form-control-sm" name="sapCode"
+                    [(ngModel)]="swinventoryRequest.sapCode" placeholder="Enter SAP Code" />
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="remark" class="required fw-semibold fs-6 mb-1">Remark</label>
+                <input type="text" id="remark" class="form-control form-control-sm" name="remark"
+                    [(ngModel)]="swinventoryRequest.remark" placeholder="Enter Remark" />
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!--Scope of Work -->
+
+    <div class="row mt-4" *ngIf="!isEditMode">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header custom-header d-flex align-items-center justify-content-between">
+                    <h3 class="fw-bold mb-0 text-white">
+                        <i class="fas fa-laptop-code me-2"></i> Software License
+                    </h3>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light btn-sm shadow-sm d-flex align-items-center"
+                            (click)="addSoftwareWithlicense()">
+                            <i class="fas fa-plus me-1 text-success"></i> Add Row
+                        </button>
+
+                    </div>
+                </div>
+
+                <div *ngIf="softwareLicenseDataDto.length > 0" class="p-1">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="30%" class="required fw-semibold fs-6 mb-1">Software</th>
+                                <th width="60%">License Key</th>
+                                <th width="10%" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of softwareLicenseDataDto; let i = index">
+                                <td class="align-middle">
+
+                                    <div class="fv-row mb-0">
+
+                                        <div class="input-group">
+                                            <select id="softwareModelId" class="form-select form-select-sm"
+                                                [(ngModel)]="row.softwareModelId"
+                                                [ngModelOptions]="{standalone: true}"><!--(change)="onSoftwareChange($event)"-->
+                                                <option value="0">Select Software Name</option>
+                                                <option *ngFor="let swmaster of softwareMasters" [value]="swmaster.id">
+                                                    {{ swmaster.softwareName }}-[{{ swmaster.version }}]
+                                                </option>
+                                            </select>
+                                            <a class="btn btn-sm btn-light-primary" (click)="openNewSoftwareMaster()">
+                                                <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                </td>
+                                <td class="align-middle">
+                                    <div class="fv-row mb-0">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control form-control-sm"
+                                                [(ngModel)]="row.licensekey" placeholder="Add License Key..."
+                                                name="remark-{{i}}" />
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle">
+                                    <button id="scope_work{{ row.id }}" name="scope_work{{ row.id }}"
+                                        (click)="removeSoftwareWithlicense(i)"
+                                        class="btn btn-icon btn-light-danger btn-sm" title="Delete Row">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="d-flex justify-content-end mt-3">
+                    </div>
+                </div>
+
+                <div *ngIf="softwareLicenseDataDto.length === 0" class="alert alert-info mb-0">
+                    <i class="fas fa-info-circle me-2"></i> No Software available.
+                </div>
+            </div>
+        </div>
+    </div>
+</app-modal>
+
+
+<app-modal #modalNewSoftwareMaster [modalConfig]="createSoftwareMasterModalConfig">
+    <div class="row">
+        <!-- Software Name -->
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="softwareName" class="fw-semibold fs-6 mb-1">Software Name</label>
+                <input type="text" id="softwareName" class="form-control form-control-sm" name="softwarename"
+                    [(ngModel)]="swMasterRequest.softwareName" placeholder="Enter Software Name" />
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <div class="fv-row mb-2">
+                <label for="version" class="required fw-semibold fs-6 mb-1">Version</label>
+                <input type="number" id="version" class="form-control form-control-sm" name="version"
+                    [(ngModel)]="swMasterRequest.version" placeholder="Enter Version" />
+            </div>
+        </div>
+
+    </div>
+</app-modal>

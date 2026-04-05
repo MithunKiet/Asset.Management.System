@@ -1,0 +1,137 @@
+<!-- Filter Section -->
+<div class="row no-print">
+  <div class="col-xl-12">
+    <div class="card card-xl-stretch mb-1">
+
+      <!-- Card Header -->
+      <div class="card-header border-0">
+        <div class="card-toolbar " data-bs-toggle="tooltip" title="Click to add a model">
+          <div class="row g-3 align-items-center">
+            <!-- Show Disposed Toggle -->
+
+            <!-- Branch -->
+            <div class="col-md-2">
+              <select class="form-select form-select-sm" [(ngModel)]="filters.branchId">
+                <option value="0">Select Branch</option>
+                <option *ngFor="let branch of branches" [value]="branch.id">
+                  {{ branch.name }} - [{{ branch.code }}]
+                </option>
+              </select>
+            </div>
+
+            <!-- Division -->
+            <div class="col-md-2">
+              <select class="form-select form-select-sm" [(ngModel)]="filters.locationId">
+                <option value="0">Select Location</option>
+                <option *ngFor="let location of locations" [value]="location.id">
+                  {{ location.name }} - [{{ location.code }}]
+                </option>
+              </select>
+            </div>
+
+            <!-- Asset -->
+            <div class="col-md-2">
+              <select class="form-select form-select-sm" [(ngModel)]="filters.assetId">
+                <option value="0">Select Asset</option>
+                <option *ngFor="let asset of assets" [value]="asset.id">
+                  {{ asset.name }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Brand -->
+            <div class="col-md-2">
+              <select class="form-select form-select-sm" [(ngModel)]="filters.brandId">
+                <option value="0">Select Make</option>
+                <option *ngFor="let brand of activeBrands" [value]="brand.id">
+                  {{ brand.name }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Model -->
+            <div class="col-md-2">
+              <select class="form-select form-select-sm" [(ngModel)]="filters.modelId">
+                <option value="0">Select Model</option>
+                <option *ngFor="let model of models" [value]="model.id">
+                  {{ model.model }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Department -->
+            <div class="col-md-2">
+              <select class="form-select form-select-sm" [(ngModel)]="filters.departmentId">
+                <option value="0">Select Department</option>
+                <option *ngFor="let department of departments" [value]="department.id">
+                  {{ department.name }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Admin Asset Code -->
+            <div class="col-md-2">
+              <input type="text" class="form-control form-control-sm text-uppercase" placeholder="Admin Asset Code"
+                [(ngModel)]="filters.adminAssetCode" />
+            </div>
+
+            <!-- Serial Number -->
+            <div class="col-md-4">
+              <input type="text" class="form-control form-control-sm text-uppercase"
+                placeholder="Enter Serial Number(s); for multiple, separate with commas"
+                [(ngModel)]="filters.serialNumber" />
+            </div>
+
+            <!-- From Date -->
+            <div class="col-md-2">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerFrom" placeholder="From Date" [(ngModel)]="filters.dateFrom">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                <mat-datepicker #pickerFrom></mat-datepicker>
+              </mat-form-field>
+            </div>
+
+            <!-- To Date -->
+            <div class="col-md-2">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerTo" placeholder="To Date" [(ngModel)]="filters.dateTo">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                <mat-datepicker #pickerTo></mat-datepicker>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-2">
+        <select class="form-select form-select-sm"  [(ngModel)]="filters.empTypeId">
+          <option value="0">Select Employee Type</option>
+          <option value="1">On-Roll</option>
+          <option value="2">Off-Roll</option>
+        </select>
+      </div>
+            
+            <div class="row row p-2">
+              <div class="col d-flex justify-content-end gap-2">
+                    <!-- Filter Button -->
+                    <button type="button" class="btn btn-sm btn-primary no-print" (click)="onFilter()">
+                    Excel Download
+                    </button>
+                    <!-- Reset Button -->
+                    <button type="button" class="btn btn-sm btn-danger no-print" (click)="reset()">
+                    Reset
+                    </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+
+</div>
+
+

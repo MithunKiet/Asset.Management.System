@@ -1,0 +1,79 @@
+<div class="col">
+    <div class="card card-stretch mb-1">
+        <!-- begin::Header -->
+        <div class="card-header border-0 d-flex flex-wrap align-items-center justify-content-between">
+            <!-- Title -->
+            <h3 class="card-title fw-bolder fs-5 mb-0">
+                Monthly Asset Inventory Verification – Logistics
+            </h3>
+
+
+        </div>
+
+        <ag-grid-angular class="ag-theme-balham" [theme]="theme" style="width: 100%; height: 700px"
+            [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" [rowBuffer]="rowBuffer"
+            [rowModelType]="rowModelType" [cacheBlockSize]="cacheBlockSize"
+            [maxConcurrentDatasourceRequests]="maxConcurrentDatasourceRequests" [maxBlocksInCache]="maxBlocksInCache"
+            (gridReady)="onGridReady($event)" [rowHeight]="rowHeight" [style.height]="gridHeight" />
+
+    </div>
+</div>
+
+
+
+
+
+
+<app-modal #modalImportInventory [modalConfig]="importInventoryModalConfig">
+
+
+    <div class="card-header border-0 d-flex flex-wrap align-items-center justify-content-between">
+        <!-- Left Section -->
+        <div class="d-flex flex-wrap gap-4 mb-0 align-items-center">
+            <p class="mb-0"><strong>Reference Number:</strong> {{ rowData?.referenceNumber }}</p>
+            <p class="mb-0"><strong>Year Month:</strong> {{ rowData?.yearMonth | date:'yyyy-MM' }}</p>
+            <div class="mb-0 d-flex align-items-center">
+                <strong>Status:</strong>&nbsp;
+                <span [innerHTML]="ColorUtility.getConditionBadge(rowData?.status || 'N/A')"></span>
+            </div>
+        </div>
+
+
+        <!-- Toolbar -->
+        <div class="card-toolbar d-flex align-items-center gap-2">
+            <div class="btn-group">
+                <!-- Download Button -->
+                <button class="btn btn-sm btn-light-primary d-flex align-items-center"
+                    (click)="downloadRequestedData()">
+                    <i class="bi bi-box-arrow-down fs-6 me-1"></i>
+                    Download
+                </button>
+
+                <!-- Approve Button -->
+                <button class="btn btn-sm btn-light-success d-flex align-items-center"
+                    (click)="submitStatus('Approve')">
+                    <i class="bi bi-check-circle fs-6 me-1"></i>
+                    Approve
+                </button>
+
+                <!-- Reject Button -->
+                <button class="btn btn-sm btn-light-danger d-flex align-items-center" (click)="submitStatus('Reject')">
+                    <i class="bi bi-x-circle fs-6 me-1"></i>
+                    Reject
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="pt-1">
+        <ag-grid-angular class="ag-theme-balham" [theme]="theme" style="width: 100%; height: 700px"
+            [columnDefs]="columnDefsDetail" [defaultColDef]="defaultColDefDetail" [rowBuffer]="rowBuffer"
+            [rowModelType]="rowModelType" [cacheBlockSize]="cacheBlockSize"
+            [maxConcurrentDatasourceRequests]="maxConcurrentDatasourceRequests" [maxBlocksInCache]="maxBlocksInCache"
+            (gridReady)="onGridReadyDetail($event)" [rowHeight]="rowHeight" [style.height]="gridHeight" />
+        <div style="margin: 5px 0; font-weight: bold; display:flex; align-items:center; gap:20px; float: inline-end;">
+            <span>Total Records: {{ (records$ | async)?.current }} / {{ (records$ | async)?.total }}</span>
+        </div>
+    </div>
+
+</app-modal>

@@ -1,0 +1,106 @@
+<div class="row g-3">
+
+    <!-- Asset -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label for="assetId" class="required fw-semibold fs-6 mb-2">Asset</label>
+            <select id="assetId" class="form-select form-select-sm" [(ngModel)]="assetInventoryFormData.assetId"
+                [ngModelOptions]="{standalone: true}" [disabled]="true" (change)="onAssetChange($event)">
+                <option value="0">Select Asset</option>
+                <option *ngFor="let asset of assets" [value]="asset.id">
+                    {{ asset.name }}
+                </option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Brand -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label for="brandId" class="required fw-semibold fs-6 mb-2">Brand</label>
+            <select id="brandId" class="form-select form-select-sm" [(ngModel)]="assetInventoryFormData.brandId"
+                [ngModelOptions]="{standalone: true}" (change)="onBrandChange($event)">
+                <option value="0">Select Brand</option>
+                <option *ngFor="let brand of brands" [value]="brand.brandId">
+                    {{ brand.brandName }}
+                </option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Model -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label for="modelId" class="required fw-semibold fs-6 mb-2">Model</label>
+            <select id="modelId" class="form-select form-select-sm" [(ngModel)]="assetInventoryFormData.modelId"
+                [ngModelOptions]="{standalone: true}">
+                <option value="0">Select Model</option>
+                <option *ngFor="let model of models" [value]="model.id">
+                    {{ model.model }}
+                </option>
+            </select>
+        </div>
+    </div>
+
+
+    <!-- Quantity -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label class="fw-semibold fs-6 mb-2">Quantity</label>
+            <input type="number" id="quantity" class="form-control form-control-sm text-end"
+                (change)="onQuantityChange()" [disabled]="true" [(ngModel)]="assetInventoryFormData.quantity"
+                placeholder="Enter Quantity" min="1" />
+        </div>
+    </div>
+
+    <!-- Serial -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label for="serialNumber" class="fw-semibold fs-6 mb-2">Serial No</label>
+            <input type="text" id="serialNumber" class="form-control form-control-sm text-uppercase"
+                [disabled]="isSerialDisabled" [(ngModel)]="assetInventoryFormData.serialNumber"
+                placeholder="Enter Serial No" minlength="4" />
+        </div>
+    </div>
+
+    <!-- Purchase Date -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label class="required fw-semibold fs-6 mb-2">Purchase Date</label>
+            <mat-form-field class="w-100" appearance="outline">
+                <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+        </div>
+    </div>
+
+    <!-- Original Value -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label for="originalValue" class="required fw-semibold fs-6 mb-2">Original Value</label>
+            <input type="number" id="originalValue" class="form-control form-control-sm text-end"
+                [(ngModel)]="assetInventoryFormData.originalValue" [disabled]="true"
+                placeholder="Enter Original Value" />
+        </div>
+    </div>
+
+    <!-- Warranty -->
+    <div class="col-md-6 col-sm-6">
+        <div class="fv-row">
+            <label class="required fw-semibold fs-6 mb-2">Warranty (In Months)</label>
+            <input type="number" id="warranty" class="form-control form-control-sm text-end"
+                [(ngModel)]="assetInventoryFormData.warranty" placeholder="Enter Warranty" />
+        </div>
+    </div>
+
+</div>
+<div class="row g-3">
+    <div class="btn-group w-100" role="group" aria-label="Filter actions">
+        <button type="button" class="btn btn-sm btn-primary flex-fill mt-2" (click)="transferToInventory()">
+            <i class="bi bi-arrow-right me-1"></i> Transfer to Inventory
+        </button>
+
+    </div>
+
+</div>

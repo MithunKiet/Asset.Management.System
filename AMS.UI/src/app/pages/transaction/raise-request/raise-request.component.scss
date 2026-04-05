@@ -1,0 +1,18 @@
+.compact-table th,
+.compact-table td {
+  padding: 0.35rem 0.5rem !important; /* tighter padding */
+}
+
+.compact-table .btn {
+  padding: 0.15rem 0.35rem; /* smaller action buttons */
+}
+
+.compact-table .badge {
+  font-size: 0.75rem; /* smaller badges */
+  padding: 0.25rem 0.4rem;
+}
+
+.compact-footer {
+  padding: 0.80rem 0.8rem !important; /* smaller vertical and horizontal space */
+  line-height: 1.2;
+}

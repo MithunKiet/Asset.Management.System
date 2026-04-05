@@ -1,0 +1,194 @@
+<div class="row">
+
+    <div class="row g-2 align-items-center flex-wrap mb-2">
+        <div class="col-md-1">
+            <select id="status" class="form-select form-select-sm" [(ngModel)]="filters.status" name="status">
+                <option value="">-- All Status --</option>
+                <option value="Pending">Pending</option>
+                <option value="Disposed">Disposed</option>
+            </select>
+        </div>
+
+        <!-- Serial Number -->
+     <div class="col-md-4">
+            <input type="text" class="form-control form-control-sm"
+                placeholder="Search by Request No, Workday ID, Name, Serial Number, Asset, Model, Warehouse"
+                [(ngModel)]="filters.searchTxt" />
+        </div>
+        <!-- From Date -->
+        <div class="col-md-2">
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerFrom" placeholder="From Date" [(ngModel)]="filters.fromDate"
+                    [value]="filters.fromDate | date:'dd/MM/yyyy'">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                <mat-datepicker #pickerFrom></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <!-- To Date -->
+        <div class="col-md-2">
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerTo" placeholder="To Date" [(ngModel)]="filters.toDate">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                <mat-datepicker #pickerTo></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-md-3">
+            <div class="btn-group w-100" role="group" aria-label="Filter actions">
+                <!-- Reset Button -->
+                <button type="button" class="btn btn btn-sm btn-danger flex-fill" (click)="reset()">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                </button>
+
+                <!-- Apply Filters Button -->
+                <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="applyFilteredItems()">
+                    <i class="bi bi-funnel me-1"></i> Apply Filters
+                </button>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="disposableAssetList.length > 0; else noData" class="table-responsive">
+    <div class="table-responsive" style="max-width:100%; overflow-x:auto; max-height: 570px;">
+        <table class="table table-bordered table-hover table-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th><input type="checkbox" (change)="toggleAll($event)" /></th>
+                    <th>#</th>
+                    <th>RequestDate</th>
+                    <th>Asset</th>
+                    <th>Serial Number</th>
+                    <th>Model</th>
+                    <th>Problem</th>
+                    <th>Status</th>
+                    <th>Insp. Date</th>
+                    <th>Non-Rep.</th>
+                    <th>Parts</th>
+                    <th>Remarks</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of disposableAssetList; let i = index">
+                    <td><input type="checkbox" [(ngModel)]="item.selected" /></td>
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ item.requestDate ? (item.requestDate | date: 'dd-MMM-yyyy') : '—' }}</td>
+                    <td>{{ item.asset }}</td>
+                    <td>{{ item.serialNumber }}</td>
+                    <td>{{ item.model }}</td>
+                    <td>{{ item.problem }}</td>
+                    <td>
+                        <span class="badge status-badge" [ngClass]="item.status?.toLowerCase()">
+                            {{ item.status === 'Disposal' ? 'To be Disposed' : (item.status || '—') }}
+                        </span>
+                    </td>
+                    <td>
+                        {{ item.inspectionDate ? (item.inspectionDate | date: 'dd-MMM-yyyy') : '—' }}
+                    </td>
+                    <td class="text-center align-middle">
+                        {{ item.isNonRepairable ? 'Yes' : 'No' }}
+                    </td>
+                    <td>{{ item.part }}
+                    </td>
+                    <td>{{ item.remarks }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<ng-template #noData>
+    <div class="text-center text-muted py-5">
+        No items found for this request.
+    </div>
+</ng-template>
+<div class="row g-2 align-items-center flex-wrap mb-2">
+    <div class="col-md-10">
+    </div>
+    <!-- Buttons -->
+    <div class="col-md-2">
+        <div class="btn-group w-100" role="group" aria-label="Filter actions">
+            <!-- Trigger Button -->
+            <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="openDisposalModal()">
+                <i class="bi bi-check2-circle me-1"></i> Proceeds to Disposed
+            </button>
+
+            <button type="button" class="btn btn-sm btn-danger flex-fill" (click)="rejected()">
+                <i class="bi bi-x-octagon me-1"></i> Reject
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- To Be Disposed Modal -->
+<div class="modal fade" id="requestAllItemsDetails" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-scrollable modal-sm">
+        <div class="modal-content shadow-lg border-0 rounded-3">
+            <!-- Header -->
+            <div class="modal-header p-3 border-0 bg-info">
+                <h5 class="modal-title fw-bold text-light">🗑️ To Be Disposed</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body p-4">
+                <!-- OAS Code -->
+                <div class="row">
+                    <div class="col">
+                        <div class="fv-row mb-3">
+                            <label for="oasCode" class="form-label fw-semibold">
+                                OAS Code
+                                <i class="bi bi-info-circle text-primary ms-1"
+                                    ngbTooltip="Enter only numbers. Prefix 'HIL-H-' is auto-added. Format: HIL-H-XXXX-XXXXX"></i>
+                            </label>
+
+                            <input type="text" id="oasCode" mask="0000-00000000"
+                                class="form-control form-control-sm text-uppercase" name="oasCode" [(ngModel)]="oasCode"
+                                placeholder="Enter OAS Code" required minlength="10" maxlength="20" />
+
+                            <small class="text-danger d-block mt-1">
+                                Format: HIL-H-XXXX-XXXXX
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OAS File -->
+                <div class="row">
+                    <div class="col">
+                        <div class="fv-row mb-3">
+                            <label for="oasFile" class="form-label fw-semibold">OAS File</label>
+                            <input type="file" id="oasFile" (change)="onFileSelect($event, 'oas')"
+                                class="form-control form-control-sm" accept=".pdf,.doc,.docx" required />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acknowledged File -->
+                <div class="row">
+                    <div class="col-md">
+                        <div class="fv-row mb-3">
+                            <label for="acknowledgedFile" class="form-label fw-semibold">Acknowledged File</label>
+                            <input type="file" id="acknowledgedFile" (change)="onFileSelect($event, 'ack')"
+                                class="form-control form-control-sm" accept=".pdf,.doc,.docx" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer py-2 px-3 border-0">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-sm btn-primary" (click)="submitAssetDisposal()">
+                    <i class="bi bi-save me-1"></i>Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

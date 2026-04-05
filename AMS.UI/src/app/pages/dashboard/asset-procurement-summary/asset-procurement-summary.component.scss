@@ -1,0 +1,248 @@
+.clickable {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clickable:hover {
+    color: #009ef7;
+    /* Primary color - change to your theme color */
+    text-decoration: underline;
+}
+
+.table> :not(caption)>*>* {
+    padding: 0.3rem 0.5rem !important;
+}
+
+
+.card .card-body {
+    padding: 0.5rem 0.25rem !important;
+}
+
+
+
+.small-table-text table {
+    font-size: 11px;
+    /* Reduce overall font */
+}
+
+.small-table-text th,
+.small-table-text td {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.small-table-text th {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.small-table-text td {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+.custom-small-btn {
+    font-size: 10px;
+    padding: 2px 10px !important;
+    line-height: 1.5;
+    border-radius: 4px;
+    font-weight: 500;
+    min-height: 20px;
+}
+
+.custom-small-btn:hover {
+    background-color: #0056b3;
+    /* Darker blue on hover */
+    border-color: #0056b3;
+}
+
+
+
+
+/* ===== Table Container ===== */
+.enterprise-table-container {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+    background: white;
+}
+
+/* ===== Table Structure ===== */
+.enterprise-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    /* Base font size */
+}
+
+/* ===== Table Header ===== */
+.enterprise-data-table thead {
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.enterprise-data-table th {
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #495057;
+    border-bottom: 1px solid #dee2e6;
+    white-space: nowrap;
+}
+
+/* ===== Table Body ===== */
+.enterprise-data-table td {
+    padding: 6px 10px;
+    /* Reduced row height */
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+    line-height: 1.3;
+    /* Tighter line spacing */
+}
+
+/* ===== Hover Effect ===== */
+.enterprise-data-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* ===== Status Badges ===== */
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    /* Slimmer badges */
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Approved */
+.status-badge.approved {
+    background-color: #e6fffa;
+    color: #38b2ac;
+    border: 1px solid #81e6d9;
+}
+
+/* Rejected */
+.status-badge.rejected {
+    background-color: #fff5f5;
+    color: #e53e3e;
+    border: 1px solid #fc8181;
+}
+
+/* Pending */
+.status-badge.pending {
+    background-color: #fffbea;
+    /* light yellow background */
+    color: #b7791f;
+    /* dark golden text */
+    border: 1px solid #f6e05e;
+    /* yellow border */
+}
+
+/* ===== Final Status Badge ===== */
+.final-status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Completed */
+.final-status-badge.completed {
+    background-color: #f0fff4;
+    color: #38a169;
+    border: 1px solid #9ae6b4;
+}
+
+/* Rejected */
+.final-status-badge.rejected {
+    background-color: #fff5f5;
+    color: #e53e3e;
+    border: 1px solid #fc8181;
+}
+
+/* Pending */
+.final-status-badge.pending {
+    background-color: #fffbea;
+    /* light yellow background */
+    color: #b7791f;
+    /* dark golden text */
+    border: 1px solid #f6e05e;
+    /* yellow border */
+}
+
+/* In Progress */
+.final-status-badge.in-progress {
+    background-color: #ebf8ff;
+    color: #3182ce;
+    border: 1px solid #90cdf4;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    padding: 24px;
+    text-align: center;
+    background-color: #fafafa;
+}
+
+.empty-message {
+    color: #6c757d;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* ===== Table Footer ===== */
+.table-footer {
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #495057;
+}
+
+/* ===== Column Widths (Optional) ===== */
+.col-index {
+    width: 40px;
+}
+
+.col-req-no {
+    min-width: 100px;
+}
+
+.col-req-date {
+    min-width: 140px;
+}
+
+.col-requester {
+    min-width: 180px;
+}
+
+.col-dept-status,
+.col-it-status {
+    min-width: 90px;
+}
+
+.col-final-status {
+    min-width: 80px;
+}
+
+/* ===== Zebra Striping (Optional) ===== */
+.enterprise-data-table tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+
+small,
+.small {
+    font-size: 0.775em !important;
+}

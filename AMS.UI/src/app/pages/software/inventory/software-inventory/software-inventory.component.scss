@@ -1,0 +1,29 @@
+::ng-deep .cdk-overlay-container {
+    position: fixed !important;
+    z-index: 100000 !important; /* set value you need */
+}
+
+.custom-header {
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  padding: 0.8rem 1rem;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.custom-header h3 {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+}
+
+.custom-header button {
+  transition: all 0.2s ease-in-out;
+}
+
+.custom-header button:hover {
+  transform: scale(1.05);
+}
+
+/* blur by default, unblur when revealed */
+:host ::ng-deep .ag-cell.cloak    { filter: blur(6px); cursor: pointer; }
+:host ::ng-deep .ag-cell.revealed { filter: none; }

@@ -1,0 +1,399 @@
+<div class="row">
+  <div class="row g-2 align-items-center flex-wrap mb-2">
+    <div class="col-md-1">
+      <select class="form-select" [(ngModel)]="filters.assetId">
+        <option value="0">Select Asset</option>
+        <option *ngFor="let asset of assets" [value]="asset.id">
+          {{ asset.name }}
+        </option>
+      </select>
+    </div>
+    <div class="col-md-1">
+      <select class="form-select" [(ngModel)]="filters.departmentId">
+        <option value="0">Select Department</option>
+        <option *ngFor="let department of departments" [value]="department.id">
+          {{ department.name }}
+        </option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" [(ngModel)]="filters.gatepassupdate">
+        <option value="Created"> Created</option>
+        <option value="NonCreated"> Non Created</option>
+        <option value=""> All</option>
+
+      </select>
+    </div>
+    <!-- Serial Number -->
+    <div class="col-md-3">
+      <input type="text" class="form-control form-control-sm" placeholder="Search by Serial Number, SAP Code"
+        [(ngModel)]="filters.searchTxt" />
+    </div>
+    <div class="col-md-3">
+      <div class="btn-group w-100" role="group" aria-label="Filter actions">
+        <!-- Reset Button -->
+        <button type="button" class="btn btn btn-sm btn-danger flex-fill" (click)="reset()">
+          <i class="bi bi-arrow-clockwise me-1"></i> Reset
+        </button>
+
+        <!-- Apply Filters Button -->
+        <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="applyFilteredItems()">
+          <i class="bi bi-funnel me-1"></i> Apply Filters
+        </button>
+      </div>
+
+
+    </div>
+
+    <div class="col-md-2">
+      <div class="btn-group w-100" role="group" aria-label="Filter actions">
+        <!-- Reset Button -->
+        <a class="btn btn-xs btn-light-primary" [class.disabled]="!isAnyItemSelected"
+          [attr.disabled]="!isAnyItemSelected ? true : null" (click)="CreateGatePass()">
+          <app-keenicon name="plus" class="fs-7"></app-keenicon>
+          Generate Gate Pass
+        </a>
+      </div>
+    </div>
+    <!-- <div class="card card-xl-stretch mb-xl-8">
+      <div class="card-header border-0">
+        <h3 class="card-title align-items-start flex-column">
+          <span class="card-label fw-bolder fs-3 mb-1">Gate Pass</span>
+        </h3>
+        <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+          title="Click to generate a Gate Pass">
+          <div class="btn-group">
+           
+          </div>
+        </div>
+      </div>
+      <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" style="width: 100%; height: 700px" [rowHeight]="rowHeight"
+                        [style.height]="gridHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+    </div> -->
+  </div>
+</div>
+
+<!-- SINGLE ITEM SELECTED -->
+<div *ngIf="selectedAsset && selectedItemsList.length === 0">
+  <span class="badge text-bg-light px-5 py-2">
+    <strong>SAP Code :</strong> {{ selectedAsset.sapCode }} |
+    <strong>Serial No :</strong> {{ selectedAsset.serialNumber }} |
+    <strong>Asset :</strong> {{ selectedAsset.asset }} |
+    <strong>Asset Type :</strong> {{ selectedAsset.assetType }} |
+    <strong>Model :</strong> {{ selectedAsset.model }} |
+    <strong>Original Value :</strong> <span>{{ selectedAsset.originalValue }}</span>
+  </span>
+</div>
+
+<!-- MULTIPLE ITEMS SELECTED -->
+<div *ngIf="selectedItemsList.length > 0">
+  <div class="badge bg-primary px-3 py-2 mb-2">
+    {{ selectedItemsList.length }} Items Selected
+  </div>
+
+  <ul class="list-group small" style="max-width: 1200px;">
+    <li class="list-group-item py-5" *ngFor="let s of selectedItemsList">
+      <strong>SAP Code :</strong><span>{{ s.sapCode }}</span> |
+      <span class="text-muted"> | </span>
+      <strong>Serial Number :</strong> <span>{{ s.serialNumber }}</span> |
+      <strong>Asset :</strong> <span>{{ s.asset }}</span> |
+      <strong>Asset Type :</strong> <span>{{ s.assetType }}</span> |
+      <strong>Model :</strong> <span>{{ s.model }}</span> |
+      <strong>Original Value :</strong> <span>{{ s.originalValue }}</span>
+
+    </li>
+  </ul>
+</div>
+
+
+<div *ngIf="AssetList.length > 0; else noData" class="table-responsive">
+  <div class="table-responsive" style="max-width:100%; overflow-x:auto; max-height: 570px;">
+    <table class="table table-bordered table-hover table-sm align-middle">
+      <thead class="table-light">
+        <tr>
+          <!-- <th><input type="checkbox" (change)="toggleAll($event)" /></th> -->
+          <th><ng-container *ngIf="!hideCheckbox"><input type="checkbox" (change)="toggleAll($event)" /></ng-container>
+          </th>
+          <th>#</th>
+          <th>IT Asset Code</th>
+          <th>Serial Number</th>
+          <th>Asset Status</th>
+          <th>Condition</th>
+          <th>Asset Name</th>
+          <th>Branch</th>
+          <th>Location</th>
+          <th>Department</th>
+          <th>Make</th>
+          <th>Model</th>
+          <th>Purchase Date</th>
+          <th>Origin Value</th>
+          <th>Warranty</th>
+          <th>Remark</th>
+          <th>Sap Code</th>
+          <th>Admin Asset Code</th>
+          <th>OAS Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of AssetList; let i = index">
+          <!-- <td><input type="checkbox" [(ngModel)]="item.selected" (change)="rowSelectionChanged()" /></td> -->
+          <td><ng-container *ngIf="!hideCheckbox"><input type="checkbox" [(ngModel)]="item.selected"
+                (change)="rowSelectionChanged()" /></ng-container>
+          </td>
+
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.departmentAssetCode }}</td>
+          <td>{{ item.serialNumber }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(item.assetStatus)">
+              {{ item.assetStatus }}
+            </span>
+          </td>
+
+          <td>
+            <span class="condition-badge" [ngClass]="getConditionClass(item.assetCondition)">
+              {{ item.assetCondition }}
+            </span>
+          </td>
+
+          <td>{{ item.asset }}</td>
+          <td>{{ item.branch }}</td>
+          <td>{{ item.location }}</td>
+          <td>{{ item.department }}</td>
+          <td>{{ item.brand }}</td>
+          <td>{{ item.model }}</td>
+          <td>{{ item.purchaseDate ? (item.purchaseDate | date: 'dd-MMM-yyyy') : '—' }}</td>
+          <td>{{ item.originalValue }}</td>
+          <td>{{ item.warranty }}</td>
+          <td>{{ item.remark }}</td>
+          <td>{{ item.sapCode }}</td>
+          <td>{{ item.adminAssetCode }}</td>
+          <td>{{ item.oasCode }}</td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<ng-template #noData>
+  <div class="text-center text-muted py-5">
+    No items found for this request.
+  </div>
+</ng-template>
+
+
+
+
+<app-modal #modalCreateGatePass [modalConfig]="modalCreateGateModelPass">
+
+  <!-- ===================== SELECTED ITEMS BLOCK ===================== -->
+  <div *ngIf="selectedAsset || selectedItemsList.length > 0" class="p-3 mb-4 rounded shadow-sm"
+    style="background:#f9f9fc;border-left:4px solid #3e97ff;">
+
+    <h6 class="fw-bold mb-3 text-primary">
+      <app-keenicon name="information" class="me-1"></app-keenicon>
+      Selected Asset Details
+    </h6>
+
+    <!-- Single Selected -->
+    <div *ngIf="selectedAsset">
+      <div class="badge bg-light text-dark p-3 w-100 d-flex justify-content-between">
+        <div><strong>SAP Code:</strong> {{ selectedAsset.sapCode }} |
+          <strong>Serial Number:</strong> {{ selectedAsset.serialNumber }} |
+          <strong>Asset :</strong> <span>{{ selectedAsset.asset }}</span> |
+          <strong>Asset Type :</strong> <span>{{ selectedAsset.assetType }}</span> |
+          <strong>Model :</strong> <span>{{ selectedAsset.model }}</span> |
+          <strong>Original Value :</strong> <span>{{ selectedAsset.originalValue }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multiple Selected -->
+    <div *ngIf="selectedItemsList.length > 1" class="mt-2">
+      <div class="badge bg-primary px-3 py-2 mb-2">
+        {{ selectedItemsList.length }} Items Selected
+      </div>
+
+      <div class="selected-asset-list mt-2">
+        <div class="asset-item py-2 px-3 mb-2 rounded border" *ngFor="let s of selectedItemsList">
+          <div><strong>SAP Code:</strong> {{ s.sapCode }} |
+            <strong>Serial Number:</strong> {{ s.serialNumber }} |
+            <strong>Asset :</strong> <span>{{ s.asset }}</span> |
+            <strong>Asset Type :</strong> <span>{{ s.assetType }}</span> |
+            <strong>Model :</strong> <span>{{ s.model }}</span> |
+            <strong>Original Value :</strong> <span>{{ s.originalValue }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END SELECTED ITEMS BLOCK ===================== -->
+
+  <div class="row g-4 px-3">
+    <!-- Model Type -->
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label class="fw-semibold fs-6 mb-2">Mode Type</label>
+        <select class="form-select form-select-sm" [(ngModel)]="gatePassInventoryDto.model" (change)="onModelChange()">
+          <option value="">-- Select Type --</option>
+          <option value="Returnable">Returnable</option>
+          <option value="Non-Returnable">Non-Returnable</option>
+        </select>
+      </div>
+    </div>
+
+
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label class="fw-semibold fs-6 mb-2">Current Date</label>
+        <mat-form-field appearance="outline" class="w-100">
+          <input matInput [matDatepicker]="picker" disabled="true" [(ngModel)]="selectedDate">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker disabled="false"></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Vendor -->
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label class="fw-semibold fs-6 mb-2">Company Name</label>
+
+        <input type="text" id="remarks" class="form-control form-control-sm"
+          [(ngModel)]="gatePassInventoryDto.vendorname" />
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 px-3 mt-1">
+
+    <div class="col-md-4 col-sm-12">
+
+      <div class="fv-row">
+        <label class="fw-semibold fs-6 mb-2">Company Address</label>
+        <!-- <select class="form-select form-select-sm" [(ngModel)]="gatePassInventoryDto.vendorId">
+          <option value="0">Select Vendor</option>
+          <option *ngFor="let vendor of vendors" [value]="vendor.id">
+            {{ vendor.name }} - [{{ vendor.sapCode }}]
+          </option>
+        </select> -->
+        <textarea id="remarks" class="form-control form-control-sm"
+          [(ngModel)]="gatePassInventoryDto.vendoraddress"></textarea>
+      </div>
+    </div>
+    <!-- Through -->
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label class="fw-semibold fs-6 mb-2">Through</label>
+        <select class="form-select form-select-sm" [(ngModel)]="gatePassInventoryDto.through">
+          <option value="">-- Select Through --</option>
+          <option value="Hand">By Hand</option>
+          <option value="Courier">By Courier</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Purpose -->
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label class="fw-semibold fs-6 mb-2">Purpose</label>
+        <select class="form-select form-select-sm" [(ngModel)]="gatePassInventoryDto.purpose">
+          <option value="">-- Select Purpose --</option>
+          <option value="Repair">Repair</option>
+          <option value="Disposal">Disposal</option>
+          <option value="WFH">WFH</option>
+          <option value="Officialuse">Official Use</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label for="fromlocationId" class="fw-semibold fs-6 mb-2">From Location</label>
+        <select id="fromlocationId" class="form-control form-control-sm"
+          [(ngModel)]="gatePassInventoryDto.fromlocationId" [ngModelOptions]="{standalone: true}">
+          <option value="0">Select Branch</option>
+          <option *ngFor="let branch of branches" [value]="branch.id">
+            {{ branch.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label for="tolocationId" class="fw-semibold fs-6 mb-2">To Location</label>
+        <select id="tolocationId" class="form-control form-control-sm" [(ngModel)]="gatePassInventoryDto.tolocationId"
+          [ngModelOptions]="{standalone: true}">
+          <option value="0">Select Branch</option>
+          <option *ngFor="let branch of branches" [value]="branch.id">
+            {{ branch.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row">
+        <label class="fw-semibold fs-6 mb-2">Pickup Person Name</label>
+
+        <input type="text" id="pickupBy" class="form-control form-control-sm"
+          [(ngModel)]="gatePassInventoryDto.pickupBy" />
+      </div>
+    </div>
+
+
+    <!-- =================  REMARK + EMPLOYEE SEARCH  (Same Row) ================= -->
+    <div class="row g-4 px-3 mt-1">
+
+      <div class="col-md-4 col-sm-12">
+        <div class="fv-row">
+          <label class="fw-semibold fs-6 mb-2">Pickup Contact No</label>
+
+          <input type="text" id="pickupContactNo" class="form-control form-control-sm"
+            [(ngModel)]="gatePassInventoryDto.pickupContactNo" required (input)="enforceMaxLength($event)"
+            onKeyPress="if(this.value.length==10) return false" />
+        </div>
+      </div>
+      <!-- Remark -->
+      <div class="col-md-8 col-sm-12">
+        <div class="fv-row">
+          <label class="fw-semibold fs-6 mb-2">Remark</label>
+          <textarea id="remarks" class="form-control form-control-sm"
+            [(ngModel)]="gatePassInventoryDto.remark"></textarea>
+        </div>
+      </div>
+
+
+
+      <!-- Return Date -->
+      <div class="col-md-4 col-sm-12" *ngIf="isReturnable">
+        <div class="fv-row">
+          <label class="fw-semibold fs-6 mb-2">Return Date</label>
+          <mat-form-field appearance="outline" class="w-100">
+            <input matInput [matDatepicker]="picker1" disabled="true" [(ngModel)]="returnableDate"
+              (dateChange)="validateReturnDate()">
+            <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1 disabled="false"></mat-datepicker>
+          </mat-form-field>
+          <div style="color:red; font-size:12px;" *ngIf="dateError">
+            Returnable date should be greater than today date!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-modal>

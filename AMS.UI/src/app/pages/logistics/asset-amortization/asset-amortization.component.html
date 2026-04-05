@@ -1,0 +1,77 @@
+<div class="d-flex justify-content-center gap-3">
+
+    <ng-container *ngIf="currentUserIdentity?.role?.toLowerCase() === 'blm'">
+        <!-- Request Amortization -->
+        <div class="assetProcess-card-small" data-type="RequestAmortization"
+            *ngIf="this.currentUserIdentity?.role?.toLocaleLowerCase()=='blm'"
+            [class.selected]="assetProcessType === 'RequestAmortization'">
+
+            <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="RequestAmortization"
+                id="reqAmortization" class="assetProcess-radio" (change)="selectAssetProcess('RequestAmortization')" />
+
+            <label for="reqAmortization" class="assetProcess-label-small">
+                <i class="fas fa-file-signature"></i>
+                <span>New Request</span>
+            </label>
+        </div>
+
+        <!-- Amortization -->
+        <div class="assetProcess-card-small" data-type="Amortization"
+            *ngIf="this.currentUserIdentity?.role?.toLocaleLowerCase()=='blm'"
+            [class.selected]="assetProcessType === 'Amortization'">
+
+            <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="Amortization"
+                id="amortization" class="assetProcess-radio" (change)="selectAssetProcess('Amortization')" />
+
+            <label for="amortization" class="assetProcess-label-small">
+                <i class="fas fa-calculator"></i>
+                <span>Amortization</span>
+            </label>
+        </div>
+        <!-- Direct Purchase -->
+        <div class="assetProcess-card-small" data-type="DirectPurchase"
+            *ngIf="this.currentUserIdentity?.role?.toLocaleLowerCase()=='blm'"
+            [class.selected]="assetProcessType === 'DirectPurchase'">
+
+            <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="DirectPurchase"
+                id="directPurchase" class="assetProcess-radio" (change)="selectAssetProcess('DirectPurchase')" />
+
+            <label for="directPurchase" class="assetProcess-label-small">
+                <i class="fas fa-calculator"></i>
+                <span>Direct Purchase</span>
+            </label>
+        </div>
+
+    </ng-container>
+    <ng-container *ngIf="currentUserIdentity?.role?.toLowerCase() === 'admin'">
+        <!-- Approval Amortization -->
+        <div class="assetProcess-card-small" data-type="ApprovalAmortization"
+            [class.selected]="assetProcessType === 'ApprovalAmortization'">
+            <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="ApprovalAmortization"
+                id="approvalAmortization" class="assetProcess-radio"
+                (change)="selectAssetProcess('ApprovalAmortization')" />
+            <label for="approvalAmortization" class="assetProcess-label-small">
+                <i class="fas fa-check-circle"></i>
+                <span>Approval</span>
+            </label>
+        </div>
+        <div class="assetProcess-card-small" data-type="OAS_PODocs"
+            [class.selected]="assetProcessType === 'OAS_PODocs'">
+            <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="OAS_PODocs" id="oas_PODocs"
+                class="assetProcess-radio" (change)="selectAssetProcess('OAS_PODocs')" />
+
+            <label for="oas_PODocs" class="assetProcess-label-small">
+                <i class="fas fa-file-invoice"></i>
+                <span>OAS/PO Docs</span>
+            </label>
+        </div>
+    </ng-container>
+</div>
+
+<ng-container [ngSwitch]="assetProcessType">
+    <app-request-amortization *ngSwitchCase="'RequestAmortization'"></app-request-amortization>
+    <app-amortization *ngSwitchCase="'Amortization'"> </app-amortization>
+    <app-direct-purchase *ngSwitchCase="'DirectPurchase'"></app-direct-purchase>
+    <app-approval-amortization *ngSwitchCase="'ApprovalAmortization'"></app-approval-amortization>
+    <app-oas-po-docs *ngSwitchCase="'OAS_PODocs'"></app-oas-po-docs>
+</ng-container>

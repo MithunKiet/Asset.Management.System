@@ -1,0 +1,136 @@
+<div class="row no-print">
+
+    <div class="row g-2 align-items-center flex-wrap mb-2">
+        <div class="col-md-1">
+            <select id="status" class="form-select form-select-sm" [(ngModel)]="filters.status" name="status" (change)="applyFilteredItems()">
+                <option value="0">-- All --</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Approved">Rejected</option>
+                <option value="In-Transit">In-Transit</option>
+                <option value="Received">Received</option>
+            </select>
+        </div>
+
+        <!-- Serial Number -->
+        <div class="col-md-4">
+            <input type="text" class="form-control form-control-sm"
+                placeholder="Search by Request No, Workday ID, Name, Serial Number, Asset, Model, Warehouse"
+                [(ngModel)]="filters.searchTxt" />
+        </div>
+        <!-- From Date -->
+        <div class="col-md-2">
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerFrom" placeholder="From Date" [(ngModel)]="filters.fromDate"
+                    [value]="filters.fromDate | date:'dd/MM/yyyy'">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                <mat-datepicker #pickerFrom></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <!-- To Date -->
+        <div class="col-md-2">
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerTo" placeholder="To Date" [(ngModel)]="filters.toDate">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                <mat-datepicker #pickerTo></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-md-3">
+            <div class="btn-group w-100" role="group" aria-label="Filter actions">
+                <!-- Reset Button -->
+                <button type="button" class="btn btn btn-sm btn-danger flex-fill" (click)="reset('filteredDetails')">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                </button>
+
+                <!-- Apply Filters Button -->
+                <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="applyFilteredItems()">
+                    <i class="bi bi-funnel me-1"></i> Apply Filters
+                </button>
+
+                <!-- Export Button -->
+                <button type="button" class="btn btn-sm btn-success flex-fill" (click)="exportFilteredItems()">
+                    <i class="bi bi-download me-1"></i> Export
+                </button>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+<div *ngIf="filteredDetails.length > 0; else noData" class="table-responsive">
+    <div class="table-responsive" style="max-width:100%; overflow-x:auto; max-height: 570px;">
+        <table class="table table-bordered table-hover table-sm align-middle w-auto text-nowrap">
+            <thead class="table-light" style="position: sticky; top: 0; z-index: 2;">
+                <tr>
+                    <th><input type="checkbox" (change)="toggleAll($event)" /></th>
+                    <th>#</th>
+                    <th>Request No.</th>
+                    <th>Request Date</th>
+                    <th>Asset</th>
+                    <th>Brand </th>
+                    <th>Model</th>
+                    <th>Serial Number</th>
+                    <th>From Warehouse</th>
+                    <th>To Warehouse</th>
+                    <th>LR Number</th>
+                    <th>LR Date</th>
+                    <th>Invoice/ChallanNo</th>
+                    <th>Status</th>
+                    <th class="text-wrap" style="min-width: 200px;">Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of filteredDetails; let i = index">
+                    <td><input type="checkbox" [(ngModel)]="item.selected" /></td>
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ item.requestNumber }}</td>
+                    <td>{{ item.requestDate ? (item.requestDate | date: 'dd-MMM-yyyy') : '—' }}</td>
+                    <td>{{ item.asset }}</td>
+                    <td>{{ item.brand }}</td>
+                    <td>{{ item.model }}</td>
+                    <td>{{ item.serialNumber }}</td>
+                    <td>{{ item.fromWarehouseName }} ({{item.fromWarehousePlantCode}})</td>
+                    <td>{{ item.toWarehouseName }} ({{item.toWarehousePlantCode}})</td>
+                    <td>{{ item.lrNumber }}</td>
+                    <td>{{ item.lrDate }}</td>
+                    <td>{{ item.invoiceOrChallanNo }}</td>
+                    <td>
+                        <span class="badge status-badge" [ngClass]="item.status?.toLowerCase()">
+                            {{ item.status === 'Disposal' ? 'To be Disposed' : (item.status || '—') }}
+                        </span>
+                    </td>
+                    <td class="text-wrap" style="white-space: normal; word-break: break-word;">
+                        {{ item.remarks || '—' }}
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<ng-template #noData>
+    <div class="text-center text-muted py-5">
+        No items found for this request.
+    </div>
+</ng-template>
+
+<div class="row g-2 align-items-center flex-wrap mb-2">
+    <div class="col-md-10">
+    </div>
+    <!-- Buttons -->
+    <div class="col-md-2">
+        <div *ngIf="filters.status=='Pending'" class="btn-group w-100" role="group" aria-label="Filter actions">
+            <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="submitted()">
+                <i class="bi bi-check2-circle me-1"></i> Approve
+            </button>
+            <button type="button" class="btn btn-sm btn-danger flex-fill" (click)="rejected()">
+                <i class="bi bi-x-octagon me-1"></i> Reject
+            </button>
+        </div>
+    </div>
+</div>

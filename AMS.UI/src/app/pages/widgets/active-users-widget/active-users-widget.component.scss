@@ -1,0 +1,101 @@
+/* Modern Enterprise Dashboard Styling */
+
+.presence-widget {
+  transition: box-shadow 0.3s ease;
+  &:hover {
+    box-shadow: 0 0.5rem 1.75rem rgba(0, 0, 0, 0.06) !important;
+  }
+}
+
+/* Stat Cards */
+.stat-card {
+  transition: all 0.25s ease-in-out;
+  cursor: default;
+  border: 1px solid rgba(0,0,0,0.03);
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+}
+
+/* User List Wrapper with thin smooth scrollbar */
+.user-list-wrapper {
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #ebecf1;
+    border-radius: 10px;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: #d1d2d7;
+  }
+  
+  .user-list-item {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    border-radius: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 2px;
+    
+    &:hover {
+      background-color: #f8f9fa;
+    }
+    
+    &:last-child {
+      border-bottom: none !important;
+    }
+  }
+}
+
+/* Gradients for Avatars */
+.avatar-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+[data-initial="A"] .avatar-gradient, [data-initial="B"] .avatar-gradient, [data-initial="C"] .avatar-gradient, [data-initial="D"] .avatar-gradient { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); }
+[data-initial="E"] .avatar-gradient, [data-initial="F"] .avatar-gradient, [data-initial="G"] .avatar-gradient, [data-initial="H"] .avatar-gradient { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+[data-initial="I"] .avatar-gradient, [data-initial="J"] .avatar-gradient, [data-initial="K"] .avatar-gradient, [data-initial="L"] .avatar-gradient { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+[data-initial="M"] .avatar-gradient, [data-initial="N"] .avatar-gradient, [data-initial="O"] .avatar-gradient, [data-initial="P"] .avatar-gradient { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+[data-initial="Q"] .avatar-gradient, [data-initial="R"] .avatar-gradient, [data-initial="S"] .avatar-gradient, [data-initial="T"] .avatar-gradient { background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%); }
+[data-initial="U"] .avatar-gradient, [data-initial="V"] .avatar-gradient, [data-initial="W"] .avatar-gradient, [data-initial="X"] .avatar-gradient { background: linear-gradient(135deg, #96fbc4 0%, #f9f586 100%); color: #444 !important;}
+[data-initial="Y"] .avatar-gradient, [data-initial="Z"] .avatar-gradient { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+
+/* Animations */
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(80, 205, 137, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(80, 205, 137, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(80, 205, 137, 0); }
+}
+
+.pulse-animation, .indicator-pulse {
+  animation: pulse-green 2s infinite;
+}
+
+/* Skeletons */
+.skeleton-box {
+  background: #f4f5f8;
+  background-image: linear-gradient(90deg, #f4f5f8 0px, #fafafa 40px, #f4f5f8 80px);
+  background-size: 200%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+
+.pill-badge {
+  border-radius: 20px;
+}

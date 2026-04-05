@@ -1,0 +1,337 @@
+<div class="card shadow-sm border-0 rounded-lg">
+    <div class="card-body-sp">
+        <!-- Employee Details Section -->
+        <div class="row gx-3 mb-4">
+            <div class="col-md-12 p-3 rounded border ">
+                <h6 class="fw-bold mb-3 text-primary border-bottom pb-2">
+                    <i class="bi bi-person-circle me-2"></i> Employee Details
+                </h6>
+                <div class="mb-4">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-transparent">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="search" [(ngModel)]="selectedUser" [typeahead]="searchUserDto"
+                            [typeaheadOptionField]="'fullName'" (typeaheadOnSelect)="onSelect($event)"
+                            (input)="onSearch($event)" class="form-control form-control-sm w-80"
+                            placeholder="Search for an employee" aria-label="Search for an employee"
+                            [container]="'body'" [adaptivePosition]="true" [typeaheadScrollable]="true"
+                            [typeaheadOptionsLimit]="20" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <p class="mb-2">
+                            <strong><i class="bi bi-person-badge me-2"></i> WorkDayId: </strong>
+                            <span class="text-muted">{{ selectedUserObj.workdayId }}</span>
+                        </p>
+                    </div>
+                    <div class="col-md-2">
+                        <p class="mb-2">
+                            <strong><i class="bi bi-person-badge me-2"></i> Emp Code: </strong>
+                            <span class="text-muted">{{ selectedUserObj.employeeCode }} </span>
+                        </p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-2">
+                            <strong><i class="bi bi-person-badge me-2"></i> Name: </strong>
+                            <span class="text-muted">{{ selectedUserObj.firstName }} {{ selectedUserObj.lastName
+                                }}</span>
+                        </p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-2">
+                            <strong><i class="bi bi-geo-alt me-2"></i> Branch/Location: </strong>
+                            <span class="text-muted">{{ selectedUserObj.branch }}/{{ selectedUserObj.location }}</span>
+                        </p>
+                    </div>
+                    <div class="col-md-2">
+                        <p class="mb-0">
+                            <strong><i class="bi bi-building me-2"></i> Department: </strong>
+                            <span class="text-muted">{{ selectedUserObj.department }}</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asset Details Section -->
+        <div class="row gx-3 mb-4">
+            <div class="col-md-12 p-2 rounded border ">
+                <h6 class="fw-bold text-primary border-bottom pb-1">
+                    <i class="bi bi-box-seam me-2"></i> Asset Details
+                </h6>
+                <div class="table-responsive" style="overflow-x: auto; white-space: nowrap;">
+                    <table class="table table-hover table-bordered align-middle table-xs">
+                        <thead class="table-light fs-8">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col"></th>
+                                <th scope="col">SAP Code</th>
+                                <th scope="col">Admin Asset Code</th>
+                                <th scope="col">IT Asset Code</th>
+                                <th scope="col">Asset Name</th>
+                                <th scope="col">Serial Number</th>
+                                <th scope="col">Assigned Date</th>
+                                <th scope="col" style="width: 60px;">Return Date</th>
+                                <th scope="col" style="width: 60px;">Asset Status</th>
+                                <th scope="col" style="width: 89px;">Condition </th>
+                                <th scope="col" style="width: 110px;">Remark</th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr class="fs-8" *ngFor="let asset of assetInventories; let i = index">
+                                <th scope="row">{{ i + 1 }}</th>
+                                <td><input type="checkbox" [(ngModel)]="asset.selected"> </td>
+                                <td>{{ asset.sapCode || 'N/A' }}</td>
+                                <td>{{ asset.adminAssetCode || 'N/A' }}</td>
+                                <td>{{ asset.departmentAssetCode || 'N/A' }}</td>
+                                <td>{{ asset.asset }}-{{asset.brand}}-{{asset.model}}</td>
+                                <td>{{ asset.serialNumber || 'N/A' }}</td>
+                                <td>{{ asset.allocatedDate | date:'dd-MM-yyyy HH:mm ' }}</td>
+                                <input type="date" style="width: 85px;" class="form-control form-control-xs"
+                                    [(ngModel)]="asset.returnedDate" [ngModelOptions]="{ standalone: true }">
+
+
+                                <td>
+                                    <select id="assetId" class="form-control form-control-xs"
+                                        [attr.data-original-status]="asset.originalStatusId"
+                                        [(ngModel)]="asset.assetStatusId">
+                                        <option *ngFor="let asset of assetstatus" [value]="asset.id">
+                                            {{ asset.statusName }}
+                                        </option>
+                                    </select>
+
+                                </td>
+                                <td>
+                                    <select id="brandId" class="form-control form-control-xs"
+                                        [(ngModel)]="asset.conditionId"
+                                        (ngModelChange)="onConditionChange(asset, $event)">
+                                        <option *ngFor="let condition of conditions" [value]="condition.id">
+                                            {{ condition.name }}-[{{ condition.code }}]
+                                        </option>
+                                    </select>
+
+                                </td>
+                                <td>
+                                    <textarea id="remarks" class="form-control form-control-xs"
+                                        [(ngModel)]="asset.remark"></textarea>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accessories Details Section -->
+        <div class="row gx-3 mb-2">
+            <div class="col-md-12 p-3 rounded border ">
+                <h6 class="fw-bold mb-3 text-primary border-bottom pb-2">
+                    <i class="bi bi-cpu-fill me-2"></i> Accessories Details
+                </h6>
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle table-xs">
+                        <thead class="table-light">
+                            <tr class="fs-8">
+                                <th scope="col">#</th>
+                                <th scope="col"></th>
+                                <th scope="col">Accessory</th>
+                                <th scope="col">Brand</th>
+                                <th scope="col">Model</th>
+                                <th scope="col">SerialNumber</th>
+                                <th scope="col" style="width: 90px;">Return Date</th>
+                                <th scope="col">Assigned Date</th>
+                                <th scope="col">Assigned By</th>
+                                <th scope="col" style="width: 65px;">Damaged?</th>
+                                <th scope="col" style="width: 110px;">Remark</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fs-8" *ngFor="let accessory of accessoryInventories; let i = index">
+                                <th scope="row">{{ i + 1 }}</th>
+                                <td><input type="checkbox" [(ngModel)]="accessory.selected" for=""> </td>
+                                <td>{{ accessory.accessory || 'N/A' }}</td>
+                                <td>{{ accessory.brand || 'N/A' }}</td>
+                                <td>{{ accessory.model || 'N/A' }}</td>
+                                <td>{{ accessory.serialNumber }} </td>
+                                <input type="date" style="width: 85px;" class="form-control form-control-xs"
+                                    [(ngModel)]="accessory.returnDate" [ngModelOptions]="{ standalone: true }">
+
+
+                                <td>{{ accessory.assignedDate | date:'dd-MM-yyyy HH:mm ' }}</td>
+
+                                <td>{{ accessory.employeeCode }}-{{ accessory.assignedByUser }} </td>
+                                <td class="text-center">
+                                    <input type="checkbox" [(ngModel)]="accessory.isDamage" [checked]="true"
+                                        [ngModelOptions]="{ standalone: true }">
+                                <td>
+                                    <textarea id="remarks" class="form-control form-control-xs"
+                                        [(ngModel)]="accessory.remarks"></textarea>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- Datacard Details Section -->
+        <div class="row gx-3 mb-2">
+            <div class="col-md-12 p-3 rounded border ">
+                <h6 class="fw-bold mb-3 text-primary border-bottom pb-2">
+                    <i class="bi bi-cpu-fill me-2"></i> Datacard Details
+                </h6>
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle table-xs">
+                        <thead class="table-light">
+                            <tr class="fs-8">
+                                <th scope="col">#</th>
+                                <th scope="col"></th>
+                                <th scope="col">Service Provider</th>
+                                <th scope="col">Account No</th>
+                                <th scope="col">Datacard No</th>
+                                <th scope="col">Sim Number</th>
+                                <th scope="col">Rental</th>
+                                <th scope="col">Connection Type</th>
+                                <th scope="col">Assigned Date</th>
+                                <th scope="col" style="width: 60px;">Return Date</th>
+                                <th scope="col" style="width: 89px;">Condition </th>
+                                <th scope="col" style="width: 110px;">Remark</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fs-8" *ngFor="let datacard of datacardInventories; let i = index">
+                                <th scope="row">{{ i + 1 }}</th>
+                                <td><input type="checkbox" [(ngModel)]="datacard.selected"> </td>
+                                <td>{{ datacard.serviceProvider || 'N/A' }}</td>
+                                <td>{{ datacard.accountNo || 'N/A' }}</td>
+                                <td>{{ datacard.datacardNumber || 'N/A' }}</td>
+                                <td>{{ datacard.simNumber }} </td>
+                                <td>{{ datacard.rental }} </td>
+                                <td>{{ datacard.connectionType }} </td>
+                                <td>{{ datacard.allocatedDate | date:'dd-MM-yyyy HH:mm ' }}</td>
+                                <input type="date" style="width: 85px;" class="form-control form-control-xs"
+                                    [(ngModel)]="datacard.returnedDate" [ngModelOptions]="{ standalone: true }">
+
+
+                                <td>
+                                    <select id="brandId" class="form-control form-control-xs"
+                                        [(ngModel)]="datacard.conditionId">
+                                        <option *ngFor="let condition of conditions" [value]="condition.id">
+                                            {{ condition.name }}-[{{ condition.code }}]
+                                        </option>
+                                    </select>
+
+                                </td>
+                                <td>
+                                    <textarea id="remarks" class="form-control form-control-xs"
+                                        [(ngModel)]="datacard.remark"></textarea>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Software Details Section -->
+        <div class="row gx-3 mb-2">
+            <div class="col-md-12 p-3 rounded border ">
+                <h6 class="fw-bold mb-3 text-primary border-bottom pb-2">
+                    <i class="bi bi-cpu-fill me-2"></i> Software Details
+                </h6>
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle table-xs">
+                        <thead class="table-light">
+                            <tr class="fs-8">
+                                <th scope="col">#</th>
+                                <th scope="col"></th>
+                                <th scope="col">Software Name</th>
+                                <th scope="col">Invoice Date</th>
+                                <th scope="col">License Type</th>
+                                <th scope="col">From date</th>
+                                <th scope="col">Expiry Date</th>
+                                <th scope="col">Cost</th>
+                                <th scope="col">Invoice Number</th>
+                                <th scope="col">Oas Code</th>
+                                <th scope="col" style="width: 60px;">Return Date</th>
+                                <th scope="col" style="width: 89px;">Condition </th>
+                                <th scope="col" style="width: 110px;">Remark</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fs-8" *ngFor="let software of softwareInventories; let i = index">
+                                <th scope="row">{{ i + 1 }}</th>
+                                <td><input type="checkbox" [(ngModel)]="software.selected"> </td>
+                                <td>{{ software.softwareName || 'N/A' }}</td>
+                                <td>{{ software.invoiceDate || 'N/A' }}</td>
+                                <td>{{ software.licenceType || 'N/A' }}</td>
+                                <td>{{ software.fromDate | date:'dd-MM-yyyy HH:mm ' }} </td>
+                                <td>{{ software.toDate | date:'dd-MM-yyyy HH:mm ' }} </td>
+                                <td>{{ software.cost }} </td>
+                                <td>{{ software.invoiceNumber}}</td>
+                                <td>{{ software.oasCode}}</td>
+                                <input type="date" style="width: 85px;" class="form-control form-control-xs"
+                                    [(ngModel)]="software.returnedDate" [ngModelOptions]="{ standalone: true }">
+
+
+                                <td>
+                                    <select id="brandId" class="form-control form-control-xs"
+                                        [(ngModel)]="software.conditionId">
+                                        <option *ngFor="let condition of conditions" [value]="condition.id">
+                                            {{ condition.name }}-[{{ condition.code }}]
+                                        </option>
+                                    </select>
+
+                                </td>
+                                <td>
+                                    <textarea id="remarks" class="form-control form-control-xs"
+                                        [(ngModel)]="software.remark"></textarea>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <!-- begin::Col -->
+            <div class="col-xl-12">
+                <div class="card card-xl-stretch mb-xl-8">
+                    <!-- begin::Header -->
+                    <div class="card-header border-0">
+                        <h3 class="card-title align-items-start flex-column">
+                        </h3>
+                        <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top"
+                            data-bs-trigger="hover">
+                            <div class="btn-group">
+                                <a class="btn btn-xs btn-light-primary" (click)="submitReturns()">
+                                    Handover/Return
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- end::Col -->
+        </div>
+    </div>
+</div>

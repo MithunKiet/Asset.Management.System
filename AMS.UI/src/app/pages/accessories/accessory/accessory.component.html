@@ -1,0 +1,54 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Accessory Details</span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a model">
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openCreateAccessory()">
+                            <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                            Add Accessory
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadAccessoryTemplate()">
+                            <i class="bi bi-box-arrow-down text-info fs-7"></i>
+                            Tamplet
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="openImport()">
+                            <i class="bi bi-upload text-info fs-7"></i>
+                            Import
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="ExportAccessory()">
+                            <i class="bi bi-download text-info fs-7"></i>
+                            Export
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" 
+                    [defaultColDef]="defaultColDef"
+                        [theme]="theme" 
+                        [rowModelType]="'infinite'" 
+                        [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" 
+                        [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" 
+                        style="width: 100%; height: 550px" 
+                        
+                        [rowHeight]="rowHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>

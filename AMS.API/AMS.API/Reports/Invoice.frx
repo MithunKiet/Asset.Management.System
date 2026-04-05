@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="04/30/2025 15:55:01" ReportInfo.Modified="05/01/2025 10:38:29" ReportInfo.CreatorVersion="2025.2.0.0">
+  <ScriptText>using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Data;
+using FastReport;
+using FastReport.Data;
+using FastReport.Dialog;
+using FastReport.Barcode;
+using FastReport.Table;
+using FastReport.Utils;
+
+namespace FastReport
+{
+  public class ReportScript
+  {
+  }
+}
+</ScriptText>
+  <Dictionary>
+    <MsSqlDataConnection Name="Connection" ConnectionString="rijcmlq/aS2XLQOEfC+gDinpku7tklJ7qcIlo2rk2BewcQSk6j9aHfDTyx9IzkyN6EeJshKwntDp7ySktcmk9zIhtS6VcQ97U0vAn1BA9JHQTIicfwnC9a0adr2cthBcoYzjbTvHI+kfF5QnX3ZQVo1MoKOG0070ZcChjy0tBlHbqrsiC+kNUcIaAG1wbnuSAPx2bH3SQzP7jHsUmurkNTkUJxKQg==">
+      <TableDataSource Name="PurchaseOrderHeaders" DataType="System.Int32" Enabled="true" TableName="PurchaseOrderHeaders">
+        <Column Name="Id" DataType="System.Int32"/>
+        <Column Name="PurchaseOrderDate" DataType="System.DateTime"/>
+        <Column Name="VendorId" DataType="System.Int32"/>
+        <Column Name="ShippingAddress" DataType="System.String"/>
+        <Column Name="PurchaseOrderNumber" DataType="System.String"/>
+        <Column Name="Reference0" DataType="System.String"/>
+        <Column Name="Reference1" DataType="System.String"/>
+        <Column Name="Remark" DataType="System.String"/>
+        <Column Name="OrderType" DataType="System.Int32"/>
+        <Column Name="OASCode" DataType="System.String"/>
+        <Column Name="DepartmentId" DataType="System.Int32"/>
+        <Column Name="BillingAddress" DataType="System.String"/>
+        <Column Name="IsActive" DataType="System.Boolean" BindableControl="CheckBox"/>
+        <Column Name="DisplayOrder" DataType="System.Int32"/>
+        <Column Name="CreatedBy" DataType="System.Int32"/>
+        <Column Name="CreatedDate" DataType="System.DateTime"/>
+        <Column Name="UpdatedBy" DataType="System.Int32"/>
+        <Column Name="UpdatedDate" DataType="System.DateTime"/>
+        <Column Name="IsDeleted" DataType="System.Boolean" BindableControl="CheckBox"/>
+        <Column Name="DeletedBy" DataType="System.Int32"/>
+        <Column Name="DeletedDate" DataType="System.DateTime"/>
+      </TableDataSource>
+    </MsSqlDataConnection>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="37.8"/>
+    <DataBand Name="InvoiceData" Restrictions="DontMove" Top="74.15" Width="718.2" Height="274.05" DataSource="PurchaseOrderHeaders">
+      <TextObject Name="Text2" Left="255.15" Top="28.35" Width="94.5" Height="18.9" Text="[PurchaseOrderHeaders.PurchaseOrderDate]" Format="Date" Format.Format="d" Font="Arial, 10pt"/>
+    </DataBand>
+    <ReportSummaryBand Name="ReportSummary1" Top="319.85" Width="718.2" Height="37.8"/>
+    <PageFooterBand Name="PageFooter1" Top="361.65" Width="718.2" Height="18.9"/>
+  </ReportPage>
+</Report>

@@ -1,0 +1,41 @@
+<!--begin::Menu wrapper-->
+<div *ngIf="hasRequiredRole()" id="kt_app_sidebar_menu_scroll" class="scroll-y my-5 mx-3" data-kt-scroll="true"
+  data-kt-scroll-activate="true" data-kt-scroll-height="auto"
+  data-kt-scroll-dependencies="#kt_app_sidebar_logo, #kt_app_sidebar_footer"
+  data-kt-scroll-wrappers="#kt_app_sidebar_menu" data-kt-scroll-offset="5px" data-kt-scroll-save-state="true">
+
+  <!--begin::Menu-->
+
+  <div class="menu menu-column menu-rounded menu-sub-indention fw-semibold" id="#kt_app_sidebar_menu"
+    data-kt-menu="true" data-kt-menu-expand="false">
+
+    <div *ngFor="let item of menuItems; let i = index" class="menu-item menu-accordion" data-kt-menu-trigger="click"
+      routerLinkActive="here show" [routerLink]="item.title.toLocaleLowerCase() === 'home' ? item.routerLink : null"
+      [class.cursor-pointer]="item.title.toLocaleLowerCase() === 'home'">
+      <span class="menu-link">
+        <span class="menu-icon">
+          <app-keenicon [name]="item.icon" class="fs-3"></app-keenicon>
+        </span>
+        <span class="menu-title" [attr.data-link]="item.title.toLocaleLowerCase() === 'home' ? item.routerLink : ''">
+          {{ item.title }}
+        </span>
+        <span class="menu-arrow"></span>
+      </span>
+
+      <div *ngIf="item.subItems" class="menu-sub menu-sub-accordion" routerLinkActive="menu-active-bg">
+        <div *ngFor="let subItem of item.subItems" class="menu-item">
+          <a class="menu-link without-sub" routerLinkActive="active" [routerLink]="subItem.routerLink">
+            <span class="menu-bullet">
+              <span class="bullet bullet-dot"></span>
+            </span>
+            <span class="menu-title fs-7">{{ subItem.title }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!--end::Menu-->
+</div>
+<!--end::Menu wrapper-->

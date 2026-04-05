@@ -1,0 +1,149 @@
+<div class="row">
+  <div class="col-xl-12">
+    <div class="card card-xl-stretch mb-xl-8">
+      <div class="card-header border-0">
+        <h3 class="card-title align-items-start flex-column">
+          <span class="card-label fw-bolder fs-3 mb-1">User Master List</span>
+        </h3>
+        <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+          title="Click to add a users">
+          <div class="btn-group">
+            <a class="btn btn-xs btn-light-primary" (click)="openDisposalModal()">
+              <i class="bi bi-diagram-3 text-warning fs-4"></i>
+              Map SBU to Department
+            </a>
+
+            <a class="btn btn-xs btn-light-danger" (click)="clearAllFilters()">
+              <i class="bi bi-filter text-info fs-7"></i>
+              Clear Filters
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+<div class="row g-5">
+  <div class="col-12 col-xl-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <h3 class="card-title m-0">Trigger Verification Cycle</h3>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label">Cycle Month</label>
+          <input type="month" class="form-control" [(ngModel)]="triggerForm.cycleMonth" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Open Date (Optional)</label>
+          <input type="date" class="form-control" [(ngModel)]="triggerForm.openDate" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Window Days</label>
+          <input type="number" class="form-control" min="1" max="15" [(ngModel)]="triggerForm.verificationWindowDays" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Remarks</label>
+          <textarea class="form-control" rows="2" [(ngModel)]="triggerForm.remarks"></textarea>
+        </div>
+
+        <button class="btn btn-primary" (click)="triggerCycle()">Trigger Cycle</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title m-0">Cycle Control</h3>
+        <button class="btn btn-light-primary btn-sm" (click)="loadDashboard()">Refresh Stats</button>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label">Verification Cycle Id</label>
+          <input type="number" class="form-control" [(ngModel)]="verificationCycleId" />
+        </div>
+
+        <div class="mb-3" *ngIf="dashboard">
+          <div class="d-flex flex-wrap gap-3">
+            <span class="badge badge-light">Total: {{ dashboard.totalAssets }}</span>
+            <span class="badge badge-light-warning">Pending: {{ dashboard.pendingCount }}</span>
+            <span class="badge badge-light-info">Submitted: {{ dashboard.submittedCount }}</span>
+            <span class="badge badge-light-success">Approved: {{ dashboard.approvedCount }}</span>
+            <span class="badge badge-light-danger">Rejected: {{ dashboard.rejectedCount }}</span>
+            <span class="badge badge-light-primary">Final Approved: {{ dashboard.finalApprovedCount }}</span>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Final Comments</label>
+          <textarea class="form-control" rows="2" [(ngModel)]="finalizeComments"></textarea>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-light-primary" (click)="sendReminder()">Send Reminders</button>
+          <button class="btn btn-success" (click)="finalize(true)">Final Approve</button>
+          <button class="btn btn-danger" (click)="finalize(false)">Final Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="userMappings" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-scrollable modal-md">
+    <div class="modal-content shadow-lg border-0 rounded-3">
+      <!-- Header -->
+      <div class="modal-header p-3 border-0 bg-primary">
+        <h5 class="modal-title fw-bold text-light">Map SBU to Department</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-4">
+        <div class="table-scroll">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" />
+                </th>
+                <th>Department Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let dept of departmentList">
+                <td>
+                  <input type="checkbox" [(ngModel)]="dept.selected" />
+                </td>
+                <td>{{ dept.name }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer py-2 px-3 border-0">
+        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-sm btn-primary">
+          <i class="bi bi-save me-1"></i>Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>

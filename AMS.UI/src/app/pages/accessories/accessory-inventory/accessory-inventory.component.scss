@@ -1,0 +1,52 @@
+::ng-deep .cdk-overlay-container {
+  position: fixed !important;
+  z-index: 100000 !important; /* Set the required value */
+}
+
+.form-control-xs,
+.form-select-xs {
+  font-size: 0.85rem;
+  border-radius: 0.425rem;
+}
+
+.form-control-xs {
+  min-height: calc(0.3em + 0.3rem);
+  padding: 0.35rem 0.25rem;
+}
+
+.form-select-xs {
+  padding: 0.35rem 0.75rem 0.35rem 0.75rem;
+}
+
+.btn-sm,
+.btn-group-sm > .btn {
+  padding: calc(0.25rem + 1px) calc(0.5rem + 1px);
+}
+
+.container {
+  margin: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.15rem !important;
+}
+
+.table-responsive {
+  overflow-x: auto; /* Enables horizontal scrolling */
+  white-space: nowrap; /* Prevents text wrapping */
+  max-width: 100%; /* Prevents overflow beyond container */
+}
+.invalid-row {
+  background-color: #ffcccc !important; /* Light red */
+  transition: background-color 0.3s ease-in-out;
+}
+
+::ng-deep #exportModalPopUp .modal-body {
+  padding: 0 !important;
+}

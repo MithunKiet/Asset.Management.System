@@ -1,0 +1,140 @@
+<div class="form-container">
+	<div class="actions d-print-none">
+		<button type="button" class="btn-primary print-btn" (click)="printForm()">
+			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer" viewBox="0 0 16 16" style="margin-right: 6px;">
+			  <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+			  <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+			</svg>
+			Print Form
+		</button>
+	</div>
+
+	<div class="issue-form">
+		<div class="form-header">
+			<div class="brand-section">
+				<div class="brand">Haier</div>
+				<div class="subtitle">Inspired Living</div>
+			</div>
+			<div class="title-section">
+				<div class="title">IT Consumable &amp; Peripherals Issue Form</div>
+				<div class="doc-ref">Ref: IT-CONS-01</div>
+			</div>
+		</div>
+
+		<div class="meta-grid">
+			<div class="meta-col">
+				<div class="field">Name: <span>{{ userAssetTransactionHistory?.userInfo?.fullName }}</span></div>
+				<div class="field">Designation: <span>{{ userAssetTransactionHistory?.userInfo?.designationName }}</span></div>
+				<div class="field">Department: <span>{{ userAssetTransactionHistory?.userInfo?.departmentName }}</span></div>
+			</div>
+			<div class="meta-col">
+				<div class="field">Issued Date:
+					<span>
+						{{ userAssetTransactionHistory?.accessories?.[0]?.allocationDate | date: 'dd/MM/yyyy' : 'UTC' }}
+						<ng-container *ngIf="!userAssetTransactionHistory?.accessories?.[0]?.allocationDate">
+							{{ today | date: 'dd/MM/yyyy' }}
+						</ng-container>
+					</span>
+				</div>
+				<div class="field">Employee Code: <span>{{ userAssetTransactionHistory?.userInfo?.employeeCode }}</span></div>
+				<div class="field">Branch: <span>{{ userAssetTransactionHistory?.userInfo?.branchName }}</span></div>
+			</div>
+		</div>
+
+		<div class="table-wrapper">
+			<table class="items-table">
+				<thead>
+					<tr>
+						<th class="sn">S.No.</th>
+						<th>Item Description</th>
+						<th>Serial No</th>
+						<th>Asset Mapping</th>
+						<th class="qty">Qty.</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr *ngFor="let item of userAssetTransactionHistory?.accessories; let i = index">
+						<td class="sn">{{ i + 1 }}</td>
+						<td>
+							{{ item?.accessoryName }}
+							<span class="badge-subtle" *ngIf="item?.brandName">{{ item?.brandName }}</span>
+						</td>
+						<td>{{ item?.serialNumber || '-' }}</td>
+						<td>
+							<div class="" *ngIf="item?.assetName || item?.assetSerialNumber; else noAsset">
+								{{ item?.assetName || '-' }}
+								<div class="subline" *ngIf="item?.assetSerialNumber">SN: {{ item?.assetSerialNumber }}</div>
+							</div>
+							<ng-template #noAsset>
+								<div class="text-muted">-</div>
+							</ng-template>
+						</td>
+						<td class="qty">{{ item?.quantity }}</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="checkbox-row">
+			<div class="checkbox-item">Consumable <span class="box"></span></div>
+			<div class="checkbox-item">Returnable <span class="box"></span></div>
+		</div>
+
+		<div class="lines-section">
+			<div class="line-field">Value of requested items in Rs. <span class="line"></span></div>
+			<div class="line-field">Remarks: <span class="line"></span></div>
+			<div class="line-field">Purchase Invoice no <span class="line"></span></div>
+		</div>
+
+		<div class="approval">
+			<div class="approval-title">Approval for above Items</div>
+			
+			<div class="approval-block">
+				<div class="line-field">HOD Name: <span class="line">{{ userAssetTransactionHistory?.userInfo?.departmentHODName }}</span></div>
+				<div class="approval-grid">
+					<div class="signature-section">
+						<div class="signature-box">Sign Here</div>
+						<div class="signature-label">Sign of Employee</div>
+					</div>
+					<div class="signature-section">
+						<div class="signature-box">Sign Here</div>
+						<div class="signature-label">Sign of Dept HOD</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="approval-divider"></div>
+
+			<div class="approval-block">
+				<div class="line-field">IT HOD Name: <span class="line">{{ userAssetTransactionHistory?.userInfo?.ithodName }}</span></div>
+				<div class="approval-grid">
+					<div class="signature-section">
+						<div class="signature-box">{{ userAssetTransactionHistory?.userInfo?.itManager || 'Sign Here' }}</div>
+						<div class="signature-label">Sign of IT Manager</div>
+					</div>
+					<div class="signature-section">
+						<div class="signature-box">Sign Here</div>
+						<div class="signature-label">Sign of HOD</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-note">
+			Acknowledged by: 
+			<span class="footer-value">
+				{{ userAssetTransactionHistory?.acknowledgedBy?.fullName || userAssetTransactionHistory?.createdBy?.fullName || '-' }}
+			</span>
+			(WD ID: 
+			<span class="footer-value">
+				{{ userAssetTransactionHistory?.acknowledgedBy?.workdayId || userAssetTransactionHistory?.createdBy?.workdayId || '-' }}
+			</span>,
+			Emp Code: 
+			<span class="footer-value">
+				{{ userAssetTransactionHistory?.acknowledgedBy?.employeeCode || userAssetTransactionHistory?.createdBy?.employeeCode || '-' }}
+			</span>)
+			| Printed on: 
+			<span class="footer-value">{{ today | date: 'dd-MMM-yyyy hh:mm a' }}</span>
+		</div>
+	</div>
+</div>

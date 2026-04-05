@@ -1,0 +1,99 @@
+.user-list-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    width: 480px;
+    box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 12px;
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .live-pill {
+            background: #1976ff;
+            color: #fff;
+            font-size: 11px;
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+    }
+}
+
+.user-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f1f1;
+    transition: 0.2s;
+    cursor: pointer;
+
+    &:hover {
+        background: #f9fbff;
+        border-radius: 10px;
+        padding-left: 8px;
+    }
+
+    .status-icon {
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        margin-top: 8px;
+
+        &.online {
+            background: #27ae60;
+        }
+
+        &.idle {
+            background: #f1c40f;
+        }
+
+        &.offline {
+            background: #e74c3c;
+        }
+    }
+
+    .details {
+        display: flex;
+        flex-direction: column;
+
+        .username {
+            font-weight: 600;
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #666;
+
+            .dot {
+                height: 8px;
+                width: 8px;
+                border-radius: 50%;
+
+                &.online {
+                    background: #27ae60;
+                }
+
+                &.idle {
+                    background: #f1c40f;
+                }
+
+                &.offline {
+                    background: #e74c3c;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+export interface AppRole {
+    id: number;
+    name: string;
+    normalizedName: string;
+  }
+  

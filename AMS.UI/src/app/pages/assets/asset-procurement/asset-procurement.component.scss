@@ -1,0 +1,49 @@
+
+
+.col-unit-rate {
+    width: 120px;
+}
+
+.col-qty {
+    width: 80px;
+}
+
+.input-unit-rate {
+    width: 120px;
+    text-align: right;
+}
+
+.input-amount {
+    width: 100px;
+    text-align: right;
+}
+
+.input-qty {
+    width: 80px;
+    text-align: right;
+}
+
+.invalid-feedback {
+    display: none;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: #dc3545;
+}
+
+.is-invalid~.invalid-feedback,
+.is-invalid+.invalid-feedback {
+    display: block;
+}
+
+/* Amount cell – strong right alignment */
+.amount-cell {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    /* 🔥 KEY FIX */
+}
+
+/* Header alignment */
+.amount-header {
+    justify-content: flex-end;
+}

@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Gate Pass - {{GatePassNumber}}</title>
+
+    <style>
+        .emp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+            .emp-table th {
+                background: #f5f7fb;
+                font-weight: 600;
+                padding: 10px;
+                width: 130px;
+                border: 1px solid #ccc;
+            }
+
+            .emp-table td {
+                padding: 10px;
+                border: 1px solid #ccc;
+                white-space: nowrap;
+            }
+
+                .emp-table td:nth-child(2),
+                .emp-table td:nth-child(4),
+                .emp-table td:nth-child(6) {
+                    white-space: normal;
+                }
+
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 13px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 92%;
+            margin: 0 auto;
+            padding: 25px;
+        }
+
+        /* HEADER */
+        .header {
+            background: #0d6efd;
+            padding: 18px;
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .header h2 {
+                margin: 0;
+                line-height: 20px;
+                font-size: 22px;
+            }
+
+        .header-address {
+            font-size: 11px;
+            text-align: right;
+            width: 55%;
+            line-height: 15px;
+        }
+
+        .info-box {
+            margin-top: 15px;
+            line-height: 20px;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            margin-top: 25px;
+            padding: 8px;
+            background: #e9f1ff;
+            border-left: 4px solid #0d6efd;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-right-text {
+            font-size: 13px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 12.5px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 7px 10px;
+        }
+
+        th {
+            background: #f5f7fb;
+            font-weight: bold;
+        }
+
+        /* STATUS COLORS */
+        .approved {
+            color: #0a9100;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #d40000;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #c98900;
+            font-weight: bold;
+        }
+
+        /* SIGNATURE BOX */
+        .signature-box {
+            margin-top: 50px;
+            width: 40%;
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 1px solid black;
+            width: 85%;
+            margin: 40px auto 5px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h2>Gate Pass : {{GatePassNumber}}</h2>
+
+            <div class="header-address">
+                Haier Appliances India Pvt Ltd<br />
+                Plot No. H-6, DMIC Integrated Industrial Township,<br />
+                Greater Noida, Uttar Pradesh-201308
+            </div>
+        </div>
+
+        <div class="section-title">Employee Details</div>
+
+        <table class="emp-table">
+            <tr>
+                <th>Employee Name</th>
+                <td>{{CreatedByName}}</td>
+
+                <th>EMP Code</th>
+                <td>{{EmployeeCode}}</td>
+
+                <th>Date</th>
+                <td>{{CreatedDate}}</td>
+            </tr>
+
+            <tr>
+                <th>Department</th>
+                <td>{{DepartmentName}}</td>
+
+                <th>HR Position</th>
+                <td>{{DesignationName}}</td>
+
+                <th>Office/Location</th>
+                <td>{{BranchName}}</td>
+            </tr>
+
+            <tr>
+                <th>Workday ID</th>
+                <td>{{WorkdayId}}</td>
+
+                <th>Email</th>
+                <td>{{Email}}</td>
+
+                <th>Mobile</th>
+                <td>{{PersonalPhoneNumber}}</td>
+            </tr>
+        </table>
+
+
+
+        <!-- Vendor Section -->
+        <div class="section-title">Company Details</div>
+
+        <table class="emp-table">
+            <tr>
+                <th style="width:150px;">Name</th>
+                <td>{{VendorName}}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{VendorAddress}}</td>
+            </tr>
+        </table>
+
+        <!-- Asset Section -->
+        <div class="section-title">
+            <span>Asset Details</span>
+            <span class="section-right-text">QTY: {{AssetCount}}</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Admin Asset Code</th>
+                    <th>Serial Number</th>
+                    <th>Model</th>
+                    <th>Asset Type</th>
+                    <th>Original Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{AssetsRows}}
+            </tbody>
+        </table>
+
+        <!-- Pickup & Purpose -->
+        <div class="section-title">Pickup & Purpose</div>
+
+        <table class="emp-table">
+            <tr>
+                <th style="width:150px;">Purpose</th>
+                <td>{{Purpose}}</td>
+
+                <th style="width:150px;">Through</th>
+                <td>{{Through}}</td>
+            </tr>
+
+            <tr>
+                <th>Pickup By</th>
+                <td>{{PickupBy}}</td>
+
+                <th>Contact</th>
+                <td>{{PickupContactNo}}</td>
+            </tr>
+
+            <tr>
+                <th>Returnable Date</th>
+                <td>{{ReturnableDate}}</td>
+
+                <th>Remark</th>
+                <td style="white-space: normal; line-height: 18px;">{{Remark}}</td>
+            </tr>
+
+            <tr>
+                <th>From Location</th>
+                <td>{{FromlocationName}}</td>
+
+                <th>To Location</th>
+                <td>{{TolocationName}}</td>
+            </tr>
+        </table>
+
+
+        <!-- Approvals -->
+        <div class="section-title">
+            Approval Workflow
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Level</th>
+                    <th>Approver Name</th>
+                    <th>Status</th>
+                    <th>Action Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ApprovalRows}}
+            </tbody>
+        </table>
+
+        <!-- SIGNATURE -->
+        <div class="signature-box">
+            <div class="signature-line"></div>
+            Signature of Pickup Person
+        </div>
+
+    </div>
+</body>
+</html>

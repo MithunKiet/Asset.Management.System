@@ -1,0 +1,369 @@
+<div class="card card-xl-stretch mb-xl-8">
+
+  <!-- CARD HEADER -->
+<div class="card-header border-0 pt-5">
+  <div class="row align-items-center w-100">
+
+    <!-- LEFT : Status Dropdown -->
+    <div class="col-md-4">
+      <select
+        class="form-select form-select-sm w-200px"
+        [(ngModel)]="selectedStatus"
+        (change)="onStatusChange()"
+      >
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+
+    <!-- RIGHT : Title -->
+    <div class="col-md-8 text-end">
+      <h3 class="card-title mb-0">
+        <span class="card-label fw-bolder fs-3">Gate Pass List</span>
+      </h3>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- CARD BODY -->
+  <div class="card-body py-5">
+    <ag-grid-angular class="ag-theme-balham" style="width: 100%;" [style.height]="gridHeight" [columnDefs]="columnDefs"
+      [defaultColDef]="defaultColDef" [gridOptions]="gridOptions" [rowModelType]="'infinite'"
+      (gridReady)="onGridReady($event)">
+    </ag-grid-angular>
+  </div>
+
+</div>
+
+
+
+<app-modal #modalGatePassDetails [modalConfig]="modalGatePassDetailsConfig">
+
+  <!-- Title -->
+  <div class="p-3">
+    <h4 class="fw-bold text-primary mb-2">
+      Gate Pass: {{ selectedGatePassData?.gatePassNumber }}
+    </h4>
+  </div>
+
+  <!-- Employee Details -->
+  <div class="p-3 mb-4 rounded shadow-sm" style="background:#f9f9fc;border-left:4px solid #3e97ff;"
+    *ngIf="selectedGatePassData">
+
+    <h6 class="fw-bold mb-3 text-primary">
+      <app-keenicon name="information" class="me-1"></app-keenicon>
+      Pickup Details
+    </h6>
+
+    <div class="row">
+      <div class="col-md-6">
+        <p><strong>Person Name:</strong> {{ selectedGatePassData.pickupBy }}</p>
+
+      </div>
+
+      <div class="col-md-6">
+        <p><strong>Mobile No:</strong> {{ selectedGatePassData.pickupContactNo }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Asset List -->
+  <div class="p-3 mb-4 rounded shadow-sm" style="background:#f9f9fc;border-left:4px solid #50cd89;"
+    *ngIf="selectedGatePassData?.assets?.length">
+
+    <h6 class="fw-bold mb-3 text-success">
+      <app-keenicon name="devices" class="me-1"></app-keenicon>
+      Asset Details ({{ selectedGatePassData.assets.length }})
+    </h6>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle bg-white">
+        <thead class="table-light">
+          <tr>
+            <th>Asset Code</th>
+            <th>Serial Number</th>
+            <th>Asset</th>
+            <th>Asset Type</th>
+            <th>Model</th>
+            <th>Original Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of selectedGatePassData.assets">
+            <td>{{ a.adminAssetCode }}</td>
+            <td>{{ a.serialNumber }}</td>
+            <td>{{ a.asset }}</td>
+            <td>{{ a.assetType }}</td>
+            <td>{{ a.model }}</td>
+            <td>{{ a.originalValue }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+  <!-- ================== APPROVAL PANEL SECTION ================== -->
+  <div class="p-3 mb-4 rounded shadow-sm" style="background:#fff7e6;border-left:4px solid #ffa500;"
+    *ngIf="selectedGatePassData?.approvals?.length">
+
+    <h6 class="fw-bold mb-3 text-warning">
+      <app-keenicon name="shield-tick" class="me-1"></app-keenicon>
+      Take Action (Approval Panel)
+    </h6>
+
+    <!-- Approval Flow Display -->
+    <table class="table table-bordered bg-white mb-4">
+      <thead class="table-light">
+        <tr>
+          <th>Level</th>
+          <th>Approver</th>
+          <th>Status</th>
+          <th>Remark</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let a of selectedGatePassData.approvals">
+          <td>{{ a.levelName }}</td>
+          <td>{{ a.approverName }}</td>
+          <td>
+            <span class="badge bg-warning" *ngIf="a.status=='Pending'">Pending</span>
+            <span class="badge bg-success" *ngIf="a.status=='Approved'">Approved</span>
+            <span class="badge bg-danger" *ngIf="a.status=='Rejected'">Rejected</span>
+          </td>
+          <td>{{ a.remark || '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- APPROVE / REJECT BUTTONS for current user -->
+    <div *ngIf="canTakeAction()" class="mt-3">
+
+      <label class="fw-bold mb-2">Remark</label>
+      <textarea class="form-control mb-3" [(ngModel)]="approvalRemark"></textarea>
+
+      <button class="btn btn-success me-2" (click)="approveGatePass()">Approve</button>
+      <button class="btn btn-danger" (click)="rejectGatePass()">Reject</button>
+
+    </div>
+
+  </div>
+  <!-- ================== END APPROVAL PANEL ================== -->
+
+
+</app-modal>
+
+<app-modal #modalApprovalDetails [modalConfig]="modalApprovalDetailsConfig">
+
+  <div class="p-3 mb-3 rounded shadow-sm" style="background:#f9f9fc;border-left:4px solid #f6c23e;"
+    *ngIf="selectedApprovalData">
+
+    <h6 class="fw-bold mb-3 text-warning">
+      <app-keenicon name="shield-tick" class="me-1"></app-keenicon>
+      Approval Status Flow
+    </h6>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped bg-white">
+        <thead class="table-light">
+          <tr>
+            <th>Level</th>
+            <th>Approver</th>
+            <th>Status</th>
+            <th>Remark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of selectedApprovalData.approvals">
+            <td>{{ a.levelName }}</td>
+            <td>{{ a.approverName }}</td>
+
+            <td>
+              <span *ngIf="a.status === 'Pending'" class="badge bg-warning">Pending</span>
+              <span *ngIf="a.status === 'Approved'" class="badge bg-success">Approved</span>
+              <span *ngIf="a.status === 'Rejected'" class="badge bg-danger">Rejected</span>
+            </td>
+
+            <td>{{ a.remark || '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</app-modal>
+
+
+<app-modal #modalNewGatePassEdit [modalConfig]="modalNewGatePassEditModel">
+
+  <!-- ================= SELECTED ITEMS ================= -->
+  <div *ngIf="selectedAsset || gatePassDto.selectedAssets.length"
+       class="p-3 mb-4 rounded shadow-sm"
+       style="background:#f9f9fc;border-left:4px solid #3e97ff;">
+
+    <h6 class="fw-bold mb-3 text-primary">
+      <app-keenicon name="information" class="me-1"></app-keenicon>
+      Selected Asset Details
+    </h6>
+
+    <div *ngIf="selectedAsset" class="badge bg-light text-dark p-3 w-100">
+      <strong>SAP Code:</strong> {{ selectedAsset.sapCode }} |
+      <strong>Serial:</strong> {{ selectedAsset.serialNumber }} |
+      <strong>Asset:</strong> {{ selectedAsset.asset }} |
+      <strong>Type:</strong> {{ selectedAsset.assetType }} |
+      <strong>Model:</strong> {{ selectedAsset.model }} |
+      <strong>Value:</strong> {{ selectedAsset.originalValue }}
+    </div>
+  </div>
+
+  <!-- ================= FORM ================= -->
+  <div class="row g-4 px-3">
+
+    <!-- Model -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Model Type</label>
+      <select class="form-select form-select-sm"
+              [(ngModel)]="gatePassDto.model"
+              (change)="onModelChange()">
+        <option value="">-- Select --</option>
+        <option value="Returnable">Returnable</option>
+        <option value="Non-Returnable">Non-Returnable</option>
+      </select>
+    </div>
+
+    <!-- Current Date -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Current Date</label>
+      <mat-form-field appearance="outline" class="w-100">
+        <input matInput [value]="selectedDate | date:'dd-MM-yyyy'" disabled>
+      </mat-form-field>
+    </div>
+
+    <!-- Vendor Name -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Company Name</label>
+      <input class="form-control form-control-sm"
+             [(ngModel)]="gatePassDto.vendorname">
+    </div>
+  </div>
+
+  <div class="row g-4 px-3 mt-2">
+
+    <!-- Address -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Company Address</label>
+      <textarea rows="2"
+                class="form-control form-control-sm"
+                [(ngModel)]="gatePassDto.vendoraddress"></textarea>
+    </div>
+
+    <!-- Through -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Through</label>
+      <select class="form-select form-select-sm"
+              [(ngModel)]="gatePassDto.through">
+        <option value="">-- Select --</option>
+        <option value="Hand">By Hand</option>
+        <option value="Courier">Courier</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <!-- Purpose -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Purpose</label>
+      <select class="form-select form-select-sm"
+              [(ngModel)]="gatePassDto.purpose">
+        <option value="">-- Select --</option>
+        <option value="Repair">Repair</option>
+        <option value="Disposal">Disposal</option>
+        <option value="WFH">WFH</option>
+        <option value="Officialuse">Official Use</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+  </div>
+
+    <div class="row g-4 px-3 mt-2">
+
+  <div class="col-md-4">
+      <div class="fw-semibold mb-2">
+        <label for="fromlocationId" class="fw-semibold mb-2">From Location</label>
+        <select id="fromlocationId" class="form-select form-select-sm"
+          [(ngModel)]="gatePassDto.fromlocationId" [ngModelOptions]="{standalone: true}">
+          <option value="0">Select Branch</option>
+          <option *ngFor="let branch of branches" [value]="branch.id">
+            {{ branch.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="fw-semibold mb-2">
+        <label for="tolocationId" class="fw-semibold mb-2">To Location</label>
+        <select id="tolocationId" class="form-select form-select-sm" [(ngModel)]="gatePassDto.tolocationId"
+          [ngModelOptions]="{standalone: true}">
+          <option value="0">Select Branch</option>
+          <option *ngFor="let branch of branches" [value]="branch.id">
+            {{ branch.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+     <!-- Pickup -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Pickup Person</label>
+      <input class="form-control form-control-sm"
+             [(ngModel)]="gatePassDto.pickupBy">
+    </div>
+
+    </div>
+
+    
+  <div class="row g-4 px-3 mt-2">
+
+   
+
+    <!-- Contact -->
+    <div class="col-md-4">
+      <label class="fw-semibold mb-2">Contact No</label>
+      <input class="form-control form-control-sm"
+             maxlength="10"
+             [(ngModel)]="gatePassDto.pickupContactNo"
+             (input)="enforceMaxLength($event)">
+    </div>
+
+    <div class="col-md-8">
+      <label class="fw-semibold mb-2">Remark</label>
+      <textarea rows="3"
+                class="form-control form-control-sm"
+                [(ngModel)]="gatePassDto.remark"></textarea>
+    </div>
+  </div>
+
+  <!-- Return Date -->
+  <div class="row g-4 px-3 mt-2" *ngIf="isReturnable">
+    <div class="col-md-4" *ngIf="isReturnable">
+      <label class="fw-semibold mb-2">Return Date</label>
+      <mat-form-field appearance="outline" class="w-100">
+        <input matInput
+               [matDatepicker]="picker1"
+               [(ngModel)]="gatePassDto.returnableDate">
+        <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+      </mat-form-field>
+
+      <small class="text-danger" *ngIf="dateError">
+        Returnable date must be greater than today
+      </small>
+    </div>
+  </div>
+
+</app-modal>

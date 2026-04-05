@@ -1,0 +1,25 @@
+.link-cell {
+  color: #007bff;
+  font-weight: 600;
+  cursor: pointer;
+  //text-decoration: underline;
+}
+:host ::ng-deep .link-cell {
+  color: #0d6efd !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  //text-decoration: underline !important;
+}
+
+:host ::ng-deep .link-cell:hover {
+  color: #084298 !important;
+}
+
+:host ::ng-deep .status-link {
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  padding: 6px 10px !important;
+}
+:host ::ng-deep .status-link:hover {
+  opacity: 0.8;
+}

@@ -1,0 +1,42 @@
+<div class="user-list-card">
+
+    <div class="header">
+        <h4>Active Users</h4>
+        <span class="live-pill">Live</span>
+    </div>
+
+    <div *ngIf="users.length === 0" class="empty">
+        No active users
+    </div>
+
+    <div class="user-item" *ngFor="let u of users">
+
+        <div class="status-icon" [ngClass]="u.status"></div>
+
+        <div class="details">
+            <div class="username">{{ u.userName }}</div>
+
+            <div class="meta">
+
+                <!-- ❌ Small dot hataya -->
+
+                <ng-container [ngSwitch]="u.status">
+
+                    <span *ngSwitchCase="'online'">
+                        🟢 Online · Active now
+                    </span>
+
+                    <span *ngSwitchCase="'idle'">
+                        🟡 Idle · Last seen {{ u.lastActivityTime | date:'shortTime' }}
+                    </span>
+
+                    <span *ngSwitchCase="'offline'">
+                        🔴 Offline · Last Active {{ u.lastActivityTime | date:'shortTime' }}
+                    </span>
+
+                </ng-container>
+            </div>
+        </div>
+
+    </div>
+</div>

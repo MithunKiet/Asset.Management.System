@@ -1,0 +1,52 @@
+.status-badge {
+  font-weight: 500;
+  border-radius: 0.5rem;
+  padding: 0.4em 0.8em;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+
+  &.pending {
+    background-color: #fbbf24; // Amber 400
+    color: #3b3b3b;
+  }
+
+  &.in-transit {
+    background-color: #38bdf8; // Sky 400
+    color: #0f172a;
+  }
+
+  &.approved {
+    background-color: #22c55e; // Green 500
+    color: #fff;
+  }
+
+  &.rejected {
+    background-color: #ef4444; // Red 500
+    color: #fff;
+  }
+
+  &.disposal {
+    background-color: #94a3b8; // Slate 400
+    color: #fff;
+  }
+
+  &.completed {
+    background-color: #3b82f6; // Blue 500
+    color: #fff;
+  }
+
+  &.cancelled {
+    background-color: #1e293b; // Slate 800
+    color: #fff;
+  }
+
+  &.accepted {
+    background-color: #14b8a6; // Teal 500
+    color: #fff;
+  }
+  &.acceptance {
+    background-color: #14b8a6; // Teal 500
+    color: #fff;
+  }
+}

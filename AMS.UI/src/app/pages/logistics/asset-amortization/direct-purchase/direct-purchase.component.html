@@ -1,0 +1,542 @@
+<div class="row no-print">
+
+    <div class="row g-2 align-items-center flex-wrap mb-2">
+        <!-- Serial Number -->
+        <div class="col-md-4">
+            <input type="text" class="form-control form-control-sm"
+                placeholder="Search by Request No, Workday ID, Name, Serial Number, Asset, Model, Warehouse"
+                [(ngModel)]="filters.searchTxt" />
+        </div>
+
+        <!-- From Date-->
+        <div class="col-md-2">
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerFrom" placeholder="From Date" [(ngModel)]="filters.fromDate">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                <mat-datepicker #pickerFrom></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <!-- To Date -->
+        <div class="col-md-2">
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput [matDatepicker]="pickerTo" placeholder="To Date" [(ngModel)]="filters.toDate">
+                <mat-datepicker-toggle matIconSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                <mat-datepicker #pickerTo></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-md-3">
+            <div class="btn-group w-100" role="group" aria-label="Filter actions">
+                <!-- Reset Button -->
+                <button type="button" class="btn btn btn-sm btn-danger flex-fill" (click)="reset('filteredRMItems')">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                </button>
+
+                <!-- Apply Filters Button -->
+                <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="applyFilteredItems()">
+                    <i class="bi bi-funnel me-1"></i> Apply Filters
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+<div *ngIf="filteredDetails.length > 0; else noData" class="table-responsive">
+    <div class="table-responsive" style="max-width:100%; overflow-x:auto; max-height: 570px;">
+        <table class="table table-bordered table-hover table-sm align-middle w-auto text-nowrap">
+            <thead class="table-light" style="position: sticky; top: 0; z-index: 2;">
+                <tr>
+                    <th>#</th>
+
+                    <th class="text-center">Is Amortized</th>
+                    <th>Request No.</th>
+                    <th>Request Date</th>
+                    <th>Asset</th>
+                    <th class="text-center">Qty</th>
+                    <th>Type</th>
+                    <th>Warehouse</th>
+                    <th>Requester</th>
+                    <th>Status</th>
+                    <th class="text-center">Quote(s)</th>
+                    <th>OAS Code</th>
+                    <th>Vendor</th>
+                    <th class="text-center">PO Doc(s)</th>
+                    <th>Amount</th>
+                    <th>Paid Amount</th>
+                    <th>Installment </th>
+                    <th>Pay Installment </th>
+                    <th>Move to Asset</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of filteredDetails; let i = index">
+                    <td>{{ i + 1 }}</td>
+
+                    <td class="text-center">{{ item.isAmortized==true?'Amortized':'Direct Pur.'}}</td>
+                    <td>{{ item.requestNumber}}</td>
+                    <td>{{ item.requestDate | date: 'dd-MMM-yyyy' }}</td>
+                    <td>{{ item.asset }}</td>
+                    <td class="text-center">{{ item.quantity }}</td>
+                    <td>{{ item.type }}</td>
+                    <td>{{ item.warehouse }}</td>
+                    <td>{{ item.createdName }} ({{item.workdayId
+                        }})</td>
+
+                    <td>
+                        <span class="status-badge" [ngClass]="{
+                        'pending': item.status?.toLowerCase() === 'pending',
+                        'approved': item.status === 'Approved',
+                        'rejected': item.status === 'Rejected',
+                        'pouploded': item.status === 'POUploded'
+                        }">
+                            {{ item.status }}
+                        </span>
+                    </td>
+
+                    <td class="text-center">
+                        <input type="file" #fileInput class="d-none" multiple (change)="onFileSelected($event, item)" />
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <ng-container *ngIf="item?.amortizationQuotationDocuments.length==0 as hasFiles">
+                                <button type="button" class="icon-btn upload-btn" (click)="fileInput.click()">
+                                    <i class="bi bi-upload"></i>
+                                </button>
+                            </ng-container>
+
+                            <ng-container *ngIf="item?.amortizationQuotationDocuments?.length > 0 as hasFiles">
+                                <button type="button" class="icon-btn view-btn"
+                                    *ngIf="item.amortizationQuotationDocuments && item.amortizationQuotationDocuments.length > 0"
+                                    (click)="onViewFiles(item)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </ng-container>
+                        </div>
+                    </td>
+                    <td>{{item.oasCode}}</td>
+                    <td>{{item.vendor}}</td>
+
+                    <td class="text-center">
+                        <input type="file" #fileInput class="d-none" multiple (change)="onFileSelected($event, item)" />
+                        <div class="d-flex justify-content-center gap-2">
+                            <ng-container *ngIf="item?.amortizationPurchaseOrderDocuments?.length > 0 as hasFiles">
+                                <button type="button" class="icon-btn view-btn"
+                                    (click)="onViewPurchaseOrderFiles(item)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </ng-container>
+                        </div>
+                    </td>
+                    <td class="text-center">{{item.amount}}</td>
+                    <td class="text-center">
+                        <div *ngIf="sum(item.assetAmortizationInstallments, 'paidAmount')">{{
+                            sum(item.assetAmortizationInstallments, 'paidAmount') }}</div>
+                    </td>
+                    <td class="text-center">
+                        <div *ngIf="item.amount">{{ item.assetAmortizationInstallments?.length || 0 }}/{{
+                            item.installment ||
+                            0 }}</div>
+                    </td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-primary fs-8" (click)="openPayInstallmentModal(item)"
+                            *ngIf="sum(item.assetAmortizationInstallments, 'paidAmount')!=item.amount &&  item.amount">
+                            <i class="bi bi-wallet2 fs-8"></i> Pay
+                        </button>
+                    </td>
+                    <td class="text-center">
+                        <ng-container
+                            *ngIf="sum(item.assetAmortizationInstallments, 'paidAmount') === item.amount && !item.isMovedToInventory; else alreadyMoved">
+                            <button class="btn btn-sm btn-warning fs-8" (click)="openMoveInstallmentModal(item)">
+                                <i class="bi bi-arrow-right-circle fs-8"></i> Move
+                            </button>
+                        </ng-container>
+                        <ng-template #alreadyMoved>
+                            <span *ngIf="sum(item.assetAmortizationInstallments, 'paidAmount') === item.amount"
+                                class="badge bg-success fs-8 text-white" style="padding: 10px 17px 10px 17px;">
+                                Moved
+                            </span>
+                        </ng-template>
+                    </td>
+
+                    <td>
+                        {{item.approverRemarks}}
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<ng-template #noData>
+    <div class="text-center text-muted py-5">
+        No items found for this request.
+    </div>
+</ng-template>
+<div class="row g-2 align-items-center flex-wrap mb-2 d-none">
+    <div class="col-md-10">
+    </div>
+    <!-- Buttons -->
+    <div class="col-md-2" *ngIf="filters.isAmortized!=null">
+        <div class="btn-group w-100" role="group" aria-label="Filter actions">
+            <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="openupdateOASPODocModel()">
+                <i class="bi bi-check2-circle me-1"></i> Update OAS/PO
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- 📸 Document Preview Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content shadow-lg border-0 rounded-3">
+
+            <!-- Header -->
+            <div class="modal-header bg-light py-2 px-3">
+                <h5 class="modal-title fw-bold" id="documentModalLabel">
+                    📁 Documents for Request: {{ selectedRequestNumber }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <ng-container *ngIf="documents.length > 0; else noDocs">
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-4 col-6" *ngFor="let doc of documents">
+                            <div class="card document-card">
+
+
+                                <!-- IMAGE FILES -->
+                                <img *ngIf="['.jpg','.jpeg','.png','.gif','.webp'].includes(doc.documentType?.toLowerCase())"
+                                    [src]="doc.baseApiUrl + doc.filePath" class="card-img-top rounded-top"
+                                    alt="{{ doc.fileName }}"
+                                    (click)="openImagePreview(doc.baseApiUrl + doc.filePath)" />
+
+                                <!-- PDF -->
+                                <div *ngIf="doc.documentType?.toLowerCase() === '.pdf'" class="file-icon-box"
+                                    (click)="openPdf(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-pdf file-icon pdf-color"></i>
+                                </div>
+
+                                <!-- ZIP -->
+                                <div *ngIf="['.zip','.rar','.7z'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-zipper file-icon zip-color"></i>
+                                </div>
+
+                                <!-- WORD -->
+                                <div *ngIf="['.doc','.docx'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-word file-icon word-color"></i>
+                                </div>
+
+                                <!-- PPT -->
+                                <div *ngIf="['.ppt','.pptx'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-powerpoint file-icon ppt-color"></i>
+                                </div>
+
+                                <!-- EXCEL -->
+                                <div *ngIf="['.xls','.xlsx'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-excel file-icon excel-color"></i>
+                                </div>
+
+                                <div class="card-body p-2">
+                                    <p class="text-truncate mb-1 fw-semibold small"> {{ doc.fileName }} </p> <small
+                                        class="text-muted"> {{ doc.createdDate | date:'dd-MM-yyyy, hh:mm a' }} </small>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </ng-container>
+
+                <ng-template #noDocs>
+                    <p class="text-muted mb-0 text-center py-3">
+                        No documents uploaded for this request.
+                    </p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 🖼️ Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content border-0 image-preview-bg">
+            <div class="modal-body text-center">
+                <img [src]="previewImageUrl" class="img-fluid rounded-3 shadow" style="max-height: 85vh;" />
+            </div>
+            <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-3"
+                data-bs-dismiss="modal">
+                ✖
+            </button>
+        </div>
+    </div>
+
+</div>
+<div class="modal fade" id="updateOASPODoc" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content shadow-lg border-0 rounded-3">
+
+            <!-- Header -->
+            <div class="modal-header bg-light py-2 px-3">
+                <h5 class="modal-title fw-bold" id="documentModalLabel">
+                    Update/Upload OAS,PO Documants
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <ng-container>
+                    <div class="row g-3">
+
+                        <!-- OAS Code -->
+                        <div class="col-md-4">
+                            <label class="required fw-semibold fs-6 mb-1">OAS Code</label>
+                            <input type="text" class="form-control form-control-sm" [(ngModel)]="OASCode"
+                                (input)="OASCode = OASCode.toUpperCase()" placeholder="Enter OAS Code" required />
+                        </div>
+
+                        <!-- Vendor -->
+                        <div class="col-md-4">
+                            <label class="required fw-semibold fs-6 mb-1">Vendor</label>
+                            <select id="vendorId" class="form-select form-select-sm" [(ngModel)]="VendorId" required>
+                                <option value="0">Select Vendor</option>
+                                <option *ngFor="let vendor of vendors" [value]="vendor.id">
+                                    {{ vendor.name }} ({{ vendor.sapCode }})
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Files -->
+                        <div class="col-md-4">
+                            <label class="required fw-semibold fs-6 mb-1">Upload Purchase Order Files</label>
+                            <input type="file" id="fileInputPO" class="form-control form-control-sm" multiple
+                                (change)="onFilesSelected($event)" />
+                        </div>
+
+                    </div>
+
+                    <div class="row g-3 mt-1">
+
+                        <!-- Amount -->
+                        <div class="col-md-6">
+                            <label class="required fw-semibold fs-6 mb-1">Amount</label>
+                            <input type="number" class="form-control form-control-sm text-end" [(ngModel)]="Amount"
+                                placeholder="Amount" required />
+                        </div>
+
+                        <!-- Installment -->
+                        <div class="col-md-6" *ngIf="filters.isAmortized">
+                            <label class="required fw-semibold fs-6 mb-1">Installment</label>
+                            <input type="number" class="form-control form-control-sm text-end" [(ngModel)]="Installment"
+                                placeholder="Number of Installments" required />
+                        </div>
+
+                    </div>
+                </ng-container>
+
+                <div class="row g-2 align-items-center flex-wrap mb-2">
+                    <div class="col-md-10">
+                    </div>
+                    <!-- Buttons -->
+                    <div class="col-md-2">
+                        <div class="btn-group w-100" role="group" aria-label="Filter actions">
+                            <button type="button" class="btn btn-sm btn-primary flex-fill"
+                                (click)="submitAmortizationPurchaseOrder()">
+                                <i class="bi bi-check2-circle me-1"></i> Submit
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="payInstallmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog">
+        <div class="modal-content shadow-lg border-0">
+
+            <!-- Enhanced Header -->
+            <div class="modal-header bg-primary text-white border-bottom-0 rounded-top">
+                <div class="d-flex align-items-center w-100">
+                    <i class="fas fa-credit-card me-2 fs-5"></i>
+                    <h5 class="modal-title fw-bold mb-0 flex-grow-1">
+                        Installment Payment
+                    </h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+            </div>
+
+            <!-- Request Number Badge -->
+            <div class="px-4 pt-3">
+                <span class="badge bg-light text-dark fs-6 fw-normal px-3 py-2">
+                    <i class="fas fa-hashtag me-1 text-primary"></i>
+                    {{ selectedAsset?.requestNumber }} - {{ selectedAsset?.asset }}
+                </span>
+            </div>
+
+            <div class="modal-body px-4 pb-4 pt-3">
+
+                <!-- Enhanced Asset Summary -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light py-3">
+                        <h6 class="mb-0 fw-bold d-flex align-items-center">
+                            <i class="fas fa-chart-pie me-2 text-primary"></i>
+                            Payment Summary
+                        </h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="row g-0">
+                            <div class="col-md-6 p-3 border-end">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-muted">Total Amount:</span>
+                                    <span class="fw-bold text-dark">{{ selectedAsset?.amount }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-muted">Total Installments:</span>
+                                    <span class="fw-bold text-dark">{{ selectedAsset?.installment }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-muted">Paid Installments:</span>
+                                    <span class="fw-bold text-success">{{ installmentForm.paidInstallments }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted">Remaining:</span>
+                                    <span class="fw-bold text-danger">
+                                        {{ installmentForm.installment - installmentForm.paidInstallments }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small class="text-muted">Payment Progress</small>
+                        <small class="text-muted">
+                            {{ installmentForm.paidInstallments }}/{{ selectedAsset?.installment }}
+                        </small>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" role="progressbar"
+                            [style.width]="(installmentForm.paidInstallments / selectedAsset?.installment * 100) + '%'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Form -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light py-3">
+                        <h6 class="mb-0 fw-bold d-flex align-items-center">
+                            <i class="fas fa-money-check me-2 text-primary"></i>
+                            Payment Details
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-medium text-dark">Installment No.</label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-list-ol text-muted"></i>
+                                        </span>
+                                        <input type="number" class="form-control border-start-0 ps-0"
+                                            [value]="installmentForm.nextInstallmentNo" disabled />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-medium text-dark">Amount</label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-rupee-sign text-muted"></i>
+                                        </span>
+                                        <input type="number" class="form-control border-start-0 ps-0"
+                                            [value]="installmentForm.perInstallmentAmount" disabled />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-medium text-dark">Payment Date</label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-calendar text-muted"></i>
+                                        </span>
+                                        <input type="date" class="form-control border-start-0 ps-0"
+                                            [(ngModel)]="installmentForm.paymentDate" name="paymentDate" />
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-medium text-dark">Remarks</label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-light align-items-start pt-2 border-end-0">
+                                            <i class="fas fa-sticky-note text-muted"></i>
+                                        </span>
+                                        <textarea class="form-control border-start-0 ps-0" rows="2"
+                                            [(ngModel)]="installmentForm.remarks" name="remarks"></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Enhanced Footer -->
+            <div class="modal-footer bg-light rounded-bottom border-top">
+                <button class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i> Cancel
+                </button>
+                <button class="btn btn-primary btn-sm px-3" (click)="submitInstallment()">
+                    <i class="fas fa-paper-plane me-1"></i> Submit Payment
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="moveAssetModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header p-3 bg-info">
+                <h5 class="modal-title text-white">Move Asset Inventory</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body p-2">
+                <app-move-asset [selectedAsset]="selectedItemForMove"></app-move-asset>
+            </div>
+        </div>
+    </div>
+</div>

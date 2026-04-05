@@ -1,0 +1,25 @@
+/* Global z-index override */
+::ng-deep .cdk-overlay-container {
+  z-index: 3000 !important;
+}
+
+
+/* For high-priority calendar overlay */
+::ng-deep .calendar-high-z {
+  position: absolute !important;
+  z-index: 4000 !important;
+}
+
+/* OPTIONAL: Only use this if calendar is going off-screen or to the left */
+
+::ng-deep .cdk-overlay-pane {
+  z-index: 3999 !important;
+}
+
+::ng-deep .modal-content {
+  overflow: visible !important;
+  position: relative !important;
+}
+mat-form-field button[mat-icon-button] {
+  margin-left: auto;
+}

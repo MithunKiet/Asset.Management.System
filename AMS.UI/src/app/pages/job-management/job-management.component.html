@@ -1,0 +1,308 @@
+<!-- Header Card -->
+<div class="card card-custom gutter-b mb-5">
+    <div class="card-header border-0 pt-5">
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bolder fs-3 mb-1">Job Management</span>
+            <span class="text-muted mt-1 fw-bold fs-7">
+                Manage and monitor recurring jobs
+                <span *ngIf="isRefreshing" class="ms-3 text-primary">
+                    <i class="fas fa-circle-notch fa-spin fs-8 me-1"></i> Refreshing...
+                </span>
+            </span>
+        </h3>
+        <div class="card-toolbar">
+            <button class="btn btn-sm btn-light-primary me-2" [disabled]="isInitialLoad || isRefreshing" (click)="refresh()">
+                <i class="fas fa-sync pe-2" [class.fa-spin]="isRefreshing"></i> Refresh
+            </button>
+            <button class="btn btn-sm btn-primary me-2" [disabled]="isActionLoading" (click)="runAll()">
+                <i class="fas fa-play pe-2"></i> Run All
+            </button>
+            <button class="btn btn-sm btn-danger me-2" [disabled]="isActionLoading" (click)="stopAll()">
+                <i class="fas fa-stop pe-2"></i> Stop All
+            </button>
+            <button class="btn btn-sm btn-info" [disabled]="isActionLoading" (click)="runReportNow()">
+                <i class="fas fa-file-alt pe-2"></i> Run Report Now
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<div class="row g-5 g-xl-8 mb-5">
+    <div class="col-xl-3">
+        <div class="card bg-light-primary">
+            <div class="card-body">
+                <h4 class="card-title fw-bolder text-primary">Total Recurring</h4>
+                <div class="fs-1 fw-bolder">{{ stats.totalRecurring }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <div class="card bg-light-success">
+            <div class="card-body">
+                <h4 class="card-title fw-bolder text-success">Running Now</h4>
+                <div class="fs-1 fw-bolder">{{ stats.runningNow }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <div class="card bg-light-danger">
+            <div class="card-body">
+                <h4 class="card-title fw-bolder text-danger">Failed</h4>
+                <div class="fs-1 fw-bolder">{{ stats.failed }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <div class="card bg-light-warning">
+            <div class="card-body">
+                <h4 class="card-title fw-bolder text-warning">Next Run</h4>
+                <div class="fs-3 fw-bolder text-truncate">{{ stats.nextRun }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Left column: tables -->
+    <div class="col-lg-8">
+
+        <!-- Processing Jobs -->
+        <div class="card card-custom mb-5">
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder">Processing Jobs</span>
+                    <span class="text-muted mt-1 fw-bold fs-7">Jobs currently being processed by Hangfire</span>
+                </h3>
+            </div>
+            <div class="card-body py-3">
+                <!-- Initial load spinner -->
+                <div *ngIf="isInitialLoad" class="d-flex justify-content-center align-items-center" style="height: 100px;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="table-responsive" *ngIf="!isInitialLoad">
+                    <table class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
+                        <thead>
+                            <tr class="fw-bolder text-muted">
+                                <th>Job ID</th>
+                                <th>Method</th>
+                                <th>State</th>
+                                <th>Server</th>
+                                <th>Started</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngIf="runningJobs.length === 0">
+                                <td colspan="6" class="text-center text-muted py-5">
+                                    <i class="fas fa-check-circle text-success fs-4 me-2"></i>
+                                    No jobs currently being processed
+                                </td>
+                            </tr>
+                            <tr *ngFor="let job of runningJobs">
+                                <td class="text-muted fs-8">{{ job.jobId || 'N/A' }}</td>
+                                <td class="fw-bold">{{ job.method || 'N/A' }}</td>
+                                <td>
+                                    <span class="badge badge-light-primary">{{ job.inProcessingState || 'Processing' }}</span>
+                                </td>
+                                <td class="text-muted fs-8">{{ job.serverId || '-' }}</td>
+                                <td>{{ job.startedAt ? (job.startedAt | date:'medium') : '-' }}</td>
+                                <td class="text-end">
+                                    <button class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
+                                            title="View Status"
+                                            [disabled]="isActionLoading"
+                                            [class.btn-active-color-primary]="selectedJobId !== job.jobId"
+                                            [class.active]="selectedJobId === job.jobId"
+                                            (click)="viewStatus(job.jobId)">
+                                        <i class="fs-6" [class.fas]="true" [class.fa-eye]="selectedJobId !== job.jobId" [class.fa-eye-slash]="selectedJobId === job.jobId"></i>
+                                    </button>
+                                    <button class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
+                                            title="Stop Job"
+                                            [disabled]="isActionLoading"
+                                            (click)="stopJob(job.jobId)">
+                                        <i class="fas fa-stop fs-6"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Inline Job Status Panel -->
+                <div *ngIf="selectedJobStatus" class="mt-3 p-4 rounded bg-light-info border border-info border-dashed">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bolder text-info mb-0">
+                            <i class="fas fa-info-circle me-2"></i>Job Status: {{ selectedJobId }}
+                        </h6>
+                        <button class="btn btn-icon btn-sm btn-light" title="Close" (click)="closeStatusPanel()">
+                            <i class="fas fa-times fs-7"></i>
+                        </button>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6 col-md-4">
+                            <div class="text-muted fs-8 fw-bold mb-1">Cron</div>
+                            <span class="badge badge-light-info">{{ selectedJobStatus.cron }}</span>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="text-muted fs-8 fw-bold mb-1">Queue</div>
+                            <span class="fw-bold">{{ selectedJobStatus.queue }}</span>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="text-muted fs-8 fw-bold mb-1">State</div>
+                            <span class="badge" [ngClass]="getBadgeClass(selectedJobStatus.lastJobState)">{{ selectedJobStatus.lastJobState || 'Unknown' }}</span>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="text-muted fs-8 fw-bold mb-1">Active</div>
+                            <span class="badge" [ngClass]="selectedJobStatus.isActive ? 'badge-light-success' : 'badge-light-danger'">
+                                {{ selectedJobStatus.isActive ? 'Active' : 'Inactive' }}
+                            </span>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="text-muted fs-8 fw-bold mb-1">Last Run</div>
+                            <span>{{ selectedJobStatus.lastExecution ? (selectedJobStatus.lastExecution | date:'medium') : '-' }}</span>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="text-muted fs-8 fw-bold mb-1">Next Run</div>
+                            <span>{{ selectedJobStatus.nextExecution ? (selectedJobStatus.nextExecution | date:'medium') : '-' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recurring Jobs -->
+        <div class="card card-custom">
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder">Recurring Jobs</span>
+                    <span class="text-muted mt-1 fw-bold fs-7">Scheduled jobs and their next execution times</span>
+                </h3>
+            </div>
+            <div class="card-body py-3">
+                <div class="table-responsive">
+                    <table class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
+                        <thead>
+                            <tr class="fw-bolder text-muted">
+                                <th>Job ID</th>
+                                <th>Queue</th>
+                                <th>Cron</th>
+                                <th>Last Run</th>
+                                <th>Next Run</th>
+                                <th>State</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngIf="!isInitialLoad && recurringJobs.length === 0">
+                                <td colspan="7" class="text-center text-muted py-5">No recurring jobs available</td>
+                            </tr>
+                            <tr *ngIf="isInitialLoad">
+                                <td colspan="7" class="text-center py-5">
+                                    <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                                </td>
+                            </tr>
+                            <tr *ngFor="let rJob of recurringJobs">
+                                <td class="fw-bold">{{ rJob.id }}</td>
+                                <td class="text-muted fs-8">{{ rJob.queue }}</td>
+                                <td><span class="badge badge-light-info">{{ rJob.cron }}</span></td>
+                                <td>{{ rJob.lastExecution ? (rJob.lastExecution | date:'medium') : '-' }}</td>
+                                <td>{{ rJob.nextExecution ? (rJob.nextExecution | date:'medium') : '-' }}</td>
+                                <td>
+                                    <span class="badge" [ngClass]="getBadgeClass(rJob.lastJobState)">
+                                        {{ rJob.lastJobState || 'Unknown' }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
+                                            title="Stop Job" [disabled]="isActionLoading"
+                                            (click)="stopJob(rJob.id)">
+                                        <i class="fas fa-stop fs-6"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Error on recurring job -->
+                <div *ngFor="let rJob of recurringJobs">
+                    <div *ngIf="rJob.error" class="alert alert-danger py-2 px-3 mt-1 d-flex align-items-center">
+                        <i class="fas fa-bug me-2 text-danger"></i>
+                        <small><strong>{{ rJob.id }}:</strong> {{ rJob.error }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column: schedule form -->
+    <div class="col-lg-4">
+        <div class="card card-custom">
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder">Schedule License Expiry Alerts</span>
+                    <span class="text-muted mt-1 fw-bold fs-7">Set a cron schedule for alerts</span>
+                </h3>
+            </div>
+            <div class="card-body">
+                <form [formGroup]="scheduleForm" (ngSubmit)="scheduleAlerts()">
+                    <div class="mb-5">
+                        <label class="form-label required">Minutes (0–59 or *)</label>
+                        <input type="text" class="form-control form-control-solid" formControlName="minutes" placeholder="*">
+                        <div class="text-danger mt-1 fs-7"
+                             *ngIf="scheduleForm.get('minutes')?.invalid && scheduleForm.get('minutes')?.touched">
+                            Minutes is required
+                        </div>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label required">Hours (0–23 or *)</label>
+                        <input type="text" class="form-control form-control-solid" formControlName="hours" placeholder="*">
+                        <div class="text-danger mt-1 fs-7"
+                             *ngIf="scheduleForm.get('hours')?.invalid && scheduleForm.get('hours')?.touched">
+                            Hours is required
+                        </div>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label">Day of Month (1–31 or *)</label>
+                        <input type="text" class="form-control form-control-solid" formControlName="dayOfMonth" placeholder="*">
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label">Month (1–12 or *)</label>
+                        <input type="text" class="form-control form-control-solid" formControlName="month" placeholder="*">
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label required">Day of Week (0–6 or *)</label>
+                        <input type="text" class="form-control form-control-solid" formControlName="dayOfWeek" placeholder="*">
+                        <div class="text-danger mt-1 fs-7"
+                             *ngIf="scheduleForm.get('dayOfWeek')?.invalid && scheduleForm.get('dayOfWeek')?.touched">
+                            Day of week is required
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100" [disabled]="scheduleForm.invalid || isActionLoading">
+                        <span *ngIf="!isActionLoading"><i class="fas fa-calendar-alt pe-2"></i> Schedule</span>
+                        <span *ngIf="isActionLoading">
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            Scheduling...
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Cron quick reference -->
+                <div class="mt-6 p-4 rounded bg-light-info">
+                    <div class="fw-bold text-info mb-2 fs-7"><i class="fas fa-lightbulb me-2"></i>Cron Quick Reference</div>
+                    <table class="table table-sm mb-0 fs-8">
+                        <tbody>
+                            <tr><td class="text-muted">Every day at 8am</td><td><code>0 8 * * *</code></td></tr>
+                            <tr><td class="text-muted">Every Monday 9am</td><td><code>0 9 * * 1</code></td></tr>
+                            <tr><td class="text-muted">1st of month, noon</td><td><code>0 12 1 * *</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

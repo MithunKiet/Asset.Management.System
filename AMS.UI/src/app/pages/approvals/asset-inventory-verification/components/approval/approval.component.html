@@ -1,0 +1,4 @@
+<ng-container [ngSwitch]="role">
+  <app-blm-approval *ngSwitchCase="'BLM'"></app-blm-approval>
+  <app-admin-approval *ngSwitchCase="'Admin'"></app-admin-approval>
+</ng-container>

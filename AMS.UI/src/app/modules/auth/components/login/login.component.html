@@ -1,0 +1,100 @@
+<div #vantaRef class="vanta-bg">
+  <div class="login-wrapper">
+    <!-- Left half: brand image -->
+    <aside class="login-left" aria-hidden="true">
+      <img src="/assets/media/image/Haier.png" alt="Haier" />
+      <!-- <img src="/assets/media/image/Haierlogo.png" alt="Haier" /> -->
+
+    </aside>
+
+    <!-- Right half: your existing form (unchanged logic/bindings) -->
+    <section class="login-right">
+      <div class="login-container">
+        <form class="form w-100" [formGroup]="loginForm" novalidate id="kt_login_signin_form" (ngSubmit)="submit()">
+          <div class="text-center mb-11">
+            <h3><span>ASSET MANAGEMENT SYSTEM</span></h3>
+            <h1>Sign In</h1>
+          </div>
+
+          <!-- Email -->
+          <div class="fv-row mb-10">
+            <label class="form-label fs-6 fw-bolder" style="color: white;">Email</label>
+            <input class="form-control bg-transparent" type="email" name="email" formControlName="email"
+              autocomplete="off" [ngClass]="{
+                'is-invalid': loginForm.controls['email'].invalid,
+                'is-valid': loginForm.controls['email'].valid
+              }" />
+            <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+              validation: 'required', message: 'Email is required', control: loginForm.controls['email']
+            }"></ng-container>
+            <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+              validation: 'email', message: 'Email is invalid', control: loginForm.controls['email']
+            }"></ng-container>
+            <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+              validation: 'minLength', message: 'Email should have at least 3 symbols', control: loginForm.controls['email']
+            }"></ng-container>
+            <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+              validation: 'maxLength', message: 'Email should have maximum 360 symbols', control: loginForm.controls['email']
+            }"></ng-container>
+          </div>
+
+          <!-- Password -->
+          <div class="fv-row mb-3 position-relative">
+            <label class="form-label fw-bolder fs-6 mb-0" style="color: white;">Password</label>
+            <div class="position-relative">
+              <input class="form-control bg-transparent pe-10" [type]="showPassword ? 'text' : 'password'"
+                name="password" autocomplete="off" formControlName="password" [ngClass]="{
+                  'is-invalid': loginForm.controls['password'].invalid,
+                  'is-valid': loginForm.controls['password'].valid
+                }" />
+              <span class="btn btn-sm btn-icon position-absolute translate-middle-y top-50 end-0 me-2"
+                (click)="togglePasswordVisibility()"
+                style="cursor: pointer;color: white;display: flex;align-items: center;z-index: 10;padding: 0px 10px 0 0;">
+                <i class="fas" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" style="font-size: 1.1rem;"></i>
+              </span>
+            </div>
+            <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+              validation: 'required', message: 'Password is required', control: loginForm.controls['password']
+            }"></ng-container>
+            <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+              validation: 'minlength', message: 'Password should have at least 3 symbols', control: loginForm.controls['password']
+            }"></ng-container>
+            <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+              validation: 'maxLength', message: 'Password should have maximum 100 symbols', control: loginForm.controls['password']
+            }"></ng-container>
+          </div>
+
+          <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
+            <div></div>
+            <a style="color: white;" routerLink="/auth/forgot-password" [queryParams]="{ email: emailValue }">
+              Forgot Password ?
+            </a>
+          </div>
+
+          <div class="d-grid mb-10">
+            <button type="submit" id="kt_sign_in_submit" class="btn btn-primary" [disabled]="loginForm.invalid">
+              <ng-container *ngIf="isLoading$ | async; else normalBtn">
+                <span class="indicator-progress" [style.display]="'block'">
+                  Please wait...
+                  <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                </span>
+              </ng-container>
+              <ng-template #normalBtn>
+                <span class="indicator-label">Continue</span>
+              </ng-template>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- your existing error template stays as-is -->
+<ng-template #formError let-control="control" let-message="message" let-validation="validation">
+  <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+    <div class="fv-plugins-message-container">
+      <span role="alert">{{ message }}</span>
+    </div>
+  </ng-container>
+</ng-template>

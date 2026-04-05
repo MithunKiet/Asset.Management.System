@@ -1,0 +1,35 @@
+<ng-container [ngSwitch]="currentUser.role">
+
+  <!-- System Administrator -->
+  <ng-container *ngSwitchCase="'SystemAdministrator'">
+    <div class="col-xl-4 col-lg-6">
+      <app-active-users-widget></app-active-users-widget>
+      <!-- <app-active-users-list></app-active-users-list> -->
+    </div>
+  </ng-container>
+
+  <!-- Super Admin -->
+  <app-super-admin-dashboard *ngSwitchCase="'SuperAdmin'">
+  </app-super-admin-dashboard>
+
+  <!-- Department Head -->
+  <app-hod-dashboard *ngSwitchCase="'DepartmentHead'">
+  </app-hod-dashboard>
+
+  <!-- Logistics Admin -->
+  <ng-container *ngSwitchCase="'Admin'">
+    <app-logistic-admin-dashboard *ngIf="currentUser.department === 'Logistics'">
+    </app-logistic-admin-dashboard>
+  </ng-container>
+
+  <!-- Logistics BLM -->
+  <ng-container *ngSwitchCase="'BLM'">
+    <app-logistic-admin-dashboard *ngIf="currentUser.department === 'Logistics'">
+    </app-logistic-admin-dashboard>
+  </ng-container>
+
+  <!-- Default / Viewer -->
+  <app-viewer-dashboard *ngSwitchDefault>
+  </app-viewer-dashboard>
+
+</ng-container>

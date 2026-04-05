@@ -1,0 +1,96 @@
+.bg-custom-light {
+  background-color: #e2e2e2 !important;
+  color: #040404 !important;
+  font-weight: 600 !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .bg-custom-light {
+    background-color: #e2e2e2 !important;
+    color: #040404 !important;
+    font-weight: 600 !important;
+
+  }
+
+  input[type="checkbox"],
+  button {
+    display: none !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 25mm 5mm 15mm 5mm;
+    /* Top, Right, Bottom, Left */
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12pt;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 200mm;
+    padding: 5mm 0.5mm;
+    margin: 0 auto;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    /* ✅ Remove shadow */
+  }
+
+
+  .shadow,
+  .shadow-sm,
+  .shadow-lg {
+    box-shadow: none !important;
+    /* ✅ Remove shadow on any Bootstrap element */
+  }
+
+  .table-bordered {
+    border: 0.5px solid #313131 !important;
+    border-collapse: collapse !important;
+  }
+
+  .table-bordered td,
+  .table-bordered th {
+    border: 0.5px solid #a3a1a1 !important;
+    padding: 5px !important;
+    font-size: 10pt !important;
+  }
+  
+
+  .bg-dark {
+    background-color: #333 !important;
+    color: #fff !important;
+  }
+
+  .bg-light {
+    background-color: #f8f9fa !important;
+    color: #030303 !important;
+  }
+
+  img {
+    max-width: 120px !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  h5 {
+    font-size: 12pt !important;
+  }
+
+  small {
+    font-size: 9pt !important;
+  }
+}

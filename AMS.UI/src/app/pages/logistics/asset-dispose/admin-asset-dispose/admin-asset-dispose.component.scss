@@ -1,0 +1,112 @@
+/* Base styles */
+
+.assetProcess-card-small {
+  position: relative;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+  min-width: 120px;
+}
+
+.assetProcess-radio {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.assetProcess-label-small {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #495057;
+  
+  i {
+    font-size: 0.9rem;
+    color: #6c757d;
+    width: 16px;
+    text-align: center;
+  }
+}
+
+/* Selected state with color coding */
+.assetProcess-card-small.selected .assetProcess-label-small i,
+.assetProcess-card-small.selected .assetProcess-label-small {
+  font-weight: 600;
+}
+
+/* Repair & Maintenance */
+.assetProcess-card-small.selected[data-type="ApproveReject"] {
+  border-color: #0d6efd;
+  background: #e7f1ff;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.2);
+}
+.assetProcess-card-small.selected[data-type="ApproveReject"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="ApproveReject"] i {
+  color: #0d6efd;
+}
+
+/* UploadOAS */
+.assetProcess-card-small.selected[data-type="UploadOAS"] {
+  border-color: #198754;
+  background: #e9f7f1;
+  box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.2);
+}
+.assetProcess-card-small.selected[data-type="UploadOAS"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="UploadOAS"] i {
+  color: #198754;
+}
+ 
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input {
+    color: var(--bs-gray-700) !important;
+    padding: 4px !important;
+    font-size: 15px !important;
+}
+
+.image-preview-bg {
+  background-color: rgba(0, 0, 0, 0.6) !important; /* softer overlay */
+}
+
+.img-fluid {
+  border: 4px solid #fff;
+  border-radius: 10px;
+}
+/* card layout enhancements */
+.document-card {
+  border: 1px solid #dee2e6;              /* soft border */
+  border-radius: 10px;                    /* rounded corners */
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+  background-color: #fff;
+  height: 100%;
+}
+
+/* subtle hover effect */
+.document-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* consistent image styling */
+.document-card img {
+  height: 170px;
+  width: 100%;
+  object-fit: cover;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+}
+
+/* responsive spacing */
+.row.g-3 {
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+.document-card:hover {
+  border-color: #0d6efd; /* Bootstrap primary blue */
+}

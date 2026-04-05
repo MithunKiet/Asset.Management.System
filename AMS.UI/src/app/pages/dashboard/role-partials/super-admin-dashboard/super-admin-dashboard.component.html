@@ -1,0 +1,73 @@
+<div class="container-fluid dashboard-wrapper">
+
+  <!-- 🔹 Filters Row -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label>Organizations *</label>
+      <select class="form-select" [(ngModel)]="newadmindashboard.organsationId">
+        <option value="0">Select Organizations</option>
+        <option *ngFor="let organization of organsations" [value]="organization.id">
+          {{ organization.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label>Department *</label>
+      <select class="form-select" [(ngModel)]="newadmindashboard.departmentId">
+        <option value="0">Select Department</option>
+        <option *ngFor="let department of departments" [value]="department.id">
+          {{ department.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-4 d-flex align-items-end">
+      <button class="btn btn-primary w-100" (click)="submitDetail()">Submit</button>
+    </div>
+  </div>
+
+  <!-- 🔹 LEFT SUMMARY + RIGHT DOUGHNUT CHART -->
+  <div class="row">
+
+    <!-- LEFT PANEL (SUMMARY CARDS) -->
+    <div class="col-lg-6 col-md-12">
+      <div class="summary-grid-left">
+        <div class="summary-box" *ngFor="let card of summaryCards"
+          [ngStyle]="{ 'background-color': card.color, 'color': card.textColor }">
+          <div class="title">{{ card.title }}</div>
+          <div class="value">{{ card.value }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL (CHART) -->
+    <div class="col-lg-6 col-md-12 d-flex">
+      <div class="chart-container-right flex-fill position-relative">
+        <div *ngIf="chartDoughnutOption" echarts [options]="chartDoughnutOption" class="chart-box-right">
+        </div>
+      </div>
+    </div>
+
+
+    <!-- <div class="col-lg-6 col-md-12">
+      <div class="chart-container-right position-relative">
+        <div echarts [options]="chartDoughnutOption" class="chart-box-right"></div>
+
+        <button
+          type="button"
+          class="btn btn-sm btn-light position-absolute top-0 end-0 m-2"
+          (click)="expandChart('chartDoughnutOption', '🍩 Status Distribution')">
+          <i class="bi bi-arrows-fullscreen me-1"></i> Expand
+        </button>
+      </div>
+    </div> -->
+
+  </div>
+
+  <!-- 🔹 Pending Requests Section -->
+  <div class="mt-4">
+    <app-requests-summary-card></app-requests-summary-card>
+  </div>
+
+</div>

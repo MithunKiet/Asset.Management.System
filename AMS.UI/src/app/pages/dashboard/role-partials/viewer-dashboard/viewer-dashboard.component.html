@@ -1,0 +1,128 @@
+<!-- ==========================
+     TOP SUMMARY CARDS 
+=========================== -->
+<div class="dashboard-card-container">
+
+  <div class="dashboard-card" *ngFor="let card of summaryCards">
+    <div class="dashboard-card-header" [style.background]="card.color">
+      <span>{{ card.title }}</span>
+    </div>
+
+    <div class="dashboard-card-body">
+      <span class="dashboard-card-value">{{ card.value }}</span>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ==========================
+     LAPTOP DETAILS
+=========================== -->
+<div class="section-container" *ngIf="laptopList && laptopList.length > 0">
+  <h3 class="section-title">💻 Laptop Details</h3>
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Asset</th>
+        <th>Model</th>
+        <th>Serial Number</th>
+        <th>Allocated Date</th>
+        <!-- <th>Asset Type</th> -->
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of laptopList">
+        <td>{{ item.asset }}</td>
+        <td>{{ item.model }}</td>
+        <td>{{ item.serialNumber }}</td>
+        <td>{{ item.allocatedDate | date }}</td>
+        <!-- <td>{{ item.assetType }}</td> -->
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ==========================
+     ACCESSORIES DETAILS
+=========================== -->
+<div class="section-container" *ngIf="accessoryList && accessoryList.length > 0">
+  <h3 class="section-title">🖱 Accessories</h3>
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Accessory</th>
+        <th>Model</th>
+        <th>Serial Number</th>
+        <th>Assigned Date</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of accessoryList">
+        <td>{{ item.accessory }}</td>
+        <td>{{ item.model }}</td>
+        <td>{{ item.serialNumber }}</td>
+        <td>{{ item.assignedDate | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ==========================
+     DATACARD DETAILS
+=========================== -->
+<div class="section-container" *ngIf="datacardList && datacardList.length > 0">
+  <h3 class="section-title">📶 Datacards</h3>
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Datacard Number</th>
+        <th>SIM Number</th>
+        <th>Date of Issue</th>
+        <th>Connection Type</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of datacardList">
+        <td>{{ item.datacardNumber }}</td>
+        <td>{{ item.simNumber }}</td>
+        <td>{{ item.dateOfIssue | date }}</td>
+        <td>{{ item.connectionType }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ==========================
+     SOFTWARE DETAILS
+=========================== -->
+<div class="section-container" *ngIf="softwareList && softwareList.length > 0">
+  <h3 class="section-title">🧑‍💻 Software License Details</h3>
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Software Name</th>
+        <th>Invoice Number</th>
+        <th>Allocated Date</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of softwareList">
+        <td>{{ item.softwareName }}</td>
+        <td>{{ item.invoiceNumber }}</td>
+        <td>{{ item.allocatedDate | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

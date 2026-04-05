@@ -1,0 +1,201 @@
+<div class="row g-6 g-xl-8">
+  <div class="card flex justify-center">
+
+</div>
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+          <!-- begin::Header -->
+            <nav class="d-flex align-items-center justify-content-between">
+            <!-- Nav Tabs -->
+            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                <button class="nav-link" [ngClass]="{'active': activeTab === 'designation'}"
+                        (click)="setActiveTab('designation')" id="nav-home-tab"
+                        data-bs-toggle="tab" data-bs-target="#nav-designation"
+                        type="button" role="tab" aria-controls="nav-home" aria-selected="true">
+                    <strong>Designation</strong> 
+                </button>
+                <button class="nav-link" [ngClass]="{'active': activeTab === 'designationDepartment'}"
+                        (click)="setActiveTab('designationDepartment')" id="nav-profile-tab"
+                        data-bs-toggle="tab" data-bs-target="#nav-designationDepartment"
+                        type="button" role="tab" aria-controls="nav-profile" aria-selected="false">
+                    <strong>Designation Department</strong> 
+                    
+                </button>
+            </div>
+        
+            <!-- Buttons (Show based on Active Tab) -->
+            <div class="card-toolbar ms-auto" data-bs-toggle="tooltip" data-bs-placement="top" 
+                 data-bs-trigger="hover" title="Click to add a brand">
+        
+                <!-- Buttons for Designation Tab -->
+                <div class="btn-group" *ngIf="activeTab === 'designation'">
+                    <a class="btn btn-xs btn-light-primary" (click)="openCreateDesignationModal()">
+                        <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                        Add Designation
+                    </a>
+                    <a class="btn btn-xs btn-light-primary" (click)="downloadDesignationsExcel()">
+                        <i class="bi bi-cloud-download text-info fs-4"></i>
+                        Download Excel
+                    </a>
+                </div>
+        
+                <!-- Buttons for Designation Department Tab -->
+                <div class="btn-group" *ngIf="activeTab === 'designationDepartment'">
+                    <a class="btn btn-xs btn-light-primary" (click)="openCreateDesignationDepartmentModal()">
+                        <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                        Add Designation Department
+                    </a>
+                    <a class="btn btn-xs btn-light-primary" (click)="downloadDesignationDepartmentsExcel()">
+                        <i class="bi bi-cloud-download text-info fs-4"></i>
+                        Download Excel
+                    </a>
+                </div>
+        
+            </div>
+            </nav>
+        
+        <!-- Tab Content -->
+           <div class="tab-content" id="nav-tabContent">
+            <!-- Designation Tab Content -->
+            <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'designation'}" 
+                 id="nav-designation" role="tabpanel" aria-labelledby="nav-home-tab"> 
+
+                <ag-grid-angular class="ag-theme-alpine" [columnDefs]="columnDefs" 
+                    [defaultColDef]="defaultColDef" [rowModelType]="'infinite'" [pagination]="true" 
+                    [paginationPageSize]="50" [cacheBlockSize]="10" [maxBlocksInCache]="5"
+                    (gridReady)="onGridReady($event)" style="width: 100%; height: 600px">
+                </ag-grid-angular>
+            </div>
+        
+            <!-- Designation Department Tab Content -->
+            <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'designationDepartment'}" 
+                 id="nav-designationDepartment" role="tabpanel" aria-labelledby="nav-profile-tab"> 
+                <ag-grid-angular class="ag-theme-alpine" [columnDefs]="designationDepartmentColumnDefs" 
+                    [defaultColDef]="defaultColDef" [rowModelType]="'infinite'" [pagination]="true" 
+                    [paginationPageSize]="50" [cacheBlockSize]="10" [maxBlocksInCache]="5"
+                    (gridReady)="onDesignationDepartmentGridReady($event)" style="width: 100%; height: 600px">
+                </ag-grid-angular>
+            </div>
+           </div>
+        </div>
+      </div>
+  </div>
+
+<app-modal #modalCreateDesignation [modalConfig]="createDesignationModalConfig">
+    <!-- <form (ngSubmit)="Designation()"> -->
+    <div class="row">
+      <div class="col">
+        <div class="fv-row mb-7">
+          <label class="required fw-semibold fs-6 mb-2">Designation Name</label>
+          <input type="text" class="form-control form-control" name="Division" [(ngModel)]="designationFormData.name" 
+            placeholder="Designation Name" required />
+        </div>
+      </div>
+      <!-- <div class="col">
+        <div class="fv-row mb-7">
+          <label class="required fw-semibold fs-6 mb-2">Code</label>
+          <input type="text" class="form-control form-control" name="Code" [(ngModel)]="designationFormData.code"
+            placeholder="Code" />
+        </div>
+      </div> -->
+    </div>
+    <!-- </form> -->
+</app-modal>
+
+<app-modal #modalUpdateDesignation [modalConfig]="updateDesignationModalConfig"> 
+    <!-- <form (ngSubmit)="addRegion()"> -->
+      <div class="row">
+        <div class="col">
+          <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Designation Name</label>
+            <input type="text" class="form-control form-control" name="Designation" [(ngModel)]="designationFormData.name"
+              placeholder="Designation Name" required minlength="4" />
+    
+          </div>
+        </div>
+    
+      </div>
+  
+      <!-- <div class="row">
+        <div class="col">
+          <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Code</label>
+            <input type="text" class="form-control form-control" name="Code" [(ngModel)]="designationFormData.code"
+              placeholder="Code" required minlength="4" />
+    
+          </div>
+        </div>
+    
+      </div> -->
+    <!-- </form> -->
+</app-modal>
+
+<app-modal #modalCreateDesignationDepartment [modalConfig]="createDesignationDepartmentModalConfig">
+  <div class="row">
+    <div class="col">
+      <div class="fv-row mb-7">
+        <label for="departmentId" class="required fw-semibold fs-6 mb-2">Department</label>
+        <div class="input-group">
+            <select id="departmentId" class="form-control" [(ngModel)]="newdesignationDepartmentMapping.departmentId" [ngModelOptions]="{standalone: true}" (change)="onDepartmentChange($event)">
+                <option value="0">Select Department</option>
+                <option *ngFor="let department of masterDepartment" [value]="department.id">
+                     {{ department.name }}
+                </option>
+            </select>
+        </div>
+      </div>
+    </div>
+  </div>
+   <div class="table-responsive mt-4" *ngIf="mappedDesignations.length > 0" style="max-height: 500px; overflow-y: auto;">
+    <table class="table table-bordered table-striped mb-0">
+      <thead class="sticky-top bg-white" style="top: 0;">
+        <tr>
+          <th width="50px">
+              <input type="checkbox" (change)="selectAll($event)">
+          </th>
+          <th>Designation Name</th>
+          <th>Code</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of mappedDesignations">
+          <td>
+            <input type="checkbox" [(ngModel)]="item.isSelected" [ngModelOptions]="{standalone: true}">
+          </td>
+          
+          <td>{{ item.name }}</td>
+          <td>{{ item.code }}</td>
+          <td>
+            <span [ngClass]="{'text-success': item.isActive, 'text-danger': !item.isActive}">
+              {{ item.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</app-modal>
+
+<app-modal #modalUpdateDesignationDepartment [modalConfig]="updateDesignationDepartmentModalConfig">
+  <!-- <form (ngSubmit)="addRegion()"> -->
+  <div class="row">
+    <div class="col">
+      <div class="fv-row mb-7">
+        <label class="required fw-semibold fs-6 mb-2">Department Name</label>
+        <!-- <input type="text" class="form-control form-control" name="Code" [(ngModel)]="designationFormData.code"
+          placeholder="Code" /> -->
+      </div>
+    </div>
+    <div class="col">
+      <div class="fv-row mb-7">
+        <label class="required fw-semibold fs-6 mb-2">Designation Name</label>
+        <!-- <input type="text" class="form-control form-control" name="Division" [(ngModel)]="designationFormData.name" 
+          placeholder="Designation Name" required /> -->
+      </div>
+    </div>
+  </div>
+  <!-- </form> -->
+</app-modal>
+
+

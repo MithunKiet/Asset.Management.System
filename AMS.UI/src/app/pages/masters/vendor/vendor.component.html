@@ -1,0 +1,158 @@
+<div class="row">
+  <!-- begin::Col -->
+  <div class="col-xl-12">
+    <div class="card card-xl-stretch mb-xl-8">
+      <!-- begin::Header -->
+      <div class="card-header border-0">
+        <h3 class="card-title align-items-start flex-column">
+          <span class="card-label fw-bolder fs-5 mb-1">Vendors Details</span>
+        </h3>
+        <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+          title="Click to add a new Vendor">
+          <div class="btn-group">
+            <a class="btn btn-xs btn-light-primary" (click)="openVendorCreationModal()">
+              <app-keenicon name="plus" class="fs-7"></app-keenicon>
+              Add Vendor
+            </a>
+            <a class="btn btn-xs btn-light-primary" (click)="exportVendors()">
+              <i class="bi bi-download text-info fs-7"></i>
+              Export
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 100%; display: flex; flex-direction: column">
+        <div style="flex: 1 1 0%">
+          <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+            [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+            [paginationPageSize]="gridOptions.paginationPageSize"
+            [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+            [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+            (gridReady)="onGridReady($event)" style="width: 100%; height: 700px" [rowHeight]="rowHeight">
+          </ag-grid-angular>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- end::Col -->
+</div>
+
+
+<app-modal #vendorModal [modalConfig]="vendorModalConfig">
+
+  <div class="row">
+
+    <!-- Vendor Name -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">Vendor Name</label>
+      <input type="text" class="form-control form-control-sm" [(ngModel)]="vendorPayload.name"
+        placeholder="Enter Vendor Name" />
+    </div>
+
+    <!-- SAP Code -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">SAP Code</label>
+      <input type="text" class="form-control form-control-sm text-uppercase" [(ngModel)]="vendorPayload.sapCode"
+        placeholder="Enter SAP Code" />
+    </div>
+
+    <!-- GST -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">GST</label>
+      <input type="text" class="form-control form-control-sm text-uppercase" [(ngModel)]="vendorPayload.gstNumber"
+        placeholder="Enter GST Number" />
+    </div>
+
+    <!-- PAN -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">PAN</label>
+      <input type="text" class="form-control form-control-sm text-uppercase" [(ngModel)]="vendorPayload.pan"
+        placeholder="Enter PAN Number" />
+    </div>
+
+    <!-- Email -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">Email ID</label>
+      <input type="email" class="form-control form-control-sm text-lowercase" [(ngModel)]="vendorPayload.emailId"
+        placeholder="Enter Vendor Email ID" />
+    </div>
+
+    <!-- Contact Person -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">Contact Person</label>
+      <input type="text" class="form-control form-control-sm" [(ngModel)]="vendorPayload.contactPerson"
+        placeholder="Enter Contact Person Name" />
+    </div>
+
+    <!-- Contact Number -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">Contact No.</label>
+      <input type="text" class="form-control form-control-sm" [(ngModel)]="vendorPayload.contactNumber" maxlength="10"
+        placeholder="Enter Contact Number" />
+    </div>
+
+    <!-- Switches -->
+    <div class="col-md-4 mb-3 d-flex align-items-center gap-4">
+
+      <div class="form-check form-switch form-switch-sm">
+        <input type="checkbox" class="form-check-input" id="isMSME" [(ngModel)]="vendorPayload.isMSME" />
+        <label for="isMSME" class="form-check-label">Is MSME</label>
+      </div>
+
+      <div class="form-check form-switch form-switch-sm">
+        <input type="checkbox" class="form-check-input" id="isAgreement" [(ngModel)]="vendorPayload.isAgreement"
+          (change)="onAgreementChange($event)" />
+        <label for="isAgreement" class="form-check-label">Is Agreement</label>
+      </div>
+
+    </div>
+
+    <!-- Agreement Start -->
+    <div class="col-md-4 mb-3" *ngIf="isShowEndDate">
+      <label class="required fw-semibold fs-7">Agreement Start Date</label>
+      <mat-form-field appearance="outline" class="w-100 mat-datepicker-sm">
+        <input matInput [matDatepicker]="startPicker" [(ngModel)]="vendorPayload.agreementStartDate" readonly />
+        <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+        <mat-datepicker #startPicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <!-- Agreement End -->
+    <div class="col-md-4 mb-3" *ngIf="isShowEndDate">
+      <label class="required fw-semibold fs-7">Agreement End Date</label>
+      <mat-form-field appearance="outline" class="w-100 mat-datepicker-sm">
+        <input matInput [matDatepicker]="endPicker" [(ngModel)]="vendorPayload.agreementEndDate" readonly />
+        <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+        <mat-datepicker #endPicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <!-- File Upload -->
+    <div class="col-md-4 mb-3">
+      <label class="fw-semibold fs-7">Upload Document</label>
+      <input type="file" class="form-control form-control-sm" #fileImport />
+    </div>
+
+    <!-- State -->
+    <div class="col-md-4 mb-3">
+      <label class="required fw-semibold fs-7">State</label>
+      <select class="form-select form-select-sm" [(ngModel)]="vendorPayload.stateId">
+        <option value="0">Select State</option>
+        <option *ngFor="let state of states" [value]="state.id">
+          {{ state.name }} - [{{ state.code }}]
+        </option>
+      </select>
+    </div>
+
+    <!-- Address -->
+    <div class="col-md-8 mb-3">
+      <label class="required fw-semibold fs-7">Address</label>
+      <textarea class="form-control form-control-sm" [(ngModel)]="vendorPayload.address"
+        placeholder="Enter Vendor Address"></textarea>
+    </div>
+
+  </div>
+
+</app-modal>

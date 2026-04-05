@@ -1,0 +1,668 @@
+<div class="row">
+  <div class="col-xl-12">
+    <div class="card card-xl-stretch mb-xl-8">
+      <div class="card-header border-0">
+        <h3 class="card-title align-items-start flex-column">
+          <span class="card-label fw-bolder fs-3 mb-1">Create Purchase Order </span>
+        </h3>
+        <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+          title="Click to add a users">
+          <div class="btn-group">
+            <a class="btn btn-xs btn-light-primary" (click)="CreatePO()">
+              <app-keenicon name="plus" class="fs-7"></app-keenicon>
+              Create Purchase Order
+            </a>
+
+            <a class="btn btn-xs btn-light-primary" (click)="downloadPurchaseoderInventoryExcel()">
+              <i class="bi bi-download text-info fs-7"></i>
+              Export
+            </a>
+          </div>
+        </div>
+      </div>
+      <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" [theme]="theme"
+        [rowModelType]="'infinite'" [pagination]="true" [paginationPageSize]="gridOptions.paginationPageSize"
+        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+        (gridReady)="onGridReady($event)" style="width: 100%; height: 480px" [rowHeight]="rowHeight">
+      </ag-grid-angular>
+    </div>
+  </div>
+</div>
+
+
+<app-modal #modalNewPurchaseOrder [modalConfig]="createPurchaseOrderModalConfig">
+
+  <div class="row">
+
+    <!-- Vendor Name -->
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="sapCode" class=" required fw-semibold fs-6 mb-2"> Vendor Name</label>
+        <div class="input-group">
+          <select id="vendorId" class="form-select form-select-sm" required [(ngModel)]="purchaseOrderReqDto.vendorId">
+            <option value="0">Select Vendor</option>
+            <option *ngFor="let ven of vendorMaster" [value]="ven.id"> {{ ven.name }}-[{{ ven.code }}] </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Purchase Date -->
+
+    <div class="col-sm-4">
+      <label class="required">Purchase Date
+
+      </label>
+      <div class="input-group">
+        <mat-form-field appearance="outline">
+          <input matInput [matDatepicker]="picker" disabled="true" [(ngModel)]="purchaseOrderReqDto.purchaseOrderDate">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker disabled="false"></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="sapCode" class=" required fw-semibold fs-6 mb-2">Purchase Order Type</label>
+        <div class="input-group">
+          <select id="vendorId" (change)="onpurchaseorderChange($event)" class="form-select form-select-sm"
+            [(ngModel)]="purchaseOrderReqDto.orderType">
+            <option value="0">Select Purchase Order Type</option>
+            <option *ngFor="let ven of masterPurchaseOrderType" [value]="ven.id">
+              {{ ven.name }}-[{{ ven.code }}]
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="orderCode" class="fw-semibold fs-6 mb-2">Order Code</label>
+        <input type="text" id="orderCode" class="form-control form-control-sm"
+          [(ngModel)]="purchaseOrderReqDto.OrderPurchaseCode" name="orderCode" placeholder="Enter Order Code" required
+          minlength="4" disabled />
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="oAScode" class="fw-semibold fs-6 mb-2">OAS Code </label>
+        <input type="text" id="oAScode" class="form-control form-control-sm" name="oAScode"
+          [(ngModel)]="purchaseOrderReqDto.oasCode" placeholder="Enter OAS Code" />
+      </div>
+    </div>
+
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="sapCode" class="required fw-semibold fs-6 mb-2">Department Name</label>
+        <div class="input-group">
+          <select id="vendorId" class="form-select form-select-sm" [(ngModel)]="purchaseOrderReqDto.departmentId">
+            <option value="0">Select Department</option>
+            <option *ngFor="let ven of masterDepartment" [value]="ven.id">
+              {{ ven.name }}-[{{ ven.code }}]
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+  <!-- Department Name -->
+  <div class="row">
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="shippingAddress" class="fw-semibold fs-6 mb-2">Shipping Address</label>
+        <textarea id="shippingAddress" class="form-control " name="shippingAddress"
+          [(ngModel)]="purchaseOrderReqDto.shippingAddress" placeholder="Enter Shipping Address"
+          (input)="autoResize($event)">
+        </textarea>
+      </div>
+    </div>
+
+    <!-- Billing  Address -->
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="billingAddress" class="fw-semibold fs-6 mb-2">Billing Address</label>
+        <textarea id="billingAddress" class="form-control" name="billingAddress"
+          [(ngModel)]="purchaseOrderReqDto.billingAddress" placeholder="Enter Billing  Address"
+          (input)="autoResize($event)">
+        </textarea>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="reference0" class="required fw-semibold fs-6 mb-2">Subject </label>
+        <textarea type="text" id="reference0" class="form-control" name="reference0"
+          [(ngModel)]="purchaseOrderReqDto.reference0" placeholder="Enter Subject" rows="2">
+        </textarea>
+      </div>
+    </div>
+
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="reference1" class="required fw-semibold fs-6 mb-2">Detail</label>
+        <textarea id="reference1" class="form-control " name="reference1" [(ngModel)]="purchaseOrderReqDto.reference1"
+          placeholder="Enter Detail" (input)="autoResize($event)">
+          </textarea>
+      </div>
+    </div>
+
+
+    <!-- Remark -->
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="remark" class="fw-semibold fs-6 mb-2">Remark</label>
+        <textarea id="Remark" class="form-control " name="Remark" [(ngModel)]="purchaseOrderReqDto.remark"
+          placeholder="Enter Remark" (input)="autoResize($event)">
+          </textarea>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="amount" class="fw-semibold fs-6 mb-2">Amount</label>
+        <input type="text" id="amount" class="form-control form-control-sm" [(ngModel)]="purchaseOrderReqDto.amount"
+          name="amount" placeholder="Enter Amount" />
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row">
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label class="fw-semibold fs-6 mb-2">Status</label>
+        <select class="form-select form-select-sm" [(ngModel)]="purchaseOrderReqDto.status">
+          <option value="">-- Select Status --</option>
+          <option value="Completed">Completed</option>
+          <option value="Pending">Pending</option>
+          <option value="PartPayment">Part Payment</option>
+          <option value="Hold">Hold</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <label class="fw-semibold fs-6 mb-2" for="oasFile" class="fw-semibold fs-6 mb-2">OAS File</label>
+      <input type="file" #fileOas class="form-control form-control-sm" id="oasFile" name="oasFile" />
+    </div>
+
+    <div class="col-md-4 col-sm-12 mb-3">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="isHeader" [(ngModel)]="purchaseOrderReqDto.isHeader">
+        <label class="fw-semibold fs-6 mb-2" for="isHeader">
+          Header
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="isFooter" [(ngModel)]="purchaseOrderReqDto.isFooter">
+        <label class="fw-semibold fs-6 mb-2" for="isFooter">
+          Footer
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 mb-4">
+    <ckeditor [(ngModel)]="purchaseOrderReqDto.ckeditorContent" [config]="editorConfig" style="display: block;">
+    </ckeditor>
+
+
+  </div>
+
+  <!--Scope of Work -->
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+
+
+        <div
+          class="card-header bg-primary text-white mb-2 d-flex align-items-center justify-content-between p-3 rounded-top">
+          <h3 class="fw-bold mb-0">Scope of Works</h3>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-light text-primary d-flex align-items-center" (click)="addScopeOfWorks()">
+              <i class="fas fa-plus me-1"></i> Add Row
+            </button>
+
+          </div>
+        </div>
+
+        <div *ngIf="scopeOfWorkDtos.length > 0" class="p-1">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th width="70%">Scope Of Work</th>
+                <th width="30%">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of scopeOfWorkDtos; let i = index">
+                <td class="align-middle">
+                  <textarea class="form-control form-control-sm" rows="1" [(ngModel)]="row.scopeOfWork"
+                    placeholder="Add Scope of Work..." name="remark-{{i}}">
+                  </textarea>
+                </td>
+                <td>
+                  <button id="scope_work{{ row.id }}" name="scope_work{{ row.id }}" (click)="removeScopeWork(i)"
+                    class="m-portlet__nav-link btn m-btn m-btn--hover-danger m-btn--icon m-btn--icon-only m-btn--pill"
+                    title="Delete Row">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+                <!-- <td class="align-middle">
+                  <textarea class="form-control form-control-sm" rows="1" [(ngModel)]="row.scopeOfWork"
+                    placeholder="Add Scope of Work..." name="remark-{{i}}">
+                  </textarea>
+                </td> -->
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="d-flex justify-content-end mt-3">
+            <!-- <button class="btn btn-primary btn-sm" (click)="submitAllRequests()">Submit Request</button> -->
+          </div>
+        </div>
+
+        <div *ngIf="scopeOfWorkDtos.length === 0" class="alert alert-info mb-0">
+          <i class="fas fa-info-circle me-2"></i> No Scope of Work available.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--Term and conditions -->
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-primary text-white mb-2 d-flex align-items-center p-2">
+          <h3 class="fw-bold mb-0 flex-grow-1">Terms and Conditions</h3>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-light btn-sm text-primary d-flex align-items-center"
+              (click)="addPurchaseOrderTermAndConditions()">
+              <i class="fas fa-plus me-1"></i> Add Row
+            </button>
+            <!-- <button class="btn btn-sm btn-light text-danger d-flex align-items-center"
+              (click)="removePurchaseOrderTermAndConditions()"
+              [disabled]="purchaseOrderTermAndConditionsDto.length === 0">
+              <i class="fas fa-minus me-1"></i> Remove Row
+            </button> -->
+          </div>
+        </div>
+
+        <div *ngIf="purchaseOrderTermAndConditionsDto.length > 0" class="p-1">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th width="70%">Description</th>
+                <th width="30%">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of purchaseOrderTermAndConditionsDto; let i = index">
+                <td class="align-middle">
+                  <textarea class="form-control form-control-sm" rows="1" [(ngModel)]="row.descriptions"
+                    placeholder="Add descriptions..." name="remark-{{i}}">
+                    </textarea>
+                </td>
+                <td>
+                  <button id="term_condition{{ row.id }}" name="term_condition{{ row.id }}"
+                    (click)="removeTermCondition(i)"
+                    class="m-portlet__nav-link btn m-btn m-btn--hover-danger m-btn--icon m-btn--icon-only m-btn--pill"
+                    title="Delete Row">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="d-flex justify-content-end mt-3">
+          </div>
+        </div>
+
+        <div *ngIf="purchaseOrderTermAndConditionsDto.length === 0" class="alert alert-info mb-0">
+          <i class="fas fa-info-circle me-2"></i> No Terms and Conditions available.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</app-modal>
+
+
+
+<app-modal #modalUpdatePurchaseOrder [modalConfig]="updatePurchaseOrderModalConfig">
+
+  <div class="row">
+
+    <!-- Vendor Name -->
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="sapCode" class="required fw-semibold fs-6 mb-2">Vendor Name</label>
+        <div class="input-group">
+          <select id="vendorId" class="form-select form-select-sm" [(ngModel)]="purchaseOrderReqDto.vendorId">
+            <option value="0">Select Vendor</option>
+            <option *ngFor="let ven of vendorMaster" [value]="ven.id">
+              {{ ven.name }}-[{{ ven.code }}]
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Purchase Date -->
+
+    <div class="col-sm-4">
+      <label class="required">Purchase Date
+
+      </label>
+      <div class="input-group" style="position: relative;">
+        <mat-form-field appearance="outline">
+          <input matInput [matDatepicker]="updatePicker" disabled="true"
+            [(ngModel)]="purchaseOrderReqDto.purchaseOrderDate">
+          <mat-datepicker-toggle matIconSuffix [for]="updatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #updatePicker disabled="false" panelClass="calendar-popup-fix"></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="sapCode" class="required fw-semibold fs-6 mb-2">Purchase Order Type</label>
+        <div class="input-group">
+          <select id="vendorId" (change)="onpurchaseorderChange($event)" class="form-select form-select-sm"
+            [(ngModel)]="purchaseOrderReqDto.orderType">
+            <option value="0">Select Purchase Order Type</option>
+            <option *ngFor="let ven of masterPurchaseOrderType" [value]="ven.id">
+              {{ ven.name }}-[{{ ven.code }}]
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="orderCode" class="fw-semibold fs-6 mb-2">Order Code</label>
+        <input type="text" id="orderCode" class="form-control form-control-sm"
+          [(ngModel)]="purchaseOrderReqDto.orderPurchaseCode" name="orderCode" placeholder="Enter Order Code" required
+          minlength="4" disabled />
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="oAScode" class="fw-semibold fs-6 mb-2">OAS Code </label>
+        <input type="text" id="oAScode" class="form-control form-control-sm" name="oAScode"
+          [(ngModel)]="purchaseOrderReqDto.oasCode" placeholder="Enter OAS Code" />
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="sapCode" class="required fw-semibold fs-6 mb-2">Department Name</label>
+        <div class="input-group">
+          <select id="vendorId" class="form-select form-select-sm" [(ngModel)]="purchaseOrderReqDto.departmentId">
+            <option value="0">Select Department</option>
+            <option *ngFor="let ven of masterDepartment" [value]="ven.id">
+              {{ ven.name }}-[{{ ven.code }}]
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="shippingAddress" class="fw-semibold fs-6 mb-2">Shipping Address</label>
+        <textarea id="shippingAddress" class="form-control " name="shippingAddress"
+          [(ngModel)]="purchaseOrderReqDto.shippingAddress" placeholder="Enter Shipping Address"
+          (input)="autoResize($event)">
+        </textarea>
+      </div>
+    </div>
+
+    <!-- Billing  Address -->
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="billingAddress" class="fw-semibold fs-6 mb-2">Billing Address</label>
+        <textarea id="billingAddress" class="form-control" name="billingAddress"
+          [(ngModel)]="purchaseOrderReqDto.billingAddress" placeholder="Enter Billing  Address"
+          (input)="autoResize($event)">
+        </textarea>
+      </div>
+    </div>
+
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="reference0" class="required fw-semibold fs-6 mb-2">Subject </label>
+        <textarea type="text" id="reference0" class="form-control" name="reference"
+          [(ngModel)]="purchaseOrderReqDto.reference0" placeholder="Enter Reference" rows="2">
+        </textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row mb-4">
+    <!-- Remark -->
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="reference1" class="required fw-semibold fs-6 mb-2">Detail</label>
+
+        <textarea id="reference1" class="form-control " name="reference1" [(ngModel)]="purchaseOrderReqDto.reference1"
+          placeholder="Enter Reference1" (input)="autoResize($event)">
+          </textarea>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="remark" class="fw-semibold fs-6 mb-2">Remark</label>
+        <textarea id="Remark" class="form-control " name="Remark" [(ngModel)]="purchaseOrderReqDto.remark"
+          placeholder="Enter Remark" (input)="autoResize($event)">
+          </textarea>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label for="amount" class="fw-semibold fs-6 mb-2">Amount</label>
+        <input type="text" id="amount" class="form-control form-control-sm" [(ngModel)]="purchaseOrderReqDto.amount"
+          name="amount" placeholder="Enter Amount" />
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 col-sm-12">
+      <div class="fv-row mb-7">
+        <label class="fw-semibold fs-6 mb-2">Status</label>
+        <select class="form-select form-select-sm" [(ngModel)]="purchaseOrderReqDto.status">
+          <option value="">-- Select Status --</option>
+          <option value="Completed">Completed</option>
+          <option value="Pending">Pending</option>
+          <option value="PartPayment">Part Payment</option>
+          <option value="Hold">Hold</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12">
+      <label class="fw-semibold fs-6 mb-2" for="oasFile" class="fw-semibold fs-6 mb-2">OAS File</label>
+      <input type="file" #fileOas class="form-control form-control-sm" id="oasFile" name="oasFile" />
+    </div>
+
+    <div class="col-md-4 col-sm-12 mb-3">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="isHeader" [(ngModel)]="purchaseOrderReqDto.isHeader">
+        <label class="fw-semibold fs-6 mb-2" for="isHeader">
+          Header
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="isFooter" [(ngModel)]="purchaseOrderReqDto.isFooter">
+        <label class="fw-semibold fs-6 mb-2" for="isFooter">
+          Footer
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="col-12 mb-4">
+    <ckeditor [(ngModel)]="purchaseOrderReqDto.ckeditorContent"></ckeditor>
+  </div>
+
+
+
+  <!--Scope of Work -->
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-primary text-white mb-2 d-flex align-items-center p-2">
+          <h3 class="fw-bold mb-0 flex-grow-1">Scope of Works</h3>
+          <div class="d-flex gap-2">
+            <button class="btn btn-light btn-sm text-primary d-flex align-items-center" (click)="addScopeOfWorks()">
+              <i class="fas fa-plus me-1"></i> Add Row
+            </button>
+            <!-- <button class="btn btn-sm btn-light text-danger d-flex align-items-center" (click)="removeScopeOfWorks()"
+              [disabled]="scopeOfWorkDtos.length === 0">
+              <i class="fas fa-minus me-1"></i> Remove Row
+            </button> -->
+          </div>
+        </div>
+
+        <div *ngIf="scopeOfWorkDtos.length > 0" class="p-1">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th width="70%">Scope Of Work</th>
+                <th width="30%">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of scopeOfWorkDtos; let i = index">
+                <td class="align-middle">
+                  <textarea class="form-control form-control-sm" rows="1" [(ngModel)]="row.scopeOfWork"
+                    placeholder="Add Scope of Work..." name="remark-{{i}}">
+                  </textarea>
+                </td>
+                <td>
+                  <button id="scope_work{{ row.id }}" name="scope_work{{ row.id }}" (click)="removeScopeWork(i)"
+                    class="m-portlet__nav-link btn m-btn m-btn--hover-danger m-btn--icon m-btn--icon-only m-btn--pill"
+                    title="Delete Row">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+                <!-- <td class="align-middle">
+                  <textarea class="form-control form-control-sm" rows="1" [(ngModel)]="row.scopeOfWork"
+                    placeholder="Add Scope of Work..." name="remark-{{i}}">
+                  </textarea>
+                </td> -->
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="d-flex justify-content-end mt-3">
+            <!-- <button class="btn btn-primary btn-sm" (click)="submitAllRequests()">Submit Request</button> -->
+          </div>
+        </div>
+
+        <div *ngIf="scopeOfWorkDtos.length === 0" class="alert alert-info mb-0">
+          <i class="fas fa-info-circle me-2"></i> No Scope of Work available.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--Term and conditions -->
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-primary text-white mb-2 d-flex align-items-center p-2">
+          <h3 class="fw-bold mb-0 flex-grow-1">Terms and Conditions</h3>
+          <div class="d-flex gap-2">
+            <button class="btn btn-light btn-sm text-primary d-flex align-items-center"
+              (click)="addPurchaseOrderTermAndConditions()">
+              <i class="fas fa-plus me-1"></i> Add Row
+            </button>
+            <!-- <button class="btn btn-sm btn-light text-danger d-flex align-items-center"
+              (click)="removePurchaseOrderTermAndConditions()"
+              [disabled]="purchaseOrderTermAndConditionsDto.length === 0">
+              <i class="fas fa-minus me-1"></i> Remove Row
+            </button> -->
+          </div>
+        </div>
+
+        <div *ngIf="purchaseOrderTermAndConditionsDto.length > 0" class="p-1">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th width="70%">Description</th>
+                <th width="30%">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of purchaseOrderTermAndConditionsDto; let i = index">
+                <td class="align-middle">
+                  <textarea class="form-control form-control-sm" rows="1" [(ngModel)]="row.descriptions"
+                    placeholder="Add descriptions..." name="remark-{{i}}">
+                    </textarea>
+                </td>
+                <td>
+                  <button id="term_condition{{ row.id }}" name="term_condition{{ row.id }}"
+                    (click)="removeTermCondition(i)"
+                    class="m-portlet__nav-link btn m-btn m-btn--hover-danger m-btn--icon m-btn--icon-only m-btn--pill"
+                    title="Delete Row">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="d-flex justify-content-end mt-3">
+          </div>
+        </div>
+
+        <div *ngIf="purchaseOrderTermAndConditionsDto.length === 0" class="alert alert-info mb-0">
+          <i class="fas fa-info-circle me-2"></i> No Terms and Conditions available.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</app-modal>

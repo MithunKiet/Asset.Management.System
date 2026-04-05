@@ -1,0 +1,209 @@
+<div class="container border shadow-sm p-4 mt-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <img src="https://portal.haierindia.com/ITIMS/Content/img/Haier%20logo-05.jpg" alt="Haier Logo" width="120">
+    <div class="text-center flex-grow-1">
+      <h5 class="mb-0 fw-bold">IT Asset Allocation</h5>
+      <small class="text-muted">(Annexure A)</small>
+    </div>
+    <div class="text-end">
+      <p class="mb-1"><strong>Admin Code:</strong> {{assetAcknowledgeDetails?.currentAsset?.adminAssetCode||'N/A' }}</p>
+      <p class="mb-1"><strong>IT Code:</strong> {{assetAcknowledgeDetails?.currentAsset?.departmentAssetCode}}</p>
+      <img *ngIf="qrCodeImageUrl" [src]="qrCodeImageUrl" width="80" alt="QR Code" class="img-thumbnail mt-2">
+
+    </div>
+  </div>
+
+  <!-- Employee Info -->
+  <table class="table table-bordered mb-2">
+    <tr>
+      <td><strong>Employee Name:</strong> {{assetAcknowledgeDetails?.currentAsset?.lastAssignedUser}}</td>
+      <td><strong>EMP Code:</strong> {{assetAcknowledgeDetails?.currentAsset?.employeeCode}}</td>
+      <td><strong>Date:</strong> {{assetAcknowledgeDetails?.currentAsset?.allocatedDate| date:'dd-MMM-yyyy' }}</td>
+    </tr>
+    <tr>
+      <td><strong>Department:</strong> {{assetAcknowledgeDetails?.currentAsset?.department}}</td>
+      <td><strong>HR Position:</strong> {{assetAcknowledgeDetails?.currentAsset?.hrPosition}}</td>
+      <td><strong>Office/Location:</strong> {{assetAcknowledgeDetails?.currentAsset?.location}}</td>
+    </tr>
+    <tr>
+      <td><strong>Workday Id:</strong> {{ assetAcknowledgeDetails?.currentAsset?.workdayId }}</td>
+      <td><strong>Email:</strong> {{ assetAcknowledgeDetails?.currentAsset?.email }} </td>
+      <td><strong>Mobile:</strong> {{ assetAcknowledgeDetails?.currentAsset?.contactNumber }}</td>
+    </tr>
+  </table>
+
+  <!-- Asset Eligibility -->
+  <div class="bg-custom-light text-white text-center py-2 mb-3 fw-semibold">Asset Eligibility Verifications (To
+    be done by IT)</div>
+
+  <!-- New Asset Details -->
+  <!-- New Asset Details -->
+  <table class="table table-bordered mb-2" style="table-layout: fixed;">
+    <colgroup>
+      <col style="width: 16%;">
+      <col style="width: 16%;">
+      <col style="width: 16%;">
+      <col style="width: 10%;">
+      <col style="width: 22%;">
+      <col style="width: 20%;">
+    </colgroup>
+    <thead>
+      <tr class="bg-custom-light text-center">
+        <th colspan="6">New - Asset Details</th>
+      </tr>
+      <tr class="text-center">
+        <th>Asset Type</th>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Qty</th>
+        <th>Serial No</th>
+        <th>SAP No</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="text-center">
+        <td>{{ assetAcknowledgeDetails?.currentAsset?.asset }}</td>
+        <td>{{ assetAcknowledgeDetails?.currentAsset?.brand }}</td>
+        <td>{{ assetAcknowledgeDetails?.currentAsset?.model }}</td>
+        <td>{{ assetAcknowledgeDetails?.currentAsset?.quantity }}</td>
+        <td>{{ assetAcknowledgeDetails?.currentAsset?.serialNumber }}</td>
+        <td>{{ assetAcknowledgeDetails?.currentAsset?.sapCode }}</td>
+      </tr>
+      <!-- Asset Configuration Row -->
+      <tr>
+        <td colspan="6">
+          <ng-container *ngIf="!assetAcknowledgeDetails?.currentAsset?.assetConfigurationId; else configBlock">
+            Not Available
+          </ng-container>
+
+          <ng-template #configBlock>
+            <strong>Asset Configuration:</strong>
+            <span>
+              &nbsp;<strong>Processor:</strong> {{ assetAcknowledgeDetails?.currentAsset?.processor }}
+              &nbsp;| <strong>RAM:</strong> {{ assetAcknowledgeDetails?.currentAsset?.ram }}
+              &nbsp;| <strong>Storage:</strong> {{ assetAcknowledgeDetails?.currentAsset?.storage }}
+              &nbsp;| <strong>Data Card:</strong> {{ assetAcknowledgeDetails?.currentAsset?.hasDataCard ? 'Yes' : 'No'}}
+              &nbsp;| <strong>Bag:</strong> {{ assetAcknowledgeDetails?.currentAsset?.hasLaptopBag ? 'Yes' : 'No' }}
+              &nbsp;| <strong>Mouse:</strong> {{ assetAcknowledgeDetails?.currentAsset?.hasMouse ? 'Yes' : 'No' }}
+            </span>
+
+          </ng-template>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <!-- Old Asset Details -->
+  <table class="table table-bordered mb-2" style="table-layout: fixed;">
+    <colgroup>
+      <col style="width: 16%;">
+      <col style="width: 16%;">
+      <col style="width: 16%;">
+      <col style="width: 10%;">
+      <col style="width: 22%;">
+      <col style="width: 20%;">
+    </colgroup>
+    <thead>
+      <tr class="bg-custom-light text-center">
+        <th colspan="6">Old - Asset Details</th>
+      </tr>
+      <tr class="text-center">
+        <th>Asset Type</th>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Qty</th>
+        <th>Serial No</th>
+        <th>SAP No</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngIf="assetAcknowledgeDetails?.previousAsset; else noOldAsset">
+        <!-- Old Asset Details -->
+        <tr class="text-center">
+          <td>{{ assetAcknowledgeDetails?.previousAsset?.assetType }}</td>
+          <td>{{ assetAcknowledgeDetails?.previousAsset?.brand }}</td>
+          <td>{{ assetAcknowledgeDetails?.previousAsset?.model }}</td>
+          <td>{{ assetAcknowledgeDetails?.previousAsset?.quantity }}</td>
+          <td>{{ assetAcknowledgeDetails?.previousAsset?.serialNumber }}</td>
+          <td>{{ assetAcknowledgeDetails?.previousAsset?.sapCode }}</td>
+        </tr>
+
+        <!-- Asset Configuration Check -->
+        <tr>
+          <td colspan="6">
+            <ng-container *ngIf="!assetAcknowledgeDetails?.previousAsset?.assetConfigurationId; else oldConfig">
+              Not Available
+            </ng-container>
+
+            <ng-template #oldConfig>
+              <strong>Asset Configuration:</strong>
+              <span>
+                &nbsp;<strong>Processor:</strong> {{ assetAcknowledgeDetails?.previousAsset?.processor }}
+                &nbsp;| <strong>RAM:</strong> {{ assetAcknowledgeDetails?.previousAsset?.ram }}
+                &nbsp;| <strong>Storage:</strong> {{ assetAcknowledgeDetails?.previousAsset?.storage }}
+                &nbsp;| <strong>Data Card:</strong> {{ assetAcknowledgeDetails?.previousAsset?.hasDataCard ? 'Yes' :
+                'No' }}
+                &nbsp;| <strong>Bag:</strong> {{ assetAcknowledgeDetails?.previousAsset?.hasLaptopBag ? 'Yes' : 'No' }}
+                &nbsp;| <strong>Mouse:</strong> {{ assetAcknowledgeDetails?.previousAsset?.hasMouse ? 'Yes' : 'No' }}
+              </span>
+
+            </ng-template>
+          </td>
+        </tr>
+      </ng-container>
+
+      <!-- No Old Asset Available -->
+      <ng-template #noOldAsset>
+        <tr class="text-center">
+          <td colspan="6">Not Available</td>
+        </tr>
+        <tr>
+          <td colspan="6"><strong>Asset Configuration:</strong> Not Available</td>
+        </tr>
+      </ng-template>
+    </tbody>
+
+  </table>
+
+
+
+  <!-- Software/Hardware Details -->
+  <div class="bg-custom-light text-white text-center py-2 mb-2 fw-semibold">
+    Software/Hardware Details
+  </div>
+  <div class="text-center mb-2">
+    <div>Not Available</div>
+  </div>
+
+  <!-- Justification -->
+  <div class="bg-custom-light text-white text-center py-2 mb-2 fw-semibold">
+    Justification for Replacement - Criteria
+  </div>
+  <div class="text-center mb-2">
+    <div>{{ assetAcknowledgeDetails?.transaction?.justificationCriteria || 'Not Applicable' }}</div>
+  </div>
+
+  <!-- Action Buttons: Approve / Reject with Remark -->
+  <div class="mt-3 border-top pt-3">
+    <div class="mb-3">
+      <label for="remarks" class="form-label fw-semibold">Remarks (optional):</label>
+      <textarea [(ngModel)]="assetAcknowledgmentStatusPayload.remarks" maxlength="500" class="form-control"
+        placeholder="Enter remarks (max 500 characters)">
+</textarea>
+      <small class="text-muted">{{ assetAcknowledgmentStatusPayload.remarks.length||0 }}/500</small>
+
+    </div>
+
+    <div class="text-end">
+      <button class="btn btn-success me-2" (click)="handleApproval(true)">
+        <i class="bi bi-check-circle-fill"></i> Approve
+      </button>
+      <button class="btn btn-danger" (click)="handleApproval(false)">
+        <i class="bi bi-x-circle-fill"></i> Reject
+      </button>
+    </div>
+  </div>
+</div>

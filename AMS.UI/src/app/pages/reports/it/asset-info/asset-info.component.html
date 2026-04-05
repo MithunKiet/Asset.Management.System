@@ -1,0 +1,102 @@
+<div class="container-fluid bg-light py-5 px-3" style="min-height: 100vh;">
+    <div class="mx-auto bg-white shadow rounded-4 p-4" style="max-width: 850px;" #pdfContent id="pdfContent">
+
+        <!-- Header -->
+        <div
+            class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 border-bottom pb-3">
+            <img src="assets/media/logos/haierlogo.jpg" alt="Haier Logo" style="height: 55px;" />
+            <div class="text-start text-sm-end mt-3 mt-sm-0">
+                <div class="text-muted small">Purchased Date</div>
+                <div class="fw-bold fs-5">{{ asset.purchaseDate | date: 'dd-MMM-yyyy' }}</div>
+            </div>
+        </div>
+
+        <!-- Two-column layout: Asset Info then Branch Details -->
+        <div class="row gy-5">
+            <!-- Asset Info - always on top (mobile and desktop) -->
+            <div class="col-md-6 order-1">
+                <div class="d-flex align-items-center text-primary mb-3">
+                    <fa-icon [icon]="faDesktop" class="me-2 fs-5"></fa-icon>
+                    <h6 class="mb-0 fs-6">Asset Information</h6>
+                </div>
+
+                <div class="mb-3">
+                    <span class="badge bg-success px-3 py-2 me-2">{{asset.assetStatus}}</span>
+                    <span class="text-muted">{{ asset.asset }}</span>
+                </div>
+
+                <!-- Asset Info Rows -->
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faBarcode" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">Asset Code:</span>
+                    <span class="fw-semibold">{{ asset.adminAssetCode }}</span>
+                </div>
+
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faCode" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">IT Asset Code:</span>
+                    <span class="fw-semibold">{{ asset.departmentAssetCode }}</span>
+                </div>
+
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faHashtag" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">Serial No:</span>
+                    <span class="fw-semibold">{{ asset.serialNumber }}</span>
+                </div>
+
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faHashtag" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">SAP Code:</span>
+                    <span class="fw-semibold">#{{ asset.sapCode }}</span>
+                </div>
+            </div>
+
+            <!-- Branch Details - bottom on mobile, right on desktop -->
+            <div class="col-md-6 order-2 order-md-last">
+                <div class="d-flex align-items-center text-primary mb-3">
+                    <fa-icon [icon]="faMapMarkerAlt" class="me-2 fs-5"></fa-icon>
+                    <h6 class="mb-0 fs-6">Branch Details</h6>
+                </div>
+
+                <!-- Branch Info Rows -->
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faMapMarkerAlt" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">Division / Branch:</span>
+                    <span class="fw-semibold">{{ asset.location }} / {{ asset.branch }}</span>
+                </div>
+
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faUsers" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">Department:</span>
+                    <span class="fw-semibold">{{ asset.department }}</span>
+                </div>
+
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faIdBadge" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">Current Assigned User:</span>
+                    <span class="fw-semibold">{{ asset.lastAssignedUser }} ({{ asset.employeeCode }})</span>
+                </div>
+
+                <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faPhoneAlt" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">Contact No:</span>
+                    <span class="fw-semibold">{{ asset.contactNumber }}</span>
+                </div>
+                 <div class="d-flex border-bottom py-2">
+                    <fa-icon [icon]="faCheckCircle" class="me-2 text-muted"></fa-icon>
+                    <span class="text-muted small me-2">Condition:</span>
+                    <span class="fw-semibold">{{ asset.assetCondition }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-end mt-5 px-4 py-3 rounded-bottom bg-dark text-white small">
+            <div class="text-end">
+                <span class="text-white-50">Powered by</span><br />
+                <strong>HIL IT</strong>
+            </div>
+        </div>
+
+    </div>
+</div>

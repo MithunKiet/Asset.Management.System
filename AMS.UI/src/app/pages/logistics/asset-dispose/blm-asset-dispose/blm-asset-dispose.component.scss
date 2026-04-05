@@ -1,0 +1,178 @@
+/* Base styles */
+.mat-mdc-text-field-wrapper {
+    height: 34px !important;
+     
+    
+}
+
+.table-sm > :not(caption) > * > td {
+  padding: 0.4rem 0.4rem !important;
+}
+
+.assetProcess-card-small {
+  position: relative;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+  min-width: 120px;
+}
+
+.assetProcess-radio {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.assetProcess-label-small {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #495057;
+
+  i {
+    font-size: 0.9rem;
+    color: #6c757d;
+    width: 16px;
+    text-align: center;
+  }
+}
+
+/* Selected State (common tweaks) */
+.assetProcess-card-small.selected .assetProcess-label-small,
+.assetProcess-card-small.selected .assetProcess-label-small i {
+  font-weight: 600;
+}
+
+/* 🔴 Disposal Request */
+.assetProcess-card-small.selected[data-type="DisposalRequest"] {
+  border-color: #dc3545;
+  background: #fdeaea;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2);
+}
+.assetProcess-card-small.selected[data-type="DisposalRequest"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="DisposalRequest"] i {
+  color: #dc3545;
+}
+
+/* 🟢 Upload Quotation */
+.assetProcess-card-small.selected[data-type="UploadQuotation"] {
+  border-color: #198754;
+  background: #e9f7f1;
+  box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.2);
+}
+.assetProcess-card-small.selected[data-type="UploadQuotation"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="UploadQuotation"] i {
+  color: #198754;
+}
+
+/* 🔵 To Be Dispose */
+.assetProcess-card-small.selected[data-type="ToBeDispose"] {
+  border-color: #0d6efd;
+  background: #e7f1ff;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.2);
+}
+.assetProcess-card-small.selected[data-type="ToBeDispose"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="ToBeDispose"] i {
+  color: #0d6efd;
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input {
+    color: var(--bs-gray-700) !important;
+    padding: 4px !important;
+    font-size: 15px !important;
+}
+
+
+
+.selected-files-box {
+  border: 1px solid #cce5ff;
+  background: #f0f8ff;
+  color: #004085;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  max-height: 90px;
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.file-list span {
+  white-space: nowrap;
+}
+
+
+.image-preview-bg {
+  background-color: rgba(0, 0, 0, 0.6) !important; /* softer overlay */
+}
+
+.img-fluid {
+  border: 4px solid #fff;
+  border-radius: 10px;
+}
+/* card layout enhancements */
+.document-card {
+  border: 1px solid #dee2e6;              /* soft border */
+  border-radius: 10px;                    /* rounded corners */
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+  background-color: #fff;
+  height: 100%;
+}
+
+/* subtle hover effect */
+.document-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* consistent image styling */
+.document-card img {
+  height: 170px;
+  width: 100%;
+  object-fit: cover;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+}
+
+/* responsive spacing */
+.row.g-3 {
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+.document-card:hover {
+  border-color: #0d6efd; /* Bootstrap primary blue */
+}
+
+
+.file-icon-box {
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+}
+
+.pdf-icon {
+  font-size: 55px;
+  color: #dc3545;
+}
+
+.zip-icon {
+  font-size: 55px;
+  color: #0d6efd;
+}

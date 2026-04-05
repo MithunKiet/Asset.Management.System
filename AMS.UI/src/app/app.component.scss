@@ -1,0 +1,99 @@
+@use '@angular/material' as mat; // <-- MUST BE FIRST LINE
+
+:host {
+  height: 100%;
+  margin: 0;
+}
+
+:host ::ng-deep {
+  // Wrapper styles for the datepicker field
+  .mat-datepicker-sm .mat-mdc-text-field-wrapper {
+    height: 2.5rem!important;
+    width: 100%;
+    border-radius: 0.425rem !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+  }
+
+  // Adjust datepicker icon button (aligning the toggle button properly)
+  .mat-mdc-icon-button {
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    position: relative;
+    
+    .mat-mdc-button-touch-target {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 24px !important;
+      width: 24px !important;
+      transform: translate(-50%, -50%);
+    }
+
+    // Focus indicator for better accessibility
+    .mat-mdc-focus-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px !important;
+      height: 24px !important;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  // Align icon prefix and suffix properly
+  .mat-mdc-form-field-icon-prefix,
+  .mat-mdc-form-field-icon-suffix {
+    align-self: center;
+    line-height: 1;
+    pointer-events: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  // Ensuring correct state-layer size for the icon button
+  .mat-mdc-icon-button.mat-mdc-button-base {
+    --mdc-icon-button-state-layer-size: 38px;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+  }
+
+  // Ensuring proper height and padding for the input field
+  .mat-mdc-form-field-infix {
+    min-height: 36px !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    width: 100% !important;
+  }
+  .mat-mdc-text-field-wrapper {
+    height: 0.55rem 0.75rem !important;
+    flex: auto;
+    will-change: auto;
+}
+
+  // Style adjustments for input text inside the outlined datepicker field
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input {
+    color: var(--bs-gray-700) !important;
+    padding: 1px !important;
+    font-size: 15px !important;
+  }
+
+  // Remove unnecessary padding in the outlined variant
+  .mdc-text-field--outlined .mat-mdc-form-field-infix,
+  .mdc-text-field--no-label .mat-mdc-form-field-infix {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  // Proper padding for the suffix icon to maintain alignment
+  .mat-mdc-form-field-icon-suffix,
+  [dir=rtl] .mat-mdc-form-field-icon-prefix {
+    padding: 5px 0 0 0px !important;
+  }
+  
+}

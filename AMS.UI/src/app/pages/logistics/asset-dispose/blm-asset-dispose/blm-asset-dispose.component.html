@@ -1,0 +1,580 @@
+<div class="d-flex justify-content-center flex-wrap gap-3">
+    <!-- Disposal Request -->
+    <div class="assetProcess-card-small" [class.selected]="processType === 'DisposalRequest'"
+        data-type="DisposalRequest">
+        <input type="radio" id="assetDisposalRequest" name="assetProcess" [(ngModel)]="processType"
+            value="DisposalRequest" class="assetProcess-radio" (change)="selectAssetProcess('DisposalRequest')" />
+        <label for="assetDisposalRequest" class="assetProcess-label-small d-flex align-items-center">
+            <i class="fas fa-trash me-1"></i>
+            <span>Disposal Request</span>
+        </label>
+    </div>
+
+    <!-- Upload Quotation -->
+    <div class="assetProcess-card-small" [class.selected]="processType === 'UploadQuotation'"
+        data-type="UploadQuotation">
+        <input type="radio" id="assetUploadQuotation" name="assetProcess" [(ngModel)]="processType"
+            value="UploadQuotation" class="assetProcess-radio" (change)="selectAssetProcess('UploadQuotation')" />
+        <label for="assetUploadQuotation" class="assetProcess-label-small d-flex align-items-center">
+            <i class="fas fa-file-upload me-1"></i>
+            <span>Upload Quotation</span>
+        </label>
+    </div>
+
+    <!-- To Be Dispose -->
+    <div class="assetProcess-card-small" [class.selected]="processType === 'ToBeDispose'" data-type="ToBeDispose">
+        <input type="radio" id="assetToBeDispose" name="assetProcess" [(ngModel)]="processType" value="ToBeDispose"
+            class="assetProcess-radio" (change)="selectAssetProcess('ToBeDispose')" />
+        <label for="assetToBeDispose" class="assetProcess-label-small d-flex align-items-center">
+            <i class="fas fa-dumpster me-1"></i>
+            <span>To Be Dispose</span>
+        </label>
+    </div>
+    <div class="assetProcess-card-small" data-type="BackButton"
+        style="display:flex;align-items:center;justify-content:center;" (click)="goBack()">
+        <label class="assetProcess-label-small d-flex align-items-center m-0" style="cursor:pointer;">
+            <i class="fas fa-arrow-left me-1"></i>
+            <span>Back</span>
+        </label>
+    </div>
+
+</div>
+
+
+<ng-container [ngSwitch]="processType">
+    <!-- Filter Section -->
+    <ng-container *ngSwitchCase="'DisposalRequest'">
+        <div class="col-md-3">
+            <select class="form-select form-select-sm" (change)="onCategoryChange($event)" [(ngModel)]="categoryId">
+                <option value="0">Select Category</option>
+                <option *ngFor="let asset of categories" [value]="asset.id">
+                    {{ asset.name }}
+                </option>
+            </select>
+        </div>
+        <div class="row mt-2">
+            <!-- begin::Col -->
+            <div class="col-xl-12 mb-2">
+                <div class="table-responsive" style="max-height: 550px; overflow-y: auto;">
+                    <table class="table table-sm table-bordered table-nowrap align-middle mb-0 compact-table">
+                        <thead class="table-secondary sticky-header">
+                            <tr>
+                                <th><input type="checkbox" (change)="toggleAll($event)" /></th>
+                                <th>#</th>
+                                <th>Asset</th>
+                                <th>Acquisition Type</th>
+                                <th>Serial Number</th>
+                                <th>SAP Code</th>
+                                <th>Brand</th>
+                                <th>Model</th>
+                                <th>Quantity</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let s of requestDetails; let i = index" #rowRef
+                                [ngClass]="{ 'table-success': s.selected }">
+                                <td><input type="checkbox" [(ngModel)]="s.selected" /></td>
+                                <td>{{ i + 1 }}</td>
+                                <td>{{ s.asset }}</td>
+                                <td>{{ s.acquisitionType }}</td>
+                                <td>{{ s.serialNumber }}</td>
+                                <td>{{ s.sapCode }}</td>
+                                <td>{{ s.brand }}</td>
+                                <td>{{ s.model }}</td>
+                                <td>{{ s.quantity }}</td>
+                                <td>
+                                    <textarea class="form-control form-control-sm" rows="1"
+                                        [(ngModel)]="s.remarks"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+
+
+            </div>
+
+
+
+            <div class="d-flex justify-content-end align-items-center mt-3">
+                <div class="btn-sm btn-sm btn-group" role="group" aria-label="Actions">
+                    <!-- Styled file input -->
+                    <label class="btn btn-primary mb-0" title="Upload broken/damaged asset image(s)">
+                        <i class="fas fa-upload me-1"></i> Upload Broken/Damaged Image(s)
+                        <input type="file" #fileInput class="d-none" multiple (change)="onFilesSelected($event)"
+                            accept="image/*" />
+                    </label>
+
+
+                    <!-- Submit button -->
+                    <button type="button" class="btn btn-sm btn-success" (click)="submitDisposalRequest()"
+                        [disabled]="selectedFiles.length === 0">
+                        <i class="fas fa-paper-plane me-1"></i> Submit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comma-separated file list -->
+            <div class="mt-2" *ngIf="selectedFiles.length > 0">
+                <div class="selected-files-box">
+                    <strong>Selected Files ({{ selectedFiles.length }}):</strong>
+                    <div class="file-list">
+                        <span *ngFor="let file of selectedFiles; let i = index">
+                            <strong>{{ i + 1 }}.</strong> {{ file.name }}
+                            <span *ngIf="i < selectedFiles.length - 1">,&nbsp;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- end::Col -->
+        </div>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'UploadQuotation'">
+        <div class="row">
+
+            <div class="row g-2 align-items-center flex-wrap mb-2">
+                <div class="col-md-1">
+                    <select id="status" class="form-select form-select-sm" [(ngModel)]="filters.status" name="status">
+                        <option value="All">-- All --</option>
+                        <option value="Approved">Approved</option>
+                        <option value="QuotationUploaded">Uploaded</option>
+                    </select>
+                </div>
+
+                <!-- Serial Number -->
+                <div class="col-md-4">
+                    <input type="text" class="form-control form-control-sm"
+                        placeholder="Search by Request No, Workday ID, Name, Serial Number, Asset, Model, Warehouse"
+                        [(ngModel)]="filters.searchTxt" />
+                </div>
+                <!-- From Date -->
+                <div class="col-md-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <input matInput [matDatepicker]="pickerFrom" placeholder="From Date"
+                            [(ngModel)]="filters.fromDate" [value]="filters.fromDate | date:'dd/MM/yyyy'">
+                        <mat-datepicker-toggle matIconSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerFrom></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <!-- To Date -->
+                <div class="col-md-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <input matInput [matDatepicker]="pickerTo" placeholder="To Date" [(ngModel)]="filters.toDate">
+                        <mat-datepicker-toggle matIconSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerTo></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3">
+                    <div class="btn-group w-100" role="group" aria-label="Filter actions">
+                        <!-- Reset Button -->
+                        <button type="button" class="btn btn btn-sm btn-danger flex-fill" (click)="reset()">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                        </button>
+
+                        <!-- Apply Filters Button -->
+                        <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="applyFilteredItems()">
+                            <i class="bi bi-funnel me-1"></i> Apply Filters
+                        </button>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+        <div class="row mt-2">
+            <!-- begin::Col -->
+            <div class="col-xl-12 mb-2">
+                <div class="table-responsive" style="max-width:100%; overflow-x:auto; max-height: 570px;">
+                    <table class="table table-bordered table-hover table-sm align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th><input type="checkbox" (change)="toggleAll($event)" /></th>
+                                <th>#</th>
+                                <th>Request Number</th>
+                                <th>Quote(s)</th>
+                                <th>Request Date</th>
+                                <th>Ownership</th>
+                                <th>Asset</th>
+                                <th>Serial Number</th>
+                                <th>Model</th>
+                                <th>Problem</th>
+                                <th>Status</th>
+                                <th>Insp. Date</th>
+                                <th>Non-Rep.</th>
+                                <th>Parts</th>
+                                <th>Remarks</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of assetDisposalForQuotationUploadList; let i = index">
+                                <td><input type="checkbox" [(ngModel)]="item.selected" /></td>
+                                <td>{{ i + 1 }}</td>
+                                <td>
+                                    <a (click)="item.hasDocuments && openRequestDetails(item)"
+                                        class="fw-bold text-decoration-none"
+                                        [ngClass]="item.hasDocuments ? 'text-primary' : 'text-muted'"
+                                        [style.cursor]="item.hasDocuments ? 'pointer' : 'not-allowed'"
+                                        [attr.title]="item.hasDocuments ? 'View request details' : 'No documents available'">
+                                        {{ item.requestNumber }}
+                                        <i *ngIf="item.hasDocuments; else noDocsIcon" class="fas fa-file-alt ms-1"
+                                            title="Documents Uploaded"></i>
+                                    </a>
+
+                                    <ng-template #noDocsIcon>
+                                        <i class="fas fa-file-circle-xmark ms-1 text-secondary"
+                                            title="No Documents"></i>
+                                    </ng-template>
+                                </td>
+                                <td class="text-center">
+                                    <a (click)="item.hasQuotationDocuments && openQuotationDocuments(item)"
+                                        class="text-decoration-none d-inline-flex align-items-center justify-content-center"
+                                        [ngClass]="item.hasQuotationDocuments ? 'text-primary' : 'text-muted'"
+                                        [style.cursor]="item.hasQuotationDocuments ? 'pointer' : 'not-allowed'"
+                                        [attr.title]="item.hasQuotationDocuments ? 'View Quotation Documents' : 'No Quotatssion Uploaded'">
+                                        <i class="ms-1 fs-5"
+                                            [ngClass]="item.hasQuotationDocuments ? 'bi bi-receipt-cutoff' : 'bi bi-file-x text-danger'"
+                                            [attr.title]="item.hasQuotationDocuments ? 'Quotation Uploaded' : 'No Quotation Documents'"></i>
+                                    </a>
+                                </td>
+
+
+                                <td>{{ item.requestDate ? (item.requestDate | date: 'dd-MMM-yyyy') : '—' }}</td>
+                                <td>{{ item.ownershipCode }}</td>
+                                <td>{{ item.asset }}</td>
+                                <td>{{ item.serialNumber }}</td>
+
+                                <td>{{ item.model }}</td>
+                                <td>{{ item.problem }}</td>
+                                <td>
+                                    <span class="badge status-badge" [ngClass]="item.status?.toLowerCase()">
+                                        {{ item.status === 'Disposal' ? 'To be Disposed' : (item.status || '—') }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {{ item.inspectionDate ? (item.inspectionDate | date: 'dd-MMM-yyyy') : '—' }}
+                                </td>
+                                <td class="text-center align-middle">
+                                    {{ item.isNonRepairable ? 'Yes' : 'No' }}
+                                </td>
+                                <td>{{ item.part }}
+                                </td>
+                                <td>
+                                    <textarea class="form-control form-control-sm" rows="1"
+                                        [(ngModel)]="item.remarks"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+
+            <div class="d-flex justify-content-end align-items-center mt-3" *ngIf="filters.status == 'Approved'">
+                <div class="btn-group" role="group" aria-label="Actions">
+                    <!-- Styled file input -->
+                    <label class="btn btn-primary mb-0">
+                        <i class="fas fa-upload me-1"></i> Choose File(s)
+                        <input type="file" #fileInput class="d-none" multiple (change)="onFilesSelected($event)"
+                            accept="image/*" />
+                    </label>
+
+                    <!-- Submit button -->
+                    <button type="button" class="btn btn-success" (click)="uploadQuotations()"
+                        [disabled]="selectedFiles.length === 0">
+                        <i class="fas fa-paper-plane me-1"></i> Upload
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comma-separated file list -->
+            <div class="mt-2" *ngIf="selectedFiles.length > 0">
+                <div class="selected-files-box">
+                    <strong>Selected Files ({{ selectedFiles.length }}):</strong>
+                    <div class="file-list">
+                        <span *ngFor="let file of selectedFiles; let i = index">
+                            <strong>{{ i + 1 }}.</strong> {{ file.name }}
+                            <span *ngIf="i < selectedFiles.length - 1">,&nbsp;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- end::Col -->
+        </div>
+
+
+
+
+
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'ToBeDispose'">
+        <div class="row">
+
+            <div class="row g-2 align-items-center flex-wrap mb-2">
+                <!-- Serial Number -->
+                <div class="col-md-4">
+                    <input type="text" class="form-control form-control-sm"
+                        placeholder="Search by Request Number, Workday ID or Name" [(ngModel)]="filters.searchTxt" />
+                </div>
+                <!-- From Date -->
+                <div class="col-md-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <input matInput [matDatepicker]="pickerFrom" placeholder="From Date"
+                            [(ngModel)]="filters.fromDate" [value]="filters.fromDate | date:'dd/MM/yyyy'">
+                        <mat-datepicker-toggle matIconSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerFrom></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <!-- To Date -->
+                <div class="col-md-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <input matInput [matDatepicker]="pickerTo" placeholder="To Date" [(ngModel)]="filters.toDate">
+                        <mat-datepicker-toggle matIconSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerTo></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3">
+                    <div class="btn-group w-100" role="group" aria-label="Filter actions">
+                        <!-- Reset Button -->
+                        <button type="button" class="btn btn btn-sm btn-danger flex-fill" (click)="reset()">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                        </button>
+
+                        <!-- Apply Filters Button -->
+                        <button type="button" class="btn btn-sm btn-primary flex-fill" (click)="applyFilteredItems()">
+                            <i class="bi bi-funnel me-1"></i> Apply Filters
+                        </button>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+        <div class="row mt-2">
+            <!-- begin::Col -->
+            <div class="col-xl-12 mb-2">
+                <div class="table-responsive" style="max-width:100%; overflow-x:auto; max-height: 570px;">
+                    <table class="table table-bordered table-hover table-sm align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th><input type="checkbox" (change)="toggleAll($event)" /></th>
+                                <th>#</th>
+                                <th>Request Number</th>
+                                <th>Quote(s)</th>
+                                <th>Request Date</th>
+                                <th>OAS Code</th>
+                                <th>Asset</th>
+                                <th>Serial Number</th>
+                                <th>Model</th>
+                                <th>Problem</th>
+                                <th>Status</th>
+                                <th>Insp. Date</th>
+                                <th>Non-Rep.</th>
+                                <th>Parts</th>
+                                <th>Remarks</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of finalAssetDisposalList; let i = index">
+                                <td><input type="checkbox" [(ngModel)]="item.selected"
+                                        (change)="toggleSingle($event,item)" /></td>
+                                <td>{{ i + 1 }}</td>
+                                <td>
+                                    <a (click)="item.hasDocuments && openRequestDetails(item)"
+                                        class="fw-bold text-decoration-none"
+                                        [ngClass]="item.hasDocuments ? 'text-primary' : 'text-muted'"
+                                        [style.cursor]="item.hasDocuments ? 'pointer' : 'not-allowed'"
+                                        [attr.title]="item.hasDocuments ? 'View request details' : 'No documents available'">
+                                        {{ item.requestNumber }}
+                                        <i *ngIf="item.hasDocuments; else noDocsIcon" class="fas fa-file-alt ms-1"
+                                            title="Documents Uploaded"></i>
+                                    </a>
+
+                                    <ng-template #noDocsIcon>
+                                        <i class="fas fa-file-circle-xmark ms-1 text-secondary"
+                                            title="No Documents"></i>
+                                    </ng-template>
+                                </td>
+                                <td class="text-center">
+                                    <a (click)="item.hasQuotationDocuments && openQuotationDocuments(item)"
+                                        class="text-decoration-none d-inline-flex align-items-center justify-content-center"
+                                        [ngClass]="item.hasQuotationDocuments ? 'text-primary' : 'text-muted'"
+                                        [style.cursor]="item.hasQuotationDocuments ? 'pointer' : 'not-allowed'"
+                                        [attr.title]="item.hasQuotationDocuments ? 'View Quotation Documents' : 'No Quotatssion Uploaded'">
+                                        <i class="ms-1 fs-5"
+                                            [ngClass]="item.hasQuotationDocuments ? 'bi bi-receipt-cutoff' : 'bi bi-file-x text-danger'"
+                                            [attr.title]="item.hasQuotationDocuments ? 'Quotation Uploaded' : 'No Quotation Documents'"></i>
+                                    </a>
+                                </td>
+
+
+                                <td>{{ item.requestDate ? (item.requestDate | date: 'dd-MMM-yyyy') : '—' }}</td>
+                                <td>{{ item.oasCode }}</td>
+                                <td>{{ item.asset }}</td>
+                                <td>{{ item.serialNumber }}</td>
+
+                                <td>{{ item.model }}</td>
+                                <td>{{ item.problem }}</td>
+                                <td>
+                                    <span class="badge status-badge" [ngClass]="item.status?.toLowerCase()">
+                                        {{ item.status === 'Disposal' ? 'To be Disposed' : (item.status || '—') }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {{ item.inspectionDate ? (item.inspectionDate | date: 'dd-MMM-yyyy') : '—' }}
+                                </td>
+                                <td class="text-center align-middle">
+                                    {{ item.isNonRepairable ? 'Yes' : 'No' }}
+                                </td>
+                                <td>{{ item.part }}
+                                </td>
+                                <td>{{ item.remarks }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- end::Col -->
+        </div>
+
+        <div class="d-flex justify-content-end align-items-center mt-3">
+            <div class="btn-group" role="group" aria-label="Actions">
+                <!-- Styled file input -->
+                <!-- <label class="btn btn-primary mb-0"
+                [ngClass]="{ 'disabled': (finalAssetDisposalList.length==0) }"
+                >
+                    <i class="fas fa-upload me-1"></i> Choose File(s)
+                    <input type="file" #fileInput class="d-none" multiple  [disabled]="finalAssetDisposalList.length==0" (change)="onFilesSelected($event)"
+                        accept="image/*" />
+                </label> -->
+
+                <label class="btn btn-primary mb-0" [class.disabled]="selectedFinalAssetDisposalList.length===0">
+                    <i class="fas fa-upload me-1"></i> Choose File(s)
+                    <input type="file" #fileInput class="d-none" multiple
+                        [disabled]="selectedFinalAssetDisposalList.length===0" (change)="onFilesSelected($event)"
+                        accept="image/*" />
+                </label>
+
+                <!-- Submit button -->
+                <button type="button" class="btn btn-success" (click)="proceedToDispose()"
+                    [disabled]="selectedFiles.length === 0">
+                    <i class="fas fa-paper-plane me-1"></i> Proceed to Dispose
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="mt-2" *ngIf="selectedFiles.length > 0">
+            <div class="selected-files-box">
+                <strong>Selected Files ({{ selectedFiles.length }}):</strong>
+                <div class="file-list">
+                    <span *ngFor="let file of selectedFiles; let i = index">
+                        <strong>{{ i + 1 }}.</strong> {{ file.name }}
+                        <span *ngIf="i < selectedFiles.length - 1">,&nbsp;</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+</ng-container>
+
+<!-- 📸 Document Preview Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content shadow-lg border-0 rounded-3">
+
+            <!-- Header -->
+            <div class="modal-header bg-light py-2 px-3">
+                <h5 class="modal-title fw-bold" id="documentModalLabel">
+                    📁 Documents for Request: {{ selectedRequestNumber }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <ng-container *ngIf="documents.length > 0; else noDocs">
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-4 col-6" *ngFor="let doc of documents">
+                            <div class="card document-card">
+
+                                <!-- Image -->
+                                <img *ngIf="['.jpg','.jpeg','.png','.gif','.webp'].includes(doc.documentType?.toLowerCase())"
+                                    [src]="doc.filePath" class="card-img-top rounded-top" alt="{{ doc.fileName }}"
+                                    (click)="openImagePreview(doc.filePath)" />
+
+                                <!-- PDF -->
+                                <div *ngIf="doc.documentType?.toLowerCase() === '.pdf'" class="file-icon-box"
+                                    (click)="openPdf(doc.filePath)">
+                                    <i class="fa-solid fa-file-pdf pdf-icon"></i>
+                                </div>
+
+                                <!-- ZIP -->
+                                <div *ngIf="['.zip','.rar','.7z'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.filePath)">
+                                    <i class="fa-solid fa-file-zipper zip-icon"></i>
+                                </div>
+
+                                <div class="card-body p-2">
+                                    <p class="text-truncate mb-1 fw-semibold small">
+                                        {{ doc.fileName }}
+                                    </p>
+                                    <small class="text-muted">
+                                        {{ doc.createdDate | date:'dd-MM-yyyy, hh:mm a' }}
+                                    </small>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </ng-container>
+
+                <ng-template #noDocs>
+                    <p class="text-muted mb-0 text-center py-3">
+                        No documents uploaded for this request.
+                    </p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 🖼️ Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content border-0 image-preview-bg">
+            <div class="modal-body text-center">
+                <img [src]="previewImageUrl" class="img-fluid rounded-3 shadow" style="max-height: 85vh;" />
+            </div>
+            <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-3"
+                data-bs-dismiss="modal">
+                ✖
+            </button>
+        </div>
+    </div>
+
+</div>

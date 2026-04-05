@@ -1,0 +1,15 @@
+.table-sm > :not(caption) > * > * {
+    padding: 0.2rem 0.2rem !important;
+}
+.table-secondary {
+    --bs-table-color: #000000!important;
+    --bs-table-bg: #d2d2d2!important;
+}
+.sticky-header th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  //background-color: #f8f9fa; /* Bootstrap light gray */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* halki si shadow */
+  border-bottom: 2px solid #dee2e6; /* niche line for separation */
+}

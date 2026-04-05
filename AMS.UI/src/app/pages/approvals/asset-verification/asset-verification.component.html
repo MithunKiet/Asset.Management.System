@@ -1,0 +1,17 @@
+<app-super-admin-asset-verification
+  *ngIf="hasRole('SUPERADMIN', 'ADMIN', 'SYSTEMADMINISTRATOR')">
+</app-super-admin-asset-verification>
+
+<app-bcm-asset-verification
+  *ngIf="hasRole('BCM')">
+</app-bcm-asset-verification>
+
+<app-bm-asset-verification
+  *ngIf="hasRole('BM')">
+</app-bm-asset-verification>
+
+<div
+  class="card card-body text-muted"
+  *ngIf="!hasRole('SUPERADMIN', 'ADMIN', 'SYSTEMADMINISTRATOR', 'BCM', 'BM')">
+  Asset Verification module is not assigned to your role.
+</div>

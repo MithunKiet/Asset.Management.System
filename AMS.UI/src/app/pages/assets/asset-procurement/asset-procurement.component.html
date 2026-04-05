@@ -1,0 +1,217 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Asset Procurement</span>
+                </h3>
+
+                <div
+                    class="card-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 bg-light rounded-top">
+                    <!-- Action Buttons -->
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openAddModal()">
+                            <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                            Add Procurement
+                        </a>
+
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadProcurementExcel()">
+                            <i class="bi bi-download text-info fs-7"></i>
+                            Export
+                        </a>
+                        <a class="btn btn-xs btn-light-danger" (click)="clearAllFilters()">
+                            <i class="bi bi-filter text-info fs-7"></i>
+                            Clear Filters
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" style="width: 100%; height: 700px" [rowHeight]="rowHeight"
+                        [style.height]="gridHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+
+<div class="modal fade" id="addAssetProcurementModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content shadow-lg border-0 rounded-3">
+
+            <!-- Header -->
+            <div class="modal-header bg-light py-2 px-3">
+                <h5 class="modal-title fw-bold" id="addProblemModalLabel">
+                    {{ documentModal }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form *ngIf="assetProcurementForm" [formGroup]="assetProcurementForm">
+
+                <!-- Body -->
+                <div class="modal-body">
+                    <div class="row align-items-end mb-3">
+                        <!-- Year -->
+                        <div class="col-md-3">
+                            <label class="form-label required fw-semibold">Year</label>
+                            <select class="form-select form-select-xs" formControlName="year"
+                                [class.is-invalid]="assetProcurementForm.get('year')?.touched && assetProcurementForm.get('year')?.invalid">
+                                <option value="">Select Year</option>
+                                <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                            </select>
+                            <div class="invalid-feedback">Year is required</div>
+                        </div>
+
+                        <!-- Asset -->
+                        <div class="col-md-3">
+                            <label class="form-label required fw-semibold">Asset</label>
+                            <select class="form-select form-select-xs" formControlName="assetId"
+                                [class.is-invalid]="assetProcurementForm.get('assetId')?.touched && assetProcurementForm.get('assetId')?.invalid">
+                                <option value="0">Select Asset</option>
+                                <option *ngFor="let asset of assets" [value]="asset.id">{{ asset.name }}</option>
+                            </select>
+                            <div class="invalid-feedback">Asset is required</div>
+                        </div>
+                        <!-- Add Row -->
+                        <div class="col-md-6 text-end">
+                            <button type="button" class="btn btn-xs btn-primary mt-4" (click)="addRow()">
+                                + Add Row
+                            </button>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Table -->
+                    <div class="table-responsive" style="max-height:570px;">
+                        <table class="table table-bordered table-hover table-sm align-middle text-nowrap">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Unit Rate</th>
+                                    <th>Qty</th>
+                                    <th>Amount</th>
+                                    <th>Key Numbers</th>
+                                    <th>Remarks</th>
+                                    <th style="width: 40px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody formArrayName="rows">
+                                <tr *ngFor="let row of rows.controls; let i = index" [formGroupName]="i">
+
+                                    <!-- Department -->
+                                    <td>
+                                        <select class="form-select form-select-xs" formControlName="departmentId"
+                                            [class.is-invalid]="hasError(row,'departmentId','required') || hasError(row,'departmentId','min')">
+                                            <option value="0">Select</option>
+                                            <option *ngFor="let d of departments" [value]="d.id">{{ d.name }}</option>
+                                        </select>
+                                        <div class="invalid-feedback">Department is required</div>
+                                    </td>
+
+                                    <!-- Unit Rate -->
+                                    <td>
+                                        <input type="number"
+                                            class="form-control form-control-xs text-end input-unit-rate"
+                                            formControlName="unitRate" min="1"
+                                            [class.is-invalid]="hasError(row,'unitRate','required') || hasError(row,'unitRate','min')" />
+                                        <div class="invalid-feedback" *ngIf="hasError(row,'unitRate','required')">
+                                            Unit rate is required
+                                        </div>
+                                        <div class="invalid-feedback" *ngIf="hasError(row,'unitRate','min')">
+                                            Unit rate must be greater than 0
+                                        </div>
+                                    </td>
+
+                                    <!-- Quantity -->
+                                    <td>
+                                        <input type="number" class="form-control form-control-xs text-end input-qty"
+                                            formControlName="qty" min="1"
+                                            [class.is-invalid]="hasError(row,'qty','required') || hasError(row,'qty','min')" />
+                                        <div class="invalid-feedback" *ngIf="hasError(row,'qty','required')">
+                                            Quantity is required
+                                        </div>
+                                        <div class="invalid-feedback" *ngIf="hasError(row,'qty','min')">
+                                            Quantity must be at least 1
+                                        </div>
+                                    </td>
+
+                                    <!-- Amount -->
+                                    <td>
+                                        <input type="number" class="form-control form-control-xs text-end input-amount"
+                                            formControlName="amount" readonly min="1" />
+                                    </td>
+
+                                    <!-- Key Number -->
+                                    <td>
+                                        <input class="form-control form-control-xs" formControlName="keyNumber"
+                                            [class.is-invalid]="hasError(row,'keyNumber','required')" />
+                                        <div class="invalid-feedback">Key number is required</div>
+                                    </td>
+
+                                    <!-- Remarks -->
+                                    <td>
+                                        <textarea class="form-control form-control-xs" rows="1"
+                                            formControlName="remarks"
+                                            [class.is-invalid]="hasError(row,'remarks','required')"></textarea>
+                                        <div class="invalid-feedback">Remarks are required</div>
+                                    </td>
+
+                                    <!-- Remove -->
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-xs btn-danger"
+                                            (click)="removeRow(i)">✕</button>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+
+
+                        </table>
+                    </div>
+
+
+
+                </div>
+                <!-- Footer -->
+                <div class="modal-footer">
+                    <div class="w-100 mt-1 mb-2">
+                        <small class="text-warning fw-semibold">
+                            ⚠️ Once OAS Code is entered, this request cannot be edited.
+                        </small>
+                    </div>
+
+                    <!-- OAS Code -->
+                    <div class="col-md-3">
+                        <input type="text" class="form-control form-control-sm text-uppercase" formControlName="oasCode"
+                            placeholder="Enter OAS Code (Optional)"
+                            [class.is-invalid]="assetProcurementForm.get('oasCode')?.touched && assetProcurementForm.get('oasCode')?.invalid" />
+                        <div class="invalid-feedback">OAS Code is required</div>
+                    </div>
+
+                    <!-- Purchase Order -->
+                    <div class="col-md-3">
+                        <input type="text" class="form-control form-control-sm text-uppercase"
+                            formControlName="purchaseOrder" placeholder="Enter PO Number (Optional)"
+                            [class.is-invalid]="assetProcurementForm.get('purchaseOrder')?.touched && assetProcurementForm.get('purchaseOrder')?.invalid" />
+                        <div class="invalid-feedback">Purchase Order is required</div>
+                    </div>
+                    <button class="btn btn-xs btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-xs btn-primary" (click)="onSave()">{{submitText}}</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="col">
+  <div class="card card-stretch mb-1">
+    <!-- begin::Header -->
+    <div class="card-header border-0 d-flex flex-wrap align-items-center justify-content-between">
+      <!-- Title -->
+      <h3 class="card-title fw-bolder fs-5 mb-0">
+        Monthly Asset Inventory Verification – Logistics
+      </h3>
+
+      <!-- Toolbar -->
+      <div class="card-toolbar d-flex align-items-center gap-3">
+        <!-- Year-Month Dropdown -->
+        <div class="flex-shrink-0">
+          <select id="yearMonth" [(ngModel)]="selectedYearMonth" class="form-select form-select-sm"
+            (change)="onYearMonthChange()">
+            <option *ngFor="let ym of yearMonths" [value]="ym">{{ ym }}</option>
+          </select>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+          <a class="btn btn-sm btn-light-primary" (click)="downloadRequestedData()">
+            <i class="bi bi-box-arrow-down text-info fs-7"> </i>
+            Download
+          </a>
+          <a class="btn btn-sm btn-light-primary" (click)="openImport()" ss>
+            <i class="bi bi-upload text-info fs-7"></i>
+            Import
+          </a>
+          <a class="btn btn-sm btn-light-success" (click)="submit()">
+            <i class="bi bi-check-circle text-info fs-7"></i>
+            Submit
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <ag-grid-angular class="ag-theme-balham" [theme]="theme" style="width: 100%; height: 700px"
+      [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" [rowBuffer]="rowBuffer" [rowModelType]="rowModelType"
+      [cacheBlockSize]="cacheBlockSize" [cacheOverflowSize]="cacheOverflowSize"
+      [maxConcurrentDatasourceRequests]="maxConcurrentDatasourceRequests"
+      [infiniteInitialRowCount]="infiniteInitialRowCount" [maxBlocksInCache]="maxBlocksInCache"
+      (gridReady)="onGridReady($event)" [rowHeight]="rowHeight" [style.height]="gridHeight" />
+    <div style="margin: 5px 0; font-weight: bold; display:flex; align-items:center; gap:20px; float: inline-end;">
+      <span>Total Records: {{ (records$ | async)?.current }} / {{ (records$ | async)?.total }}</span>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<app-modal #modalImportInventory [modalConfig]="importInventoryModalConfig">
+
+  <div class="row mb-3">
+    <div class="col-12 mb-2">
+      <label for="fileImport" class="form-label fw-semibold">
+        Upload Verified Inventory Excel
+        <span class="text-primary">({{selectedYearMonth}})</span>
+      </label>
+      <small class="text-muted d-block">
+        Please select the verified Excel file for <b>{{selectedYearMonth}}</b> and click
+        <span class="fw-semibold">Upload</span> to proceed.
+      </small>
+    </div>
+
+    <div class="col-md-12 mb-2 mb-md-0">
+      <input type="file" class="form-control form-control-sm" #fileImport id="fileImport" name="fileImport"
+        accept=".xls,.xlsx" (change)="onFileSelected($event)" />
+    </div>
+
+
+  </div>
+
+
+</app-modal>

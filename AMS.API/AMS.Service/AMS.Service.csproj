@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>bfedd6c0-d2c1-47a1-9637-e12529c7e499</UserSecretsId>
+     
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Helper\Extension\DynamicParameterExtensions.cs" />
+    <Compile Remove="IRepository\IAssetRequirementService.cs" />
+    <Compile Remove="IRepository\IUsersServiceBc.cs" />
+    <Compile Remove="Repository\UsersServiceBc.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="AutoMapper" Version="13.0.1" />
+	  <PackageReference Include="ClosedXML" Version="0.104.2" />
+	  <PackageReference Include="Dapper" Version="2.1.72" />
+	  <PackageReference Include="EPPlus" Version="7.5.3" />
+	  <PackageReference Include="ExcelDataReader" Version="3.7.0" />
+	  <PackageReference Include="ExcelDataReader.DataSet" Version="3.7.0" />
+	  <PackageReference Include="MailKit" Version="4.7.1.1" />
+	  <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+	  <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.1.39" />
+	  <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.11" />
+	  <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.2.0" />
+	  <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="6.0.1" />
+	  <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.1" />
+	  <PackageReference Include="Microsoft.Extensions.Localization" Version="8.0.13" />
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	  <PackageReference Include="Quartz" Version="3.16.1" />
+	  <PackageReference Include="QuestPDF" Version="2025.5.0" />
+	  <PackageReference Include="SkiaSharp" Version="3.116.1" />
+	  <PackageReference Include="System.Data.OleDb" Version="8.0.1" />
+	  <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="7.1.2" />
+	  <PackageReference Include="System.Linq.Dynamic.Core" Version="1.6.10" />
+	  <PackageReference Include="ZXing.Net" Version="0.16.11" />
+	  <PackageReference Include="ZXing.Net.Bindings.SkiaSharp" Version="0.16.21" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AMS.DataAccess\AMS.DataAccess.csproj" />
+    <ProjectReference Include="..\AMS.Model\AMS.Model.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Helper\resource\AMS.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AMS.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Helper\resource\AMS.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>AMS.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Background\" />
+  </ItemGroup>
+
+</Project>
+

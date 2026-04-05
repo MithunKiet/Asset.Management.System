@@ -1,0 +1,215 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Data Card Inventory</span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a model">
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openCreateDatacard()">
+                            <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                            Add Datacard
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadDatacardTemplate()">
+                            <i class="bi bi-box-arrow-down text-info fs-7"></i>
+                            Template
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="openImport()">
+                            <i class="bi bi-upload text-info fs-7"></i>
+                            Import
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadAssetInventoryExcel()">
+                            <i class="bi bi-download text-info fs-7"></i>
+                            Export
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" style="width: 100%; height: 480px" [rowHeight]="rowHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+
+<app-modal #modalNewDatacard [modalConfig]="createDatacardModalConfig">
+    <div class="row">
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="accountNo" class="required  fw-semibold fs-6 mb-2">Account No.</label>
+                <input type="text" class="form-control" name="accountNo" [(ngModel)]="datacardFormData.accountNo"
+                    required />
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="serviceProvider" class="required fw-semibold fs-6 mb-2">Service Provider</label>
+                <div class="input-group">
+                    <select id="serviceProvider" class="form-control" [(ngModel)]="datacardFormData.serviceProvider"
+                        name="serviceProvider" required>
+                        <option value="">-- Select Provider --</option>
+                        <option *ngFor="let provider of serviceProviders" [value]="provider.name">{{ provider.name }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="datacardNumber" class="required fw-semibold fs-6 mb-2">Data Card No</label>
+                <input type="number" maxlength="10"
+      pattern="^[0-9]{10}$" class="form-control" name="datacardNumber"
+                    [(ngModel)]="datacardFormData.datacardNumber" required  (input)="enforceMaxLength($event)"
+  onKeyPress="if(this.value.length==10) return false"/>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="simNumber" class="required  fw-semibold fs-6 mb-2">SIM No</label>
+                <input type="text" class="form-control" name="simNumber" [(ngModel)]="datacardFormData.simNumber"
+                    required />
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="connectionType" class="fw-semibold fs-6 mb-2">Connection Type</label>
+                <select class="form-control" name="connectionType" [(ngModel)]="datacardFormData.connectionType"
+                    required>
+                    <option value="">-- Select Connection Type --</option>
+                    <option *ngFor="let type of connectionTypes" [value]="type.name">{{ type.name }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="rental" class="fw-semibold fs-6 mb-2">Monthly Rental</label>
+                <input type="number" class="form-control" name="rental" [(ngModel)]="datacardFormData.rental"
+                    required />
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="dateofPurchase" class=" fw-semibold fs-6 mb-2">Date of Purchase</label>
+                <div class="input-group" style="position: relative;">
+                    <mat-form-field appearance="outline">
+                        <input matInput [matDatepicker]="IssuePicker" placeholder="Select Purchase Date" disabled="true"
+                            [(ngModel)]="datacardFormData.dateofIssue">
+                        <mat-datepicker-toggle matIconSuffix [for]="IssuePicker"></mat-datepicker-toggle>
+                        <mat-datepicker #IssuePicker disabled="false" panelClass="calendar-popup-fix"></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="conditionId" class="required fw-semibold fs-6 mb-2">Condition</label>
+                <select id="conditionId" class="form-select" [(ngModel)]="datacardFormData.conditionId"
+                    [ngModelOptions]="{standalone: true}">
+                    <option value="0">Select Condition</option>
+                    <option *ngFor="let condition of conditionObj" [value]="condition.id">
+                        {{ condition.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <!-- <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="suspendedDate" class="fw-semibold fs-6 mb-2">Suspended Date</label>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput [matDatepicker]="SuspendedPicker" placeholder="Select Suspended Date"
+                        [(ngModel)]="datacardFormData.suspendedDate" name="suspendedDate" />
+                    <mat-datepicker-toggle matIconSuffix [for]="SuspendedPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #SuspendedPicker panelClass="calendar-popup-fix"></mat-datepicker>
+
+                </mat-form-field>
+
+            </div>
+        </div> -->
+        <div class="col-md-4 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="originalValue" class="required fw-semibold fs-6 mb-2">Status</label>
+                <select class="form-control" name="isActive" [(ngModel)]="datacardFormData.isActive" required>
+                    <option [ngValue]="1">Active</option>
+                    <option [ngValue]="0">Inactive</option>
+                    <option [ngValue]="2">Suspend</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+</app-modal>
+
+<app-modal #modalImportDatacard [modalConfig]="importDatacardModalConfig">
+    <div class="row">
+
+        <div class="col mb-3">
+            <div class="fv-row">
+                <input type="file" class="form-control form-control-sm" #fileImport id="fileImport" name="fileImport"
+                    (change)="onFileSelected($event)" />
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a *ngIf="showInvalidMastserBtn" class="btn btn-xs btn-danger" (click)="showInvalidMaster()">
+                Show Invalid Master
+            </a>
+            <a class="btn btn-xs btn-primary" (click)="validateFile()">
+                Validate File
+            </a>
+        </div>
+    </div>
+    <!-- </form> -->
+</app-modal>
+
+<app-modal #modalInvalidMaster [modalConfig]="invalidMasterModalConfig">
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">S.No</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let invalid of invalidMasterList; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ invalid.type }}</td>
+                        <td>{{ invalid.value }}</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- </form> -->
+</app-modal>

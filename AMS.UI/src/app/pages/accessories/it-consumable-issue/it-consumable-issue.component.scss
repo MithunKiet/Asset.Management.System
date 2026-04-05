@@ -1,0 +1,490 @@
+$primary-color: #0056b3;
+$text-color: #333;
+$text-muted: #6c757d;
+$border-color: #dee2e6;
+$bg-light: #f8f9fa;
+
+.form-container {
+	padding: 20px;
+	background-color: #f0f2f5;
+	min-height: calc(100vh - 100px);
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.actions {
+	max-width: 900px;
+	margin: 0 auto 16px;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.btn-primary {
+	background-color: $primary-color;
+	color: #fff;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	transition: background-color 0.2s ease, transform 0.1s ease;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+	&:hover {
+		background-color: darken($primary-color, 10%);
+	}
+
+	&:active {
+		transform: translateY(1px);
+	}
+}
+
+.issue-form {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 40px;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	color: $text-color;
+}
+
+.form-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 30px;
+	padding-bottom: 20px;
+	border-bottom: 2px solid $primary-color;
+}
+
+.brand-section {
+	.brand {
+		font-size: 32px;
+		font-weight: 800;
+		color: $primary-color;
+		letter-spacing: -0.5px;
+		line-height: 1;
+	}
+	.subtitle {
+		font-size: 12px;
+		color: $text-muted;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		margin-top: 4px;
+	}
+}
+
+.title-section {
+	text-align: right;
+	.title {
+		font-size: 20px;
+		font-weight: 700;
+		color: $text-color;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+	}
+	.doc-ref {
+		font-size: 12px;
+		color: $text-muted;
+		margin-top: 4px;
+	}
+}
+
+.meta-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px 40px;
+	background: $bg-light;
+	border: 1px solid $border-color;
+	border-radius: 6px;
+	padding: 20px;
+	margin-bottom: 30px;
+}
+
+.field {
+	display: flex;
+	align-items: baseline;
+	font-size: 14px;
+	color: $text-muted;
+	font-weight: 500;
+	
+	span {
+		flex: 1;
+		margin-left: 8px;
+		padding-bottom: 2px;
+		border-bottom: 1px dashed $border-color;
+		color: $text-color;
+		font-weight: 600;
+		min-height: 20px;
+	}
+}
+
+.table-wrapper {
+	border-radius: 6px;
+	border: 1px solid $border-color;
+	overflow: hidden;
+	margin-bottom: 20px;
+}
+
+.items-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+
+	th, td {
+		padding: 12px 16px;
+		text-align: left;
+		border-bottom: 1px solid $border-color;
+	}
+
+	th {
+		background-color: $bg-light;
+		font-weight: 600;
+		color: $text-color;
+		text-transform: uppercase;
+		font-size: 12px;
+		letter-spacing: 0.5px;
+	}
+
+	td {
+		vertical-align: middle;
+	}
+
+	tbody tr {
+		transition: background-color 0.15s ease;
+		&:hover {
+			background-color: rgba($bg-light, 0.5);
+		}
+		&:last-child td {
+			border-bottom: none;
+		}
+	}
+
+	.sn, .qty {
+		width: 80px;
+		text-align: center;
+	}
+}
+
+.badge-subtle {
+	display: inline-block;
+	padding: 2px 6px;
+	background: #e9ecef;
+	border-radius: 4px;
+	font-size: 11px;
+	color: $text-muted;
+	margin-left: 4px;
+}
+
+.subline {
+	font-size: 13px;
+	color: $text-muted;
+	margin-top: 4px;
+}
+
+.checkbox-row {
+	display: flex;
+	justify-content: flex-end;
+	gap: 30px;
+	margin-bottom: 30px;
+	padding: 10px 16px;
+	background: $bg-light;
+	border-radius: 6px;
+}
+
+.checkbox-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 600;
+	font-size: 14px;
+	color: $text-color;
+
+	.box {
+		width: 20px;
+		height: 20px;
+		border: 2px solid $border-color;
+		border-radius: 4px;
+		background: #fff;
+		transition: all 0.2s ease;
+		
+		&:hover {
+			border-color: $primary-color;
+		}
+	}
+}
+
+.lines-section {
+	margin-bottom: 40px;
+}
+
+.line-field {
+	display: flex;
+	align-items: flex-end;
+	gap: 12px;
+	margin-bottom: 16px;
+	font-weight: 500;
+	color: $text-color;
+
+	.line {
+		flex: 1;
+		border-bottom: 1px solid $border-color;
+		min-height: 24px;
+	}
+}
+
+.approval {
+	border: 1px solid $border-color;
+	border-radius: 8px;
+	padding: 24px;
+	background: #fff;
+	position: relative;
+	margin-top: 40px;
+}
+
+.approval-title {
+	position: absolute;
+	top: -12px;
+	left: 24px;
+	background: #fff;
+	padding: 0 12px;
+	font-weight: 700;
+	color: $primary-color;
+	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: 0.5px;
+}
+
+.approval-block {
+	padding: 12px 0;
+}
+
+.approval-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 40px;
+	margin-top: 24px;
+
+	.signature-box {
+		border: 1px dashed $border-color;
+		border-radius: 4px;
+		height: 60px;
+		background: #fdfdfd;
+		margin-bottom: 8px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #e0e0e0;
+		font-style: italic;
+		font-size: 12px;
+	}
+	
+	.signature-label {
+		text-align: center;
+		font-weight: 600;
+		font-size: 13px;
+		color: $text-muted;
+	}
+}
+
+.approval-divider {
+	border-top: 1px dashed $border-color;
+	margin: 20px 0;
+}
+
+.footer-note {
+	margin-top: 30px;
+	padding-top: 20px;
+	border-top: 1px solid $border-color;
+	font-size: 12px;
+	color: $text-muted;
+	text-align: center;
+
+	.footer-value {
+		font-weight: 600;
+		color: $text-color;
+	}
+}
+
+@media screen and (max-width: 768px) {
+	.issue-form {
+		padding: 20px;
+	}
+	.meta-grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	.approval-grid {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+	.form-header {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+	.title-section {
+		text-align: left;
+	}
+}
+
+@media print {
+	@page {
+		size: A4;
+		margin: 10mm;
+	}
+
+	body * {
+		visibility: hidden;
+	}
+
+	.form-container, .form-container * {
+		visibility: visible;
+	}
+
+	.form-container {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		padding: 0;
+		background: none;
+		min-height: auto;
+		color: #000;
+	}
+
+	.actions {
+		display: none !important;
+	}
+
+	.issue-form {
+		margin: 0;
+		padding: 0;
+		border: none;
+		box-shadow: none;
+		width: 100%;
+		max-width: none;
+		color: #000;
+		page-break-inside: avoid;
+		font-size: 11pt;
+	}
+
+	.brand-section .brand {
+		color: #000 !important;
+		font-size: 20pt;
+	}
+
+	.title-section .title {
+		font-size: 14pt;
+	}
+
+	.form-header {
+		border-bottom-color: #000 !important;
+		margin-bottom: 10px;
+		padding-bottom: 5px;
+	}
+
+	.meta-grid {
+		background: none !important;
+		border-color: #000 !important;
+		gap: 5px 15px;
+		margin-bottom: 10px;
+		padding: 5px;
+	}
+
+	.field {
+		color: #000 !important;
+		margin-bottom: 4px;
+		font-size: 11pt;
+		span {
+			border-bottom-color: #000 !important;
+			border-bottom-style: solid !important;
+			color: #000 !important;
+		}
+	}
+
+	.table-wrapper {
+		border-color: #000 !important;
+		margin-bottom: 10px;
+	}
+
+	.items-table {
+		font-size: 10pt;
+		th {
+			background: none !important;
+			color: #000 !important;
+			border-bottom-color: #000 !important;
+			padding: 4px 6px;
+		}
+		td {
+			border-bottom-color: #000 !important;
+			padding: 4px 6px;
+		}
+	}
+
+	.checkbox-row {
+		background: none !important;
+		margin-bottom: 10px;
+		padding: 0;
+		gap: 15px;
+	}
+
+	.checkbox-item .box {
+		border-color: #000 !important;
+		width: 12px;
+		height: 12px;
+	}
+
+	.lines-section {
+		margin-bottom: 10px;
+	}
+
+	.line-field {
+		color: #000 !important;
+		margin-bottom: 6px;
+		.line {
+			border-bottom-color: #000 !important;
+			min-height: 16px;
+		}
+	}
+
+	.approval {
+		border-color: #000 !important;
+		padding: 10px;
+		margin-top: 10px;
+		page-break-inside: avoid;
+	}
+
+	.approval-title {
+		color: #000 !important;
+	}
+
+	.approval-grid {
+		gap: 15px;
+		margin-top: 5px;
+	}
+
+	.approval-grid .signature-box {
+		border-color: #000 !important;
+		height: 30px;
+		color: transparent !important;
+		margin-bottom: 2px;
+	}
+
+	.approval-divider {
+		border-top-color: #000 !important;
+		margin: 10px 0;
+	}
+
+	.footer-note {
+		margin-top: 10px;
+		padding-top: 5px;
+		border-top-color: #000 !important;
+		color: #000 !important;
+		font-size: 9pt;
+	}
+}

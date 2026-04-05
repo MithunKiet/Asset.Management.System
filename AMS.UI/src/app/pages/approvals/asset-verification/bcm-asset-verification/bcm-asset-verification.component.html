@@ -1,0 +1,48 @@
+<div class="card mb-5">
+  <div class="card-header align-items-center d-flex justify-content-between">
+    <h3 class="card-title m-0">BCM Dashboard - Asset Verification</h3>
+    <button class="btn btn-primary" (click)="submit()">Submit Verification</button>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-row-bordered align-middle">
+        <thead>
+          <tr class="fw-semibold text-muted">
+            <th>Asset Code</th>
+            <th>Asset</th>
+            <th>Serial No.</th>
+            <th>Branch</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Remarks</th>
+            <th>Damage Image</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let asset of assets">
+            <td>{{ asset.departmentAssetCode }}</td>
+            <td>{{ asset.assetName }}</td>
+            <td>{{ asset.serialNumber }}</td>
+            <td>{{ asset.branchName }}</td>
+            <td>{{ asset.locationName }}</td>
+            <td>
+              <select class="form-select form-select-sm" [(ngModel)]="asset.verificationStatus">
+                <option *ngFor="let option of statusOptions" [ngValue]="option.value">{{ option.label }}</option>
+              </select>
+            </td>
+            <td>
+              <input class="form-control form-control-sm" [(ngModel)]="asset.remarks" placeholder="Remark" />
+            </td>
+            <td>
+              <input type="file" class="form-control form-control-sm" (change)="onDamageImageSelected(asset, $event)" />
+              <a *ngIf="asset.damageImagePath" [href]="asset.damageImagePath" target="_blank" class="small">View</a>
+            </td>
+          </tr>
+          <tr *ngIf="assets.length === 0">
+            <td colspan="8" class="text-center  text-muted">No assigned assets found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

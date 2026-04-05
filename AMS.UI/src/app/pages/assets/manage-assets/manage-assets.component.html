@@ -1,0 +1,3 @@
+<app-asset-admin-panel *ngIf="department === 'HR'" [userRole]="userRole"></app-asset-admin-panel>
+<app-asset-it-panel *ngIf="department === 'IT'" [userRole]="userRole"></app-asset-it-panel>
+<app-asset-logistic-panel *ngIf="department === 'Logistics'" [userRole]="userRole"></app-asset-logistic-panel>

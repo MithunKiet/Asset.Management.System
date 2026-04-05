@@ -1,0 +1,103 @@
+/* Base styles */
+.assetProcess-card-small {
+  position: relative;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+  min-width: 120px;
+}
+
+.assetProcess-radio {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.assetProcess-label-small {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #495057;
+  
+  i {
+    font-size: 0.9rem;
+    color: #6c757d;
+    width: 16px;
+    text-align: center;
+  }
+}
+
+/* Selected state with color coding */
+.assetProcess-card-small.selected .assetProcess-label-small i,
+.assetProcess-card-small.selected .assetProcess-label-small {
+  font-weight: 600;
+}
+
+/* Repair & Maintenance */
+.assetProcess-card-small.selected[data-type="RepairMaintenance"] {
+  border-color: #0d6efd;
+  background: #e7f1ff;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.2);
+}
+.assetProcess-card-small.selected[data-type="RepairMaintenance"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="RepairMaintenance"] i {
+  color: #0d6efd;
+}
+
+/* Amortization */
+.assetProcess-card-small.selected[data-type="Amortization"] {
+  border-color: #198754;
+  background: #e9f7f1;
+  box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.2);
+}
+.assetProcess-card-small.selected[data-type="Amortization"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="Amortization"] i {
+  color: #198754;
+}
+
+/* Transfer */
+.assetProcess-card-small.selected[data-type="Transfer"] {
+  border-color: #fd7e14;
+  background: #fff4e6;
+  box-shadow: 0 0 0 2px rgba(253, 126, 20, 0.2);
+}
+.assetProcess-card-small.selected[data-type="Transfer"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="Transfer"] i {
+  color: #fd7e14;
+}
+/* 🔹 Transfer Acceptance (new section) */
+.assetProcess-card-small.selected[data-type="TransferAcceptance"] {
+  border-color: #6f42c1; /* purple tone for distinction */
+  background: #f3e8ff;
+  box-shadow: 0 0 0 2px rgba(111, 66, 193, 0.2);
+}
+.assetProcess-card-small.selected[data-type="TransferAcceptance"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="TransferAcceptance"] i {
+  color: #6f42c1;
+}
+/* Disposal */
+.assetProcess-card-small.selected[data-type="Disposal"] {
+  border-color: #dc3545;
+  background: #fdeaea;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2);
+}
+.assetProcess-card-small.selected[data-type="Disposal"] .assetProcess-label-small,
+.assetProcess-card-small.selected[data-type="Disposal"] i {
+  color: #dc3545;
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input {
+    color: var(--bs-gray-700) !important;
+    padding: 4px !important;
+    font-size: 15px !important;
+}
+
+
+ 

@@ -1,0 +1,201 @@
+<div class="row g-6 g-xl-8">
+    <!-- Begin::New Requests -->
+    <div class="col">
+        <div class="card card-xl-stretch mb-xl-8">
+            <div class="card-header bg-light-info">
+                <div class="card-title d-flex justify-content-between align-items-center w-100">
+                    <div class="flex-column">
+                        <span class="card-label fw-bolder fs-6 mb-1">Asset Acknowledgement</span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="p-1">
+                <div class="card-toolbar" data-bs-toggle="tooltip" title="Click to add a model">
+                    <div class="row g-3 align-items-center">
+                        <!-- Department -->
+                        <div class="col-md-2" *ngIf="approvalRole!='NonITDepartmentHead'">
+                            <select class="form-select form-select-sm" [(ngModel)]="filters.departmentId">
+                                <option value="0">--All Department--</option>
+                                <option *ngFor="let department of departments" [value]="department.id">
+                                    {{ department.name }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select form-select-sm" [(ngModel)]="filters.statusId">
+                                <option value="0">--All Status--</option>
+                                <option *ngFor="let status of statusObj" [value]="status.id">
+                                    {{ status.name }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="search" class="form-control form-control-sm" [(ngModel)]="filters.searchText"
+                                placeholder="Search..." name="searchText">
+                        </div>
+                        <!-- Date Range Group -->
+                        <div class="col-md-2 d-flex gap-2">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput [matDatepicker]="pickerFrom" placeholder="From Date"
+                                    [(ngModel)]="filters.dateFrom">
+                                <mat-datepicker-toggle matIconSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFrom></mat-datepicker>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput [matDatepicker]="pickerTo" placeholder="To Date"
+                                    [(ngModel)]="filters.dateTo">
+                                <mat-datepicker-toggle matIconSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerTo></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+
+                        <!-- Filter Button -->
+                        <div class="col-md-3 d-flex justify-content-end">
+
+
+                            <div class="btn-group btn-group-sm shadow-sm">
+
+                                <a type="button" class="btn btn-primary" (click)="onFilter()">
+                                    <i class="bi bi-funnel me-1"></i>
+                                    Filter
+                                </a>
+
+                                <a type="button" class="btn btn-success" (click)="approveRequest()">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Approve
+                                </a>
+
+                                <a type="button" class="btn btn-danger" (click)="rejectRequest()">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Reject
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body py-0">
+                <div class="enterprise-table-container">
+                    <div class="table-responsive">
+                        <table class="enterprise-data-table">
+                            <!-- Table Header (Sticky) -->
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px; text-align: center;">
+                                        <input type="checkbox" [checked]="isAllSelected()" (change)="toggleAll($event)">
+                                    </th>
+                                    <th class="col-index">#</th>
+                                    <th>Asset Details</th>
+                                    <th>Asset Codes</th>
+                                    <th>Serial No.</th>
+                                    <th>Assigned To</th>
+                                    <th>Dept. Approval</th>
+                                    <th>IT Approval</th>
+                                    <th>Admin Approval</th>
+                                    <th>HR Approval</th>
+                                    <th>Created Date</th>
+                                </tr>
+                            </thead>
+
+                            <!-- Table Body -->
+                            <tbody>
+                                <!-- Data Rows -->
+                                <tr *ngFor="let asset of acknowledgedAssets; let i = index">
+                                    <td style="text-align: center;">
+                                        <input type="checkbox" *ngIf="isPending(asset)" [(ngModel)]="asset.selected">
+                                    </td>
+                                    <td class="col-index">{{ i + 1 }}</td>
+                                    <td>
+                                        <div class="fw-bold text-dark">{{ asset.asset || '-' }}</div>
+                                        <div class="text-muted small">{{ asset.brand || '-' }} - {{ asset.model || '-'
+                                            }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="small"><b>Admin:</b> {{ asset.adminAssetCode || '-' }}</div>
+                                        <div class="small"><b>Dept:</b> {{ asset.departmentAssetCode || '-' }}</div>
+                                    </td>
+                                    <td>{{ asset.serialNumber || '-' }}</td>
+                                    <td>
+                                        <div class="fw-bold text-dark">{{ asset.lastAssignedUser || asset.targetUserId
+                                            || '-' }}</div>
+                                        <div class="text-muted small">{{ asset.departmentName || '-' }} ({{ asset.branch
+                                            || asset.location || '-' }})</div>
+                                    </td>
+                                    <td>
+                                        <div class="small fw-bold">{{ asset.deptApproverUser || '-' }}</div>
+                                        <span class="status-badge"
+                                            [class.approved]="asset.deptApprovalStatus === 'Approved'"
+                                            [class.rejected]="asset.deptApprovalStatus === 'Rejected'"
+                                            [class.pending]="!asset.deptApprovalStatus || asset.deptApprovalStatus === 'Pending'">
+                                            {{ asset.deptApprovalStatus || 'Pending' }}
+                                        </span>
+                                        <div class="small text-muted mt-1" *ngIf="asset.deptApprovalDate">{{
+                                            asset.deptApprovalDate | date: 'dd-MMM-yyyy, hh:mm a' }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="small fw-bold">{{ asset.itApproverUser || '-' }}</div>
+                                        <span class="status-badge"
+                                            [class.approved]="asset.itApprovalStatus === 'Approved'"
+                                            [class.rejected]="asset.itApprovalStatus === 'Rejected'"
+                                            [class.pending]="!asset.itApprovalStatus || asset.itApprovalStatus === 'Pending'">
+                                            {{ asset.itApprovalStatus || 'Pending' }}
+                                        </span>
+                                        <div class="small text-muted mt-1" *ngIf="asset.itApprovalDate">{{
+                                            asset.itApprovalDate | date: 'dd-MMM-yyyy, hh:mm a' }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="small fw-bold">{{ asset.adminApproverUser || '-' }}</div>
+                                        <span class="status-badge"
+                                            [class.approved]="asset.adminApprovalStatus === 'Approved'"
+                                            [class.rejected]="asset.adminApprovalStatus === 'Rejected'"
+                                            [class.pending]="!asset.adminApprovalStatus || asset.adminApprovalStatus === 'Pending'">
+                                            {{ asset.adminApprovalStatus || 'Pending' }}
+                                        </span>
+                                        <div class="small text-muted mt-1" *ngIf="asset.adminApprovalDate">{{
+                                            asset.adminApprovalDate | date: 'dd-MMM-yyyy, hh:mm a' }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="small fw-bold">{{ asset.hrApproverUser || '-' }}</div>
+                                        <span class="status-badge"
+                                            [class.approved]="asset.hrApprovalStatus === 'Approved'"
+                                            [class.rejected]="asset.hrApprovalStatus === 'Rejected'"
+                                            [class.pending]="!asset.hrApprovalStatus || asset.hrApprovalStatus === 'Pending'">
+                                            {{ asset.hrApprovalStatus || 'Pending' }}
+                                        </span>
+                                        <div class="small text-muted mt-1" *ngIf="asset.hrApprovalDate">{{
+                                            asset.hrApprovalDate | date: 'dd-MMM-yyyy, hh:mm a' }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="small">{{ asset.createdDate | date: 'dd-MMM-yyyy, hh:mm a' }}</div>
+                                    </td>
+                                </tr>
+
+                                <!-- Empty State -->
+                                <tr *ngIf="!acknowledgedAssets.length">
+                                    <td colspan="11" class="empty-state">
+                                        <div class="empty-message">
+                                            <i class="icon-document"></i>
+                                            <span>No requests found</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="table-footer">
+                        <div class="total-count">
+                            Total: <strong>{{ acknowledgedAssets.length || 0 }}</strong> item(s)
+                        </div>
+                        <!-- Pagination can go here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End::New Requests -->
+</div>

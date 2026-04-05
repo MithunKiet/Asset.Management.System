@@ -1,0 +1,106 @@
+<!-- Working print layout with per-page header/footer -->
+
+  <div class="print-footer" style="position: fixed; bottom: 0; text-align: center; width: 100%; border-top: 1px solid black;">
+    <strong>Haier Appliances (India) Pvt. Limited</strong><br>
+    Regd. Office: Building No -1, Okhla Industrial Estate, Phase III, New Delhi - 110020<br>
+    Corp. & Admin Office: Plot No H-6, DMIC Integrated Industrial Township, Greater Noida, Uttar Pradesh - 201308<br>
+    Tel.: 011-39496000, 30674000 | Fax: 011-30674088<br>
+    Tel.: 0120-5174000, 5174100, 5174200 | Fax: 0120-5174300<br>
+    E-mail: info&#64;haierindia.com | Website: <a href="https://www.haier.com/in" target="_blank">www.haier.com/in</a>
+  </div>
+  <!-- Header on each page -->
+  <div class="print-header" *ngFor="let page of paginatedData">
+    <div class="row align-items-center mb-2">
+      <div class="col-md-12">
+        <img src="https://portal.haierindia.com/ITIMS/Content/img/Haier%20logo-05.jpg" alt="Haier Logo" width="130">
+      </div>
+    </div>
+  </div>
+
+  <div class="print-page" *ngFor="let page of paginatedData let i = index" >
+      <div class="print-header-spacer"></div> 
+    <div class="container">
+    <h4 class="text-center fw-bold mb-4">Purchase Order</h4>
+    <br />
+    <br />
+    <div class="row justify-content-center mb-4">
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div style="max-width: 480px; font-size: 12px; line-height: 1.6; white-space: normal;">
+            <div><strong>To</strong></div>
+            <div><strong>{{ PoAcknowledgeDetails.vendorName || 'N/A' }}</strong></div>
+            <div><strong>{{ PoAcknowledgeDetails.vendorAddress || 'N/A' }}</strong></div>
+            <div><strong>Email ID: {{ PoAcknowledgeDetails.vendorEmail || 'N/A' }}</strong></div>
+            <div><strong>{{ PoAcknowledgeDetails.vendorPerson || 'N/A' }} : {{ PoAcknowledgeDetails.vendorNumber || 'N/A' }}</strong></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex justify-content-end">
+          <div style="font-size: 12px; line-height: 1.6; min-width: 250px;">
+            <div style="display: flex;">
+              <span style="width: 90px;"><strong>PO No:</strong></span>
+              <span><strong>{{ PoAcknowledgeDetails.purchaseheader.orderPurchaseCode }}</strong></span>
+            </div>
+            <div style="display: flex;">
+              <span style="width: 90px;"><strong>PO Date:</strong></span>
+              <span><strong>{{ getFormattedDate(PoAcknowledgeDetails.purchaseheader.purchaseOrderDate) }}</strong></span>
+            </div>
+            <div style="display: flex;">
+              <span style="width: 90px;"><strong>OAS Code:</strong></span>
+              <span><strong>{{ PoAcknowledgeDetails.purchaseheader.oasCode }}</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <strong>Ref:</strong> {{ PoAcknowledgeDetails.purchaseheader.reference0 }}
+    </div>
+
+    <div class="ck-content mb-3 p-3 rounded" [innerHTML]="PoAcknowledgeDetails.purchaseheader.cKeditorContent"></div>
+
+    <div class="mb-3">
+      <strong>With reference to above:</strong> {{ PoAcknowledgeDetails.purchaseheader.reference1 }}
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-6" *ngIf="PoAcknowledgeDetails.purchaseheader?.shippingAddress"
+        style=" font-size: 12px; line-height: 1.6; white-space: normal;">
+        <strong>Shipping Address:</strong>
+        <div>{{ PoAcknowledgeDetails.purchaseheader.shippingAddress }}</div>
+      </div>
+      <div class="col-md-6 text-md-end" *ngIf="PoAcknowledgeDetails.purchaseheader?.billingAddress">
+        <strong>Billing Address:</strong>
+        <div>{{ PoAcknowledgeDetails.purchaseheader.billingAddress }}</div>
+      </div>
+    </div>
+
+    <div *ngIf="PoAcknowledgeDetails.scopeofwork?.length" class="pt-3 border-top">
+      <h6 class="fw-bold mt-3">Scope of Work:</h6>
+      <ul class="mb-0 ps-3">
+        <li *ngFor="let item of PoAcknowledgeDetails.scopeofwork">
+          {{ item.scopeOfWork }}
+        </li>
+      </ul>
+    </div>
+
+    <div *ngIf="page.content?.length" class="pt-3 border-top">
+      <h6 class="fw-bold mt-3">Terms & Conditions:</h6>
+      <ul class="mb-0 ps-3">
+        <li *ngFor="let term of page.content">
+          {{ term.descriptions }}
+        </li>
+      </ul>
+    </div>
+  </div>
+     <div class="print-footer-spacer"></div>
+  </div>
+
+
+
+
+
+<div class="text-center mt-3 no-print">
+  <button (click)="printPage()" class="btn btn-success">Print</button>
+</div>

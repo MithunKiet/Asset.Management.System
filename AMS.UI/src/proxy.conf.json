@@ -1,0 +1,9 @@
+{
+    "/example-assets": {
+      "target": "https://www.ag-grid.com",
+      "secure": true,
+      "changeOrigin": true,
+      "logLevel": "debug"
+    }
+  }
+  

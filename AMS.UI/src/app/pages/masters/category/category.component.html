@@ -1,0 +1,158 @@
+<div class="row g-6 g-xl-8">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-3 mb-1">Category</span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a organization">
+                    <a class="btn btn-sm btn-light-primary" (click)="openCategoryModal()">
+                        <app-keenicon name="plus" class="fs-3"></app-keenicon>
+                        Add Category
+                    </a>
+                </div>
+            </div>
+            <!-- end::Header -->
+            <!-- begin::Body -->
+            <div class="card-body py-3">
+                <!-- begin::Table container -->
+                <div class="table-responsive">
+                    <!-- begin::Table -->
+                    <table class="table table-row-dashed table-row-gray-400 align-middle">
+                        <!-- begin::Table head -->
+                        <thead>
+                            <tr class="fw-bolder text-muted">
+                                <th class="w-25px">
+                                    Sr.No.
+                                </th>
+                                <th class="min-w-100px"></th>
+                                <th class="min-w-110px">Code</th>
+                                <th class="min-w-250px">Name</th>
+                                <th class="min-w-100px text-end">Depreciation Value</th>
+                                <th class="min-w-100px text-end">Useful Life(in Month)</th>
+                                <th class="min-w-100px">createdDate</th>
+                                <th class="min-w-75px">Satus</th>
+                            </tr>
+                        </thead>
+                        <!-- end::Table head -->
+                        <!-- begin::Table body -->
+                        <tbody>
+                            <tr *ngFor="let category of categories; let i = index">
+                                <td>{{ i+1 }}</td>
+                                <td>
+                                    <a class="btn btn-icon cursor-pointer" (click)="openCategoryUpdateModal(category)">
+                                        <i class="bi bi-pencil-square text-info fs-4"></i>
+                                    </a>
+                                    <a class="btn btn-icon cursor-pointer" (click)="deleteCategory(category.id)">
+                                        <i class="bi bi-trash text-danger fs-4"></i>
+                                    </a>
+                                </td>
+                                <td>{{ category.code }}</td>
+                                <td>{{ category.name }}</td>
+                                <td class="text-end">{{ category.depreciationRate | format:2 }}</td>
+                                <td class="text-end">{{ category.lifespanInYears | format:1}}</td>
+                                <td>{{ category.createdDate | date: 'dd-MM-yyyy' }}</td>
+                                <td>
+                                    <div
+                                        class="form-check form-check-custom form-check-solid form-check-success form-switch">
+                                        <input type="checkbox" name="model.app.sidebar.default.minimize.desktop.enabled"
+                                            class="form-check-input ng-valid ng-dirty ng-touched"
+                                            [checked]="category.isActive"
+                                            (change)="changeCategoryStatus(category.id)" />
+                                    </div>
+                                </td>
+
+                            </tr>
+                        </tbody>
+                        <!-- end::Table body -->
+                    </table>
+                    <!-- end::Table -->
+                </div>
+                <!-- end::Table container -->
+            </div>
+            <!-- begin::Body -->
+
+        </div>
+    </div>
+    <!-- end::Col -->
+
+
+    <!-- end::Col -->
+</div>
+
+
+<app-modal #modalCategory [modalConfig]="categoryModalConfig">
+    <div class="row">
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Category Code</label>
+                <input type="text" class="form-control form-control" name="Category" [(ngModel)]="newCategory.code"
+                    placeholder="Category Code" required minlength="4" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Category Name</label>
+                <input type="text" class="form-control form-control" name="Category" [(ngModel)]="newCategory.name"
+                    placeholder="Category Name" required minlength="4" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Depreciation Value</label>
+                <input type="number" class="form-control form-control text-end" name="Depreciation"
+                    [(ngModel)]="newCategory.depreciationRate" placeholder="Depreciation Value" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Useful Life</label>
+                <input type="number" class="form-control form-control text-end" name="UsefulLife"
+                    [(ngModel)]="newCategory.lifespanInYears" placeholder="Useful Life" />
+            </div>
+        </div>
+    </div>
+</app-modal>
+
+<app-modal #modalUpdateCategory [modalConfig]="categoryUpdateModalConfig">
+
+    <div class="row">
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Category Code</label>
+                <input type="text" class="form-control form-control" name="Category" [(ngModel)]="newCategory.code"
+                    placeholder="Category Code" required minlength="4" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Category Name</label>
+                <input type="text" class="form-control form-control" name="Category" [(ngModel)]="newCategory.name"
+                    placeholder="Category Name" required minlength="4" />
+            </div>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Depreciation Value</label>
+                <input type="number" class="form-control form-control text-end" name="Depreciation"
+                    [(ngModel)]="newCategory.depreciationRate" placeholder="Depreciation Value" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Useful Life</label>
+                <input type="number" class="form-control form-control text-end" name="UsefulLife"
+                    [(ngModel)]="newCategory.lifespanInYears" placeholder="Useful Life" />
+            </div>
+        </div>
+    </div>
+</app-modal>

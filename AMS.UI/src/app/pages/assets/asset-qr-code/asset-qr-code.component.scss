@@ -1,0 +1,151 @@
+/* ------------------------------
+   1. Base Layout
+------------------------------ */
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 5px;
+}
+
+/* ------------------------------
+   2. Components
+------------------------------ */
+.qrcodeImage {
+  border: 1px solid #ccc;
+  text-align: start;
+  padding: 2px;
+  font-size: 10px;
+  page-break-inside: avoid;
+  display: flex;
+  gap: 5em;
+}
+
+.qr-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-inline {
+  font-size: 14px;
+  line-height: 2;
+  width: 120px;
+  font-weight: 600;
+  height: 120px;
+  line-break: anywhere;
+  color: black !important;
+  ;
+}
+
+.meta-inline div {
+  margin-bottom: 2px;
+}
+
+.app-footer {
+  display: none !important;
+
+}
+
+/* ------------------------------
+   3. Print Styles
+------------------------------ */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .app-footer,
+  footer,
+  .app-footer-container,
+  .app-container.app-footer {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #print-section,
+  #print-section * {
+    visibility: visible !important;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .qrcodeImage {
+    border: 0px #ffffff;
+    padding-left: 2mm;
+    padding-top: 2mm;
+  }
+
+  #print-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: white;
+    z-index: 9999;
+    padding: 0;
+    margin: 0;
+    zoom: 0.90;
+  }
+
+  // #print-section {
+  //   position: fixed;
+  //   top: 50%;
+  //   left: 50%;
+
+  //   transform: translate(-50%, -50%);
+
+  //   width: 76mm;   /* label width */
+  //   height: 24mm;  /* label height */
+
+  //   background: white;
+  //   padding: 0;
+  //   margin: 0;
+  //   z-index: 9999;
+
+  //   overflow: hidden;
+  // }
+
+
+  /* Hide non-content layout elements */
+  header,
+  footer,
+  .app-header,
+  .sidebar,
+  .navbar,
+  .mat-toolbar,
+  .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: 76mm, 24mm;
+  }
+}
+
+
+/* ------------------------------
+   4. Utilities
+------------------------------ */
+.img-fixed {
+  width: 100%;
+  /* take full modal width */
+  max-width: 650px;
+  /* optional: limit max width */
+  height: 450px;
+  /* fixed height */
+  object-fit: fill;
+  /* keeps aspect ratio without distortion */
+  background: #f8f9fa;
+  /* optional: gray background for empty space */
+}

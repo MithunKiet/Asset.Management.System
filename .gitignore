@@ -1,0 +1,32 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# User-specific files
+**/*.user
+**/*.suo
+**/*.userosscache
+**/*.sln.docstates
+
+# Logs
+*.log
+
+# ASP.NET / Rider / VS
+.vs/
+
+# Node / Angular artifacts
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

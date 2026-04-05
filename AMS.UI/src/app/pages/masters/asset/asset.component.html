@@ -1,0 +1,203 @@
+<div class="row g-6 g-xl-8">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-3 mb-1">Asset</span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a organization">
+                    <a class="btn btn-sm btn-light-primary" (click)="openAssetModal()">
+                        <app-keenicon name="plus" class="fs-3"></app-keenicon>
+                        Add Asset
+                    </a>
+                </div>
+            </div>
+            <!-- end::Header -->
+            <!-- begin::Body -->
+            <div class="card-body py-3">
+                <!-- begin::Table container -->
+                <div class="table-responsive">
+                    <!-- begin::Table -->
+                    <table class="table table-row-dashed table-row-gray-400 align-middle">
+                        <!-- begin::Table head -->
+                        <thead>
+                            <tr class="fw-bolder text-muted">
+                                <th class="w-25px">
+                                    Sr.No.
+                                </th>
+                                <th class="min-w-100px"></th>
+                                <th class="min-w-250px">Name</th>
+                                <th class="min-w-100px">Category</th>
+                                <th class="min-w-100px">Type</th>
+                                <th class="min-w-100px">createdDate</th>
+                                <th class="min-w-75px">Satus</th>
+                            </tr>
+                        </thead>
+                        <!-- end::Table head -->
+                        <!-- begin::Table body -->
+                        <tbody>
+
+                            <tr *ngFor="let asset of assets; let i = index">
+                                <td>{{ i+1 }}</td>
+                                <td>
+                                    <a class="btn btn-icon cursor-pointer" (click)="openAssetUpdateModal(asset)">
+                                        <i class="bi bi-pencil-square text-info fs-4"></i>
+                                    </a>
+                                    <a class="btn btn-icon cursor-pointer" (click)="deleteAsset(asset.id)">
+                                        <i class="bi bi-trash text-danger fs-4"></i>
+                                    </a>
+                                </td>
+                                <td>{{ asset.name }}</td>
+                                <td>{{ asset.categoryName }}</td>
+                                <td>{{ asset.type }}</td>
+                                <td>{{ asset.createdDate | date: 'dd-MM-yyyy' }}</td>
+                                <td>
+                                    <div
+                                        class="form-check form-check-custom form-check-solid form-check-success form-switch">
+                                        <input type="checkbox" name="model.app.sidebar.default.minimize.desktop.enabled"
+                                            class="form-check-input ng-valid ng-dirty ng-touched"
+                                            [checked]="asset.isActive" (change)="changeAssetStatus(asset.id)" />
+                                    </div>
+                                </td>
+
+                            </tr>
+                        </tbody>
+                        <!-- end::Table body -->
+                    </table>
+                    <!-- end::Table -->
+                </div>
+                <!-- end::Table container -->
+            </div>
+            <!-- begin::Body -->
+
+        </div>
+    </div>
+    <!-- end::Col -->
+
+
+    <!-- end::Col -->
+</div>
+
+
+<app-modal #modalAsset [modalConfig]="assetModalConfig">
+    <!-- <form (ngSubmit)="addRegion()"> -->
+    <div class="row">
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Type</label>
+
+                <select class="form-select" aria-label="Default select example" [(ngModel)]="newAsset.typeId">
+                    <option value="0">Select Type</option>
+                    <option *ngFor="let type of types" [value]="type.id">
+                        {{ type.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row">
+                <label class="required fw-semibold fs-6 mb-2">Category</label>
+                <select class="form-select" aria-label="Default select example" [(ngModel)]="newAsset.categoryId">
+                    <option value="0">Select State</option>
+                    <option *ngFor="let category of categories" [value]="category.id">
+                        {{ category.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col  d-none">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Asset Code</label>
+                <input type="text" class="form-control form-control" name="Asset" [(ngModel)]="newAsset.code"
+                    placeholder="Asset Code" required minlength="4" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Asset Category</label>
+                <select class="form-select" aria-label="Default select example" [(ngModel)]="newAsset.assetCategoryId">
+                    <option value="0">Select Asset Category</option>
+                    <option *ngFor="let mstCategory of masterCategory" [value]="mstCategory.id">
+                        {{ mstCategory.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Asset Name</label>
+                <input type="text" class="form-control form-control" name="Asset" [(ngModel)]="newAsset.name"
+                    placeholder="Asset Name" required minlength="4" />
+            </div>
+        </div>
+
+    </div>
+
+    <!-- </form> -->
+</app-modal>
+
+<app-modal #modalUpdateAsset [modalConfig]="assetUpdateModalConfig">
+    <!-- <form (ngSubmit)="addRegion()"> -->
+    <div class="row">
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Type</label>
+
+                <select class="form-select" aria-label="Default select example" [(ngModel)]="newAsset.typeId">
+                    <option value="0">Select Region</option>
+                    <option *ngFor="let type of types" [value]="type.id">
+                        {{ type.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Category</label>
+                <select class="form-select" aria-label="Default select example" [(ngModel)]="newAsset.categoryId">
+                    <option value="0">Select State</option>
+                    <option *ngFor="let category of categories" [value]="category.id">
+                        {{ category.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Asset Code</label>
+                <input type="text" class="form-control form-control" name="Asset" [(ngModel)]="newAsset.code"
+                    placeholder="Asset Code" required minlength="4" />
+            </div>
+        </div> -->
+    <div class="row">
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Asset Category</label>
+                <select class="form-select" aria-label="Default select example" [(ngModel)]="newAsset.assetCategoryId">
+                    <option value="0">Select Asset Category</option>
+                    <option *ngFor="let mstCategory of masterCategory" [value]="mstCategory.id">
+                        {{ mstCategory.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="col">
+            <div class="fv-row mb-7">
+                <label class="required fw-semibold fs-6 mb-2">Asset Name</label>
+                <input type="text" class="form-control form-control" name="Asset" [(ngModel)]="newAsset.name"
+                    placeholder="Asset Name" required minlength="4" />
+            </div>
+        </div>
+    </div>
+
+
+    <!-- </form> -->
+</app-modal>

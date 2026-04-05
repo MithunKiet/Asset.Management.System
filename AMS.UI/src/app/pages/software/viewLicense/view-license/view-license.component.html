@@ -1,0 +1,278 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Licenses </span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a model">
+                    <div class="btn-group">
+                        
+                        <a class="btn btn-xs btn-light-primary">
+                            <i class="bi bi-box-arrow-down text-info fs-7"></i>
+                            Import
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" style="width: 100%; height: 480px" [rowHeight]="rowHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+
+<app-modal #modalViewLicence [modalConfig]="modalViewLicenceConfig">
+ 
+    <div class="row mt-3">
+        <div class="col-sm-3">
+            <label>
+                User Name
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.userName" />
+        </div>
+        <div class="col-sm-3">
+            <label>First Name
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.firstName" />
+        </div>
+        <div class="col-sm-3">
+            <label>Last Name
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.lastName" />
+        </div>
+        <div class="col-sm-3">
+            <label>
+                Transaction Type
+                <span></span>
+            </label>
+            <input type="text" readonly class="form-control" [(ngModel)]="userLicenceView.transactionType" />
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-sm-3">
+            <label>Licence Number
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.licenceNumber" />
+        </div>
+        <div class="col-sm-3">
+            <label>Organization Name
+                <span></span>
+            </label>
+            <input type="text" readonly class="form-control" [(ngModel)]="userLicenceView.organizationName" />
+        </div>
+        <div class="col-sm-3">
+            <label>Department Name
+                <span></span>
+            </label>
+            <input type="text" readonly class="form-control" [(ngModel)]="userLicenceView.departmentName" />
+        </div>
+        <div class="col-sm-3">
+            <label>System Code
+                <span></span>
+            </label>
+            <input type="text" readonly class="form-control" [(ngModel)]="userLicenceView.systemCode" />
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-sm-3">
+            <label>
+                SAP Code 
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.sapCode" />
+        </div>
+        <div class="col-sm-3">
+            <label>Admin  Asset Code 
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.adminAssetCode" />
+        </div>
+        <div class="col-sm-3">
+            <label>Department  Asset Code 
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.departmentAssetCode" />
+        </div>
+        <div class="col-sm-3">
+            <label>Purchase Date
+              <span></span>
+            </label>
+            <div class="input-group">
+              <mat-form-field appearance="outline">
+                <input matInput [matDatepicker]="purchaseDate" disabled="true" [(ngModel)]="userLicenceView.purchaseDate">
+                <mat-datepicker-toggle matIconSuffix [for]="purchaseDate"></mat-datepicker-toggle>
+                <mat-datepicker #purchaseDate disabled="false"></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+    </div>
+
+    <div class="row mt-3">
+        
+        <div class="col-sm-3">
+            <label>Invoice Date
+              <span></span>
+            </label>
+            <div class="input-group">
+              <mat-form-field appearance="outline">
+                <input matInput [matDatepicker]="invoiceDate" disabled="true" [(ngModel)]="userLicenceView.invoiceDate">
+                <mat-datepicker-toggle matIconSuffix [for]="invoiceDate"></mat-datepicker-toggle>
+                <mat-datepicker #invoiceDate disabled="false"></mat-datepicker>
+              </mat-form-field>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <label>Expire Date
+              <span></span>
+            </label>
+            <div class="input-group">
+              <mat-form-field appearance="outline">
+                <input matInput [matDatepicker]="expireDate" disabled="true" [(ngModel)]="userLicenceView.expireDate">
+                <mat-datepicker-toggle matIconSuffix [for]="expireDate"></mat-datepicker-toggle>
+                <mat-datepicker #expireDate disabled="false"></mat-datepicker>
+              </mat-form-field>
+            </div>
+        </div>
+    </div>
+   
+</app-modal>
+
+<app-modal #modalReturnLicence [modalConfig]="modalReturnLicenceConfig">
+  
+    <div class="row mt-3">
+        <div class="col-sm-3">
+            <label>
+                User Name
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.userName" />
+        </div>
+        <div class="col-sm-3">
+            <label>First Name
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.firstName" />
+        </div>
+        <div class="col-sm-3">
+            <label>Last Name
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.lastName" />
+        </div>
+        <div class="col-sm-3">
+            <label>
+                Transaction Type
+                <span></span>
+            </label>
+            <input type="text" readonly class="form-control" [(ngModel)]="userLicenceView.transactionType" />
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-sm-3">
+            <label>Licence Number
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.licenceNumber" />
+        </div>
+        
+        <div class="col-sm-3">
+            <label>System Code
+                <span></span>
+            </label>
+            <input type="text" readonly class="form-control" [(ngModel)]="userLicenceView.systemCode" />
+        </div>
+        <div class="col-sm-3">
+            <label>
+                SAP Code 
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.sapCode" />
+        </div>
+        <div class="col-sm-3">
+            <label>Admin  Asset Code 
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.adminAssetCode" />
+        </div>
+
+    </div>
+
+    <div class="row mt-3">
+       
+        <div class="col-sm-3">
+            <label>Department  Asset Code 
+                <span></span>
+            </label>
+            <input type="text" class="form-control" [(ngModel)]="userLicenceView.departmentAssetCode" />
+        </div>
+        <div class="col-sm-3">
+            <label>Purchase Date
+              <span></span>
+            </label>
+            <div class="input-group">
+              <mat-form-field appearance="outline">
+                <input matInput [matDatepicker]="purchasepicker" disabled="true" [(ngModel)]="userLicenceView.purchaseDate">
+                <mat-datepicker-toggle matIconSuffix [for]="purchasepicker"></mat-datepicker-toggle>
+                <mat-datepicker #purchasepicker disabled="false"></mat-datepicker>
+              </mat-form-field>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <label>Invoice Date
+              <span></span>
+            </label>
+            <div class="input-group">
+              <mat-form-field appearance="outline">
+                <input matInput [matDatepicker]="invoicepicker" disabled="true" [(ngModel)]="userLicenceView.invoiceDate">
+                <mat-datepicker-toggle matIconSuffix [for]="invoicepicker"></mat-datepicker-toggle>
+                <mat-datepicker #invoicepicker disabled="false"></mat-datepicker>
+              </mat-form-field>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <label>Expire Date
+              <span></span>
+            </label>
+            <div class="input-group">
+              <mat-form-field appearance="outline">
+                <input matInput [matDatepicker]="expirepicker" disabled="true" [(ngModel)]="userLicenceView.expireDate">
+                <mat-datepicker-toggle matIconSuffix [for]="expirepicker"></mat-datepicker-toggle>
+                <mat-datepicker #expirepicker disabled="false"></mat-datepicker>
+              </mat-form-field>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-sm-3">
+            <label>Remark
+              <span></span>
+            </label>
+            <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="userLicenceView.remark"/>
+            </div>
+        </div>
+    </div>
+</app-modal>

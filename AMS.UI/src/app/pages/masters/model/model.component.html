@@ -1,0 +1,112 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Model</span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a model">
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openCreateModelModal()">
+                            <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                            Add Model
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadBModelsExcel()">
+                            <i class="bi bi-cloud-download text-info fs-4"></i>
+                            Download Excel
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <ag-grid-angular class="ag-theme-alpine" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                [rowModelType]="'infinite'" [pagination]="true" [paginationPageSize]="20" [cacheBlockSize]="10"
+                [maxBlocksInCache]="5" (gridReady)="onGridReady($event)" style="width: 100%" [style.height]="gridHeight">
+            </ag-grid-angular>
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+
+<!-- Create Model Modal -->
+<app-modal #modalCreateModel [modalConfig]="createModelModalConfig">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="createBrandId" class="required fw-semibold fs-6 mb-2">Make</label>
+                <div class="input-group">
+                    <select id="createBrandId" class="form-control" [(ngModel)]="modelFormData.brandId"
+                        [ngModelOptions]="{standalone: true}" (change)="onBrandChange($event)">
+                        <option value="0">Select Make</option>
+                        <option *ngFor="let brand of activeBrands" [value]="brand.id">
+                            {{ brand.name }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="createAssetId" class="required fw-semibold fs-6 mb-2">Asset</label>
+                <div class="input-group">
+                    <select id="createAssetId" class="form-select" [(ngModel)]="modelFormData.assetId"
+                        [ngModelOptions]="{standalone: true}">
+                        <option value="0">Select Asset</option>
+                        <option *ngFor="let asset of activeAssets" [value]="asset.assetId">
+                            {{ asset.assetName }}
+                        </option>
+                    </select>
+                    <a class="btn btn-light-primary" (click)="openMapAssetBrandModal()">
+                        <app-keenicon name="plus" class="fs-5"></app-keenicon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="createModel" class="required fw-semibold fs-6 mb-2">Model</label>
+                <input type="text" id="createModel" class="form-control" name="model" [(ngModel)]="modelFormData.model"
+                    [ngModelOptions]="{standalone: true}" placeholder="Enter Model" required minlength="4" />
+            </div>
+        </div>
+    </div>
+</app-modal>
+
+
+
+<app-modal #modalMapAssetBrand [modalConfig]="createMapAssetBrandModalConfig">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="updateBrandId" class="required fw-semibold fs-6 mb-2">Make</label>
+                <select id="updateBrandId" class="form-select" [(ngModel)]="assetBrandRequest.brandId"
+                    [ngModelOptions]="{standalone: true}">
+                    <option value="0">Select Make</option>
+                    <option *ngFor="let brand of brandforMapping" [value]="brand.id">
+                        {{ brand.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <div class="fv-row mb-7">
+                <label for="updateAssetId" class="required fw-semibold fs-6 mb-2">Asset</label>
+                <select id="updateAssetId" class="form-select" [(ngModel)]="assetBrandRequest.assetId"
+                    [ngModelOptions]="{standalone: true}">
+                    <option value="0">Select Asset</option>
+                    <option *ngFor="let asset of assets" [value]="asset.id">
+                        {{ asset.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+</app-modal>

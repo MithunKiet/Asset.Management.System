@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HIL-Purchase Order</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+    <style>
+        ::ng-deep .ck-content figure.table {
+            display: table;
+            width: 100%;
+            margin: 1rem 0;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+
+        ::ng-deep .ck-content figure.table table,
+        ::ng-deep table {
+            width: 90%;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+
+        ::ng-deep .ck-content figure.table td,
+        ::ng-deep .ck-content figure.table th,
+        ::ng-deep td,
+        ::ng-deep th {
+            border: 1px solid #000;
+            padding: 6px 10px;
+            word-break: break-word;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 10mm 15mm 10mm;
+            }
+
+            table.tableRow {
+                border-top: none !important;
+                border-bottom: none !important;
+            }
+
+            table.tableRow tr:first-child td {
+                border-top: none !important;
+            }
+
+            table.tableRow tr:last-child td {
+                border-bottom: none !important;
+            }
+
+            html,
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100%;
+                height: auto;
+                overflow: hidden;
+                background: white !important;
+
+            }
+
+            body {
+                box-shadow: none !important;
+            }
+
+            .print-header {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                text-align: left;
+                padding: 10px 0;
+
+            }
+
+            .print-footer {
+                display: block;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                text-align: center;
+                padding: 10px 0;
+                z-index: 9999;
+                background: white;
+                height: 140px;
+                page-break-after: avoid;
+                 padding: 0 20px 190px 20px; 
+            }
+
+            .page-header-space {
+                height: 100px;
+            }
+
+            .page-footer-space {
+                height: 150px;
+                display: block;
+            }
+
+            .print-body-container {
+                    margin: 0 auto;
+                    max-width: 800px;
+                    padding: 0 20px 1050px 20px;
+                    box-sizing: border-box;
+
+            }
+
+             .no-print{
+            display: none;
+        }
+        }
+
+        .print-footer,
+        .page-footer-space {
+            height: 150px;
+        }
+
+        .print-header,
+        .page-header-space {
+            height: 100px;
+        }
+
+        .tableRow tr td {
+            border: 1px;
+        }
+
+        .page {
+            page-break-after: always;
+        }
+
+        table {
+            border: 1px solid black;
+            width: 100%;
+            font-size: smaller;
+            max-width: 100%;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 4px;
+            border: 1px solid black !important;
+        }
+
+        th {
+            background-color: black;
+            color: white;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <div class="print-header" *ngIf="PoAcknowledgeDetails.purchaseheader?.isHeader">
+        <img src="https://portal.haierindia.com/ITIMS/Content/img/Haier%20logo-05.jpg" alt="Haier Logo"
+            style="height: 60px; width: 200px;padding-left: 20px;" />
+    </div>
+
+    <div class="print-footer" *ngIf="PoAcknowledgeDetails.purchaseheader?.isFooter">
+        <span class="calivera-font font-weight-bold mb-1 small" style="font-size: 16px; font-weight: bold !important;">
+            Haier Appliances (India) Pvt. Limited
+        </span><br />
+        <span class="calivera-font font-weight-bold mb-1 small">Regd. Office: Building No -1, Okhla Industrial Estate,
+            Phase III, New Delhi - 110020</span><br />
+        <span class="calivera-font font-weight-bold mb-1 small">Corp. & Admin Office: Plot No H-6, DMIC Integrated
+            Industrial Township, Greater Noida, Uttar Pradesh - 201308</span><br />
+        <span class="calivera-font font-weight-bold mb-1 small">Tel.: 011-39496000, 30674000 | Fax:
+            011-30674088</span><br />
+        <span class="calivera-font font-weight-bold mb-1 small">Tel.: 0120-5174000, 5174100, 5174200 | Fax:
+            0120-5174300</span>
+        <span class="calivera-font font-weight-bold mb-1 small">E-mail: info&#64;haierindia.com | Website: <a
+                href="https://www.haier.com/in" target="_blank">www.haier.com/in</a></span>
+    </div>
+
+    <table class="tableRow" style="border:0px;">
+        <thead *ngIf="PoAcknowledgeDetails.purchaseheader?.isHeader; else emptyHeader">
+            <tr>
+                <td>
+                    <div class="page-header-space"></div>
+                </td>
+            </tr>
+        </thead>
+        <ng-template #emptyHeader>
+            <thead>
+                <tr>
+                    <td><br /><br /><br /><br /><br /><br /></td>
+                </tr>
+            </thead>
+        </ng-template>
+
+        <tbody>
+            <tr>
+                <td>
+                    <div class="print-body-container" *ngFor="let page of paginatedData let i = index">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <a class="calivera-font font-weight-bold mb-1 small"
+                                    style="margin-right: 57px; font-size:14px">Purchase Order</a>
+                            </div>
+                            <div class="row justify-content-center mb-4">
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <div style="max-width: 480px; line-height: 1.5; white-space: normal;">
+                                            <p class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; font-weight: bold !important;">To</p>
+                                            <p class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; margin-bottom: 0.01rem;font-weight: bold !important;">
+                                                {{
+                                                PoAcknowledgeDetails.vendorName || '' }}</p>
+                                            <p class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; margin-bottom: 0.01rem;font-weight: bold !important;"
+                                                [innerHTML]="getFormattedAddress()"></p>
+                                            <p class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; margin-bottom: 0.01rem;font-weight: bold !important;">
+                                                Email ID: {{
+                                                PoAcknowledgeDetails.vendorEmail || '' }}</p>
+                                            <p class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; margin-bottom: 0.01rem;font-weight: bold !important;">
+                                                {{ PoAcknowledgeDetails.vendorPerson }}, Ph: {{ getFormattedPhone() }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 d-flex justify-content-end">
+                                        <div style="line-height: 1.6; min-width: 250px;">
+                                            <p class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; margin-bottom: -1rem;font-weight: bold !important;">
+                                                PO No: <label id="Asset_Code"
+                                                    style="font-size: 10px;font-weight: bold !important;">{{
+                                                    PoAcknowledgeDetails.purchaseheader.orderPurchaseCode }}</label>
+                                            </p>
+                                            <p class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; margin-bottom: -0.75rem;font-weight: bold !important;">
+                                                PO Date: <label id="Purchased_Date"
+                                                    style="font-size: 10px;font-weight: bold !important;">{{
+                                                    getFormattedDate(PoAcknowledgeDetails.purchaseheader.purchaseOrderDate)
+                                                    }}</label>
+                                            </p>
+                                            <p *ngIf="PoAcknowledgeDetails.purchaseheader.oasCode"
+                                                class="calivera-font font-weight-bold mb-1 small"
+                                                style="font-size: 10px; margin-bottom: -0.75rem;;font-weight: bold !important;">
+                                                OAS Code: <label id="OASCode"
+                                                    style="font-size: 10px;font-weight: bold !important;">{{
+                                                    PoAcknowledgeDetails.purchaseheader.oasCode }}</label>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <b style="font-size: 16px"></b> {{ PoAcknowledgeDetails.purchaseheader.reference0 }}
+                            </div>
+                            <br />
+                            <div></div>
+                            <div class="col-md-12 calivera-font fw-bold mb-1 small"
+                                style="font-size: 10px; margin: -20px 0 0 0;font-weight: bold !important;">
+                                <br />
+                                <div class="calivera-font fw-bold mb-1 small"
+                                    style="font-size: 10px;font-weight: bold !important;"
+                                    [innerHTML]="PoAcknowledgeDetails.purchaseheader.cKeditorContent"></div>
+                            </div>
+                            <div class="col-md-12">
+                                <p class="calivera-font fw-bold mb-1 small" style="font-size: 10px;">{{
+                                    PoAcknowledgeDetails.purchaseheader.reference1 }}</p>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-md-6 calivera-font fw-bold mb-1 small"
+                                    *ngIf="PoAcknowledgeDetails.purchaseheader?.shippingAddress"
+                                    style=" font-size: 10px; line-height: 1.5; font-weight: bold !important;">
+                                    <strong>Shipping Address:</strong>
+                                    <div>{{ PoAcknowledgeDetails.purchaseheader.shippingAddress }}</div>
+                                </div>
+                                <div class="col-md-6 calivera-font fw-bold mb-1 small"
+                                    *ngIf="PoAcknowledgeDetails.purchaseheader?.billingAddress"
+                                    style="font-size: 10px; line-height: 1.5; font-weight: bold !important;">
+                                    <strong>Billing Address:</strong>
+                                    <div>{{ PoAcknowledgeDetails.purchaseheader.billingAddress }}</div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="PoAcknowledgeDetails.scopeofwork?.length" class="pt-3 border-top">
+                                <h6 class="fw-bold mt-3">Scope of Work:</h6>
+                                <ul class="mb-0 ps-3">
+                                    <li *ngFor="let item of PoAcknowledgeDetails.scopeofwork">
+                                        {{ item.scopeOfWork }}
+                                    </li>
+                                </ul>
+                            </div>
+                            <div *ngIf="page.content?.length" class="pt-3 border-top">
+                                <h6 class="fw-bold mt-3">Terms & Conditions:</h6>
+                                <ul class="mb-0 ps-3">
+                                    <li *ngFor="let term of page.content">
+                                        {{ term.descriptions }}
+                                    </li>
+                                </ul>
+                            </div>
+
+                             <div class="row">
+                            <div class="col-md-7" style="font-size: 10px">
+                                <span>For <b style="font-size: 10px">Haier Appliances (India) P. Ltd.</b></span>
+                                <br /><br /><br /><br /><br />
+                                <b style="font-size: 10px">Authorized Signature</b>
+                            </div>
+                            <div class="col-md-5" style="font-size: 10px;">
+                                <span>For <b style="font-size: 10px">{{ PoAcknowledgeDetails.vendorName }}</b></span>
+                                <br /><br /><br /><br /><br />
+                                <b style="font-size: 10px">Authorized Signature</b>
+                            </div>
+                        </div>
+                        </div>
+
+                       
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>
+                    <div class="page-footer-space"
+                        *ngIf="PoAcknowledgeDetails.purchaseheader?.isFooter; else emptyFooterSpace"></div>
+                </td>
+            </tr>
+        </tfoot>
+
+        <ng-template #emptyFooterSpace>
+            <div class="page-footer-space"></div>
+        </ng-template>
+
+    </table>
+
+</body>
+
+</html>
+<div class="text-center mt-3 no-print">
+    <button (click)="printPage()" class="btn btn-success">Print</button>
+</div>

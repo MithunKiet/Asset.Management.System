@@ -1,0 +1,59 @@
+// /* ---------- CKEditor Table Styling ---------- */
+
+
+
+
+// @media print {
+//   .print-header {
+//     position: fixed;
+//     top: 0;
+//     height: 100px;
+//     width: 100%;
+//     background: white;
+//     z-index: 1000;
+//     border-bottom: 1px solid #ccc;
+//   }
+
+//   .print-footer {
+//     position: fixed;
+//     bottom: 0;
+//     height: 120px;
+//     width: 100%;
+//     background: white;
+//     z-index: 1000;
+//     border-top: 1px solid #ccc;
+//   }
+
+//   .print-header-spacer {
+//     height: 100px !important;
+   
+//   }
+
+//   .print-footer-spacer {
+//     height: 120px !important;
+    
+//   }
+
+//   .print-page {
+//     page-break-after: always;
+//     min-height: calc(297mm - 220px); // 297mm = A4, 220px = header + footer
+//     padding: 0 20px;
+//     box-sizing: border-box;
+//   }
+
+//   .container {
+//     margin: 0 !important;
+//     padding: 0 !important;
+//     box-sizing: border-box;
+//   }
+
+//   .no-print {
+//     display: none !important;
+//   }
+//   table, tr, td, th {
+//   page-break-inside: avoid !important;
+//   break-inside: avoid !important;
+// }
+
+// }
+

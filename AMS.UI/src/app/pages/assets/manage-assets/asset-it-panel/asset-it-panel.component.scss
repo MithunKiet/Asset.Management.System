@@ -1,0 +1,48 @@
+ .ag-header {
+   height: 26px !important;
+   min-height: 32px !important;
+ }
+
+ ::ng-deep .cdk-overlay-container {
+   position: fixed !important;
+   z-index: 100000 !important;
+   /* set value you need */
+ }
+
+ .ag-header-row {
+   height: 32px !important;
+   /* ✅ Force header row height */
+ }
+
+ .ag-theme-alpine {
+   overflow: visible !important;
+ }
+
+ .ag-row {
+   overflow: visible !important;
+ }
+
+ .dropdown-menu {
+   position: absolute;
+   z-index: 1050;
+   display: block;
+ }
+
+ .table> :not(caption)>*>* {
+   padding: 0.2rem 0.3rem;
+ }
+
+ .timeline-label .timeline-label {
+   width: 80px !important;
+ }
+
+ .timeline-label:before {
+   content: "";
+   position: absolute;
+   left: 81px !important;
+   width: 3px;
+   top: 1px;
+   bottom: 2px;
+   background-color: var(--bs-gray-200);
+
+ }

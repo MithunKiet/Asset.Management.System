@@ -1,0 +1,146 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Disposal Report</span>
+                </h3>
+
+                <div
+                    class="card-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 bg-light rounded-top">
+
+
+                    <!-- Action Buttons -->
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-info" (click)="reloadGrid()">
+                            <i class="bi bi-arrow-clockwise text-success fs-7"></i>
+                            Reload
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadDisposalReport()">
+                            <i class="bi bi-download text-info fs-7"></i>
+                            Export
+                        </a>
+
+                        <a class="btn btn-xs btn-light-danger" (click)="clearAllFilters()">
+                            <i class="bi bi-filter text-info fs-7"></i>
+                            Clear Filters
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" style="width: 100%; height: 700px" [rowHeight]="rowHeight"
+                        [style.height]="gridHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+
+
+<!-- 📸 Document Preview Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content shadow-lg border-0 rounded-3">
+
+            <!-- Header -->
+            <div class="modal-header bg-light py-2 px-3">
+                <h5 class="modal-title fw-bold" id="documentModalLabel">
+                    📁 Documents for Request: {{ selectedRequestNumber }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <ng-container *ngIf="documents.length > 0; else noDocs">
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-4 col-6" *ngFor="let doc of documents">
+                            <div class="card document-card">
+
+                                <!-- <button class="delete-btn" (click)="deleteDocument(doc)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button> -->
+                                <!-- IMAGE FILES -->
+                                <img *ngIf="['.jpg','.jpeg','.png','.gif','.webp'].includes(doc.documentType?.toLowerCase())"
+                                    [src]="doc.baseApiUrl + doc.filePath" class="card-img-top rounded-top"
+                                    alt="{{ doc.fileName }}"
+                                    (click)="openImagePreview(doc.baseApiUrl + doc.filePath)" />
+
+                                <!-- PDF -->
+                                <div *ngIf="doc.documentType?.toLowerCase() === '.pdf'" class="file-icon-box"
+                                    (click)="openPdf(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-pdf file-icon pdf-color"></i>
+                                </div>
+
+                                <!-- ZIP -->
+                                <div *ngIf="['.zip','.rar','.7z'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-zipper file-icon zip-color"></i>
+                                </div>
+
+                                <!-- WORD -->
+                                <div *ngIf="['.doc','.docx'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-word file-icon word-color"></i>
+                                </div>
+
+                                <!-- PPT -->
+                                <div *ngIf="['.ppt','.pptx'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-powerpoint file-icon ppt-color"></i>
+                                </div>
+
+                                <!-- EXCEL -->
+                                <div *ngIf="['.xls','.xlsx'].includes(doc.documentType?.toLowerCase())"
+                                    class="file-icon-box" (click)="download(doc.baseApiUrl + doc.filePath)">
+                                    <i class="fa-solid fa-file-excel file-icon excel-color"></i>
+                                </div>
+
+                                <div class="card-body p-2">
+                                    <p class="text-truncate mb-1 fw-semibold small"> {{ doc.fileName }} </p> <small
+                                        class="text-muted"> {{ doc.createdDate | date:'dd-MM-yyyy, hh:mm a' }} </small>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </ng-container>
+
+                <ng-template #noDocs>
+                    <p class="text-muted mb-0 text-center py-3">
+                        No documents uploaded for this request.
+                    </p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 🖼️ Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content border-0 image-preview-bg">
+            <div class="modal-body text-center">
+                <img [src]="previewImageUrl" class="img-fluid rounded-3 shadow" style="max-height: 85vh;" />
+            </div>
+            <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-3"
+                data-bs-dismiss="modal">
+                ✖
+            </button>
+        </div>
+    </div>
+</div>

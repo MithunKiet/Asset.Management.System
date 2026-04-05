@@ -1,0 +1,23 @@
+.card .card-body {
+    padding: 1rem 1.25rem;
+    color: var(--bs-card-color);
+}
+
+.card .card-footer {
+    padding: 1rem 1.25rem;
+    color: var(--bs-card-color);
+}
+
+.selected-assets {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.selected-assets .btn-icon {
+    transition: all 0.2s ease;
+}
+
+.selected-assets .btn-icon:hover {
+    background-color: rgba(220, 53, 69, 0.1) !important;
+    transform: scale(1.1);
+}

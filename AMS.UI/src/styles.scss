@@ -1,0 +1,188 @@
+/* You can add global styles to this file, and also import other style files */
+@import "./assets/sass/style.scss";
+// Replace above style with this css file to enable RTL styles
+// @import "./assets/css/style.rtl";
+@import './assets/sass/plugins.scss';
+// @import "./assets/css/style.rtl.css";
+@import "./assets/sass/style.angular.scss";
+
+// Keenicons - High quality and pixel perfect font icons available in 3 styles, duotone, outline and solid for Metronic elements
+@import "./assets/plugins/keenicons/duotone/style.css";
+@import "./assets/plugins/keenicons/outline/style.css";
+@import "./assets/plugins/keenicons/solid/style.css";
+@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+:root {
+  --ag-row-height: 42px;
+  --ag-header-height: 48px;
+  --ag-list-item-height: 24px;
+}
+
+.mat-datepicker-input {
+  font-weight: 600 !important;
+}
+
+.mdc-text-field--filled {
+  height: 42px !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+.custom-datepicker-panel {
+  z-index: 3005 !important;
+  position: absolute !important;
+}
+
+.cdk-overlay-container {
+  z-index: 3000 !important;
+}
+
+.cdk-overlay-pane {
+  z-index: 3001 !important;
+}
+
+
+@media (min-width: 1200px) {
+  .modal-fullscreen-xxl-down {
+    width: 100vw;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+  }
+
+  .modal-fullscreen-xxl-down .modal-content {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal-fullscreen-xxl-down .modal-header,
+  .modal-fullscreen-xxl-down .modal-footer {
+    border-radius: 0;
+  }
+
+  .modal-fullscreen-xxl-down .modal-body {
+    overflow-y: auto;
+  }
+
+}
+
+
+/* 🔹 Fixed width utilities (pixel-based) */
+.wp-50 {
+  width: 50px !important;
+}
+
+.wp-75 {
+  width: 75px !important;
+}
+
+.wp-80 {
+  width: 80px !important;
+}
+
+.wp-100 {
+  width: 100px !important;
+}
+
+.wp-120 {
+  width: 120px !important;
+}
+
+.wp-150 {
+  width: 150px !important;
+}
+
+.wp-180 {
+  width: 180px !important;
+}
+
+.wp-200 {
+  width: 200px !important;
+}
+
+.wp-220 {
+  width: 220px !important;
+}
+
+.wp-250 {
+  width: 250px !important;
+}
+
+.wp-300 {
+  width: 300px !important;
+}
+
+.wp-350 {
+  width: 350px !important;
+}
+
+.wp-400 {
+  width: 400px !important;
+}
+
+.wp-450 {
+  width: 450px !important;
+}
+
+.wp-500 {
+  width: 500px !important;
+}
+
+.wp-600 {
+  width: 600px !important;
+}
+
+.wp-700 {
+  width: 700px !important;
+}
+
+.wp-800 {
+  width: 800px !important;
+}
+
+.wp-900 {
+  width: 900px !important;
+}
+
+.wp-1000 {
+  width: 1000px !important;
+}
+
+/* 🔹 Auto width helper */
+.w-auto {
+  width: auto !important;
+}
+
+/* 🔹 Prevent overflow text */
+.text-ellipsis {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+
+.form-select-xs {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  padding-left: 0.75rem;
+  font-size: 0.95rem;
+  border-radius: 0.425rem;
+}
+
+.form-control-xs {
+  min-height: calc(0.5em + 0.5rem + 2px);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.95rem;
+  border-radius: 0.425rem;
+}
+
+.btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(.border-hover):not(.border-active):not(.btn-flush):not(.btn-icon):not(.btn-hover-outline).btn-xs,
+.btn-group-xs>.btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(.border-hover):not(.border-active):not(.btn-flush):not(.btn-icon):not(.btn-hover-outline) {
+  padding: calc(0.4rem + 1px) calc(0.85rem + 1px);
+  font-size: 0.70rem;
+  line-height: 1.2;
+}

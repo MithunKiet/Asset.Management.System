@@ -1,0 +1,80 @@
+<div class="row mb-4">
+  <!-- <div class="col"> -->
+  <div class="col-md-3">
+
+    <select #ddlOrganization class="form-select form-select-sm" aria-label="Select Organization"
+      (change)="onOrganizationChanged($event)">
+      <option value="0">Select Organization</option>
+      <option *ngFor="let organization of organizations" [value]="organization.id">
+        {{ organization.name }} - [{{ organization.code }}]
+      </option>
+    </select>
+
+  </div>
+  <div class="col-md-3">
+
+    <select #ddlDepartment class="form-select form-select-sm" aria-label="Default select example">
+      <option value="0">Select Department</option>
+      <option *ngFor="let department of organizationDepartments" [value]="department.departmentId">
+        {{ department.departmentName }} - [{{department.departmentCode}}]
+      </option>
+    </select>
+
+  </div>
+  <div class="col-md-3">
+    <select #ddlRole class="form-select form-select-sm" aria-label="Default select example">
+      <option value="0">Select Role</option>
+      <option *ngFor="let role of appRole" [value]="role.id">
+        {{ role.name }}
+      </option>
+    </select>
+  </div>
+  <!-- </div> -->
+  <div class="col-md-3">
+    <div class="btn-group">
+      <a class="btn btn-xs btn-light-primary" (click)="getRoleMenu($event)">
+        Get Role Menu
+      </a>
+      <a class="btn btn-xs btn-light-primary" (click)="saveRoleMenu()">
+        Save Role Menu
+      </a>
+    </div>
+  </div>
+</div>
+<!-- <div class="col-md-3">
+  <div class="form-check form-switch form-check-custom form-check-solid">
+    <input class="form-check-input" type="checkbox" id="chkAll" 
+      (change)="onSelectAllChange($event)">
+    <label class="form-check-label fw-semibold text-muted small" for="chkAll">
+      Select All
+    </label>
+  </div>
+</div> -->
+<div class="col-md-9" ngbAccordion>
+  <div *ngFor="let item of menuMapping; let i = index" ngbAccordionItem  [collapsed]="false">
+    <h2 ngbAccordionHeader>
+      <button ngbAccordionButton>
+        <div class="form-check">
+          <label [for]="'chk_item_' + i" class="form-check-label text-gray-800">
+            {{item.title}}
+          </label>
+        </div>
+      </button>
+    </h2>
+
+    <div ngbAccordionCollapse>
+      <div *ngFor="let subItem of item.subMenus; let j = index" ngbAccordionBody aria-expanded="">
+        <ng-template>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" [id]="'chk_subItem_' + i + '_' + j"
+              [(ngModel)]="subItem.isActive">
+            <label class="form-check-label text-gray-800" [for]="'chk_subItem_' + i + '_' + j">
+              {{subItem.title}} {{item.createdDate}}
+            </label>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>
+

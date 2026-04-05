@@ -1,0 +1,11 @@
+<div class="container border shadow-sm p-4 mt-4">
+  <div [ngSwitch]="organization?.toLowerCase()">
+    <app-pip-summary *ngSwitchCase="'pip'"></app-pip-summary>
+    <app-nip-summary *ngSwitchCase="'nip'"></app-nip-summary>
+    <!-- Default case -->
+    <app-otc-summary *ngSwitchDefault></app-otc-summary>
+  </div>
+</div>
+<div class="text-center mt-3 no-print">
+  <button (click)="printPage()" class="btn btn-success">Print</button>
+</div>

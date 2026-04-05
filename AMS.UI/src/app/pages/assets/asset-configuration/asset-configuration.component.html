@@ -1,0 +1,402 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Asset Configuration</span>
+                </h3>
+                <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Click to add a model">
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openCreateConfiguration()">
+                            <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                            Add Asset Configuration
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="openCheckConfiguration()">
+                            <i class="bi bi-search text-info fs-7"></i>
+                            Check Asset Configuration
+                        </a>
+                        
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadAssetConfigurationTemplate()">
+                            <i class="bi bi-box-arrow-down text-info fs-7"></i>
+                            Tamplet
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="openImport()">
+                            <i class="bi bi-upload text-info fs-7"></i>
+                            Import
+                        </a>
+                        <a class="btn btn-xs btn-light-primary d-none" (click)="downloadAssetConfigurationExcel()">
+                            <i class="bi bi-download text-info fs-7"></i>
+                            Export
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" style="width: 100%" [rowHeight]="rowHeight"
+                        [style.height]="gridHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+
+
+<app-modal #modalAssetConfiguration [modalConfig]="createAssetConfigurationModalConfig">
+    <div class="row">
+        <div class="col mb-3">
+            <div class="input-group input-group-sm mt-3">
+                <input type="search" class="form-control text-uppercase" placeholder="Enter Serial Number"
+                    aria-label="Enter Serial Number" [(ngModel)]="assetConfigurationPayload.serialNumber"
+                    name="serialNumber">
+                <button class="btn btn-primary" type="button" (click)="validateSerialNumber()">Validate</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col mb-3">
+            <label for="processor" class="required form-label">Processor</label>
+            <div class="input-group">
+                <select class="form-select form-select-sm" id="processor"
+                    [(ngModel)]="assetConfigurationPayload.processorId" name="processor">
+                    <option value="0">Select Processor</option>
+                    <option *ngFor="let processor of processorObj" [value]="processor.id">{{ processor.name }}</option>
+                </select>
+                <a class="btn btn-sm btn-light-primary" (click)="openNewHardwareSpecifications(1)">
+                    <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                </a>
+            </div>
+        </div>
+        <div class="col mb-3">
+            <label for="ram" class="required form-label">RAM</label>
+            <div class="input-group">
+
+                <select class="form-select form-select-sm" id="ram" [(ngModel)]="assetConfigurationPayload.ramId"
+                    name="ram">
+                    <option value="0">Select RAM</option>
+                    <option *ngFor="let ram of ramStorageObj" [value]="ram.id">{{ ram.name }}</option>
+
+                </select>
+                <a class="btn btn-sm btn-light-primary" (click)="openNewHardwareSpecifications(2)">
+                    <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                </a>
+            </div>
+        </div>
+        <div class="col mb-3">
+            <label for="storage" class="required form-label">Storage</label>
+            <div class="input-group">
+                <select class="form-select form-select-sm" id="storage"
+                    [(ngModel)]="assetConfigurationPayload.storageId" name="storage">
+                    <option value="0">Select Storage</option>
+                    <option *ngFor="let ram of diskStorageObj" [value]="ram.id">{{ ram.name }}</option>
+                </select>
+                <a class="btn btn-sm btn-light-primary" (click)="openNewHardwareSpecifications(3)">
+                    <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col mb-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hasDataCard"
+                    [(ngModel)]="assetConfigurationPayload.hasDataCard" name="hasDataCard">
+                <label class="form-check-label" for="hasDataCard">Data Card</label>
+            </div>
+        </div>
+        <div class="col mb-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hasLaptopBag"
+                    [(ngModel)]="assetConfigurationPayload.hasLaptopBag" name="hasLaptopBag">
+                <label class="form-check-label" for="hasLaptopBag">Bag</label>
+            </div>
+        </div>
+        <div class="col mb-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hasMouse"
+                    [(ngModel)]="assetConfigurationPayload.hasMouse" name="hasMouse">
+                <label class="form-check-label" for="hasMouse">Mouse</label>
+            </div>
+        </div>
+        <div class="col mb-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hasMonitor"
+                    [(ngModel)]="assetConfigurationPayload.hasMonitor" name="hasMonitor">
+                <label class="form-check-label" for="hasMonitor">Monitor</label>
+            </div>
+        </div>
+        <div class="col mb-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hasKeyboard"
+                    [(ngModel)]="assetConfigurationPayload.hasKeyboard" name="hasKeyboard">
+                <label class="form-check-label" for="hasKeyboard">Keyboard</label>
+            </div>
+        </div>
+        <div class="col mb-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hasCharger"
+                    [(ngModel)]="assetConfigurationPayload.hasCharger" name="hasCharger">
+                <label class="form-check-label" for="hasCharger">Charger</label>
+            </div>
+        </div>
+        <div class="col mb-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hasUPS"
+                    [(ngModel)]="assetConfigurationPayload.hasUPS" name="hasUPS">
+                <label class="form-check-label" for="hasUPS">UPS</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col mb-3 d-none">
+            <textarea class="form-control form-control-sm" id="comments" rows="3" placeholder="Remarks"
+                [(ngModel)]="assetConfigurationPayload.remarks" name="remarks"></textarea>
+        </div>
+    </div>
+</app-modal>
+
+
+
+
+<app-modal #modalImportAssetConfiguration [modalConfig]="importAssetConfigurationModalConfig">
+    <div class="row">
+
+        <div class="col mb-3">
+            <div class="fv-row">
+                <input type="file" class="form-control form-control-sm" #fileImport id="fileImport" name="fileImport"
+                    (change)="onFileSelected($event)" />
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a *ngIf="showInvalidBtn" class="btn btn-xs btn-danger" (click)="showInvalidMaster()">
+                Show Invalid Serial Numbers
+            </a>
+            <a class="btn btn-xs btn-primary" (click)="validateFile()">
+                Validate File
+            </a>
+        </div>
+    </div>
+    <!-- </form> -->
+</app-modal>
+
+
+
+<app-modal #modalInvalidSerialNumber [modalConfig]="invalidMasterModalConfig">
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">S.No</th>
+                        <th scope="col">Serial Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let invalid of invalidSerialNumbers; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ invalid.value }}</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- </form> -->
+</app-modal>
+
+
+<app-modal #modalHardwareSpecifications [modalConfig]="createHardwareSpecificationsModalConfig">
+
+    <div class="row mb-3 mt-3">
+        <div class="col text-center">
+            <label class="me-2 mb-0">
+                <input type="radio" name="itemType" [(ngModel)]="selectedType"
+                    [value]=" HardwareSpecifications.Processor" (change)="onItemTypeChange($event)" />
+                Processor
+            </label>
+
+            <label class="me-2 mb-0">
+                <input type="radio" name="itemType" [(ngModel)]="selectedType" [value]=" HardwareSpecifications.RAM"
+                    (change)="onItemTypeChange($event)" />
+                RAM
+            </label>
+
+            <label class="me-2 mb-0">
+                <input type="radio" name="itemType" [(ngModel)]="selectedType" [value]="HardwareSpecifications.Storage"
+                    (change)="onItemTypeChange($event)" />
+                Storage
+            </label>
+        </div>
+    </div>
+
+  
+    <div class="row">
+        <div class="col mb-3">
+            <label for="capacity" class="required form-label">Capacity</label>
+            <select class="form-select form-select-sm" [(ngModel)]="hardwareSpecificationPayload.capacity" (change)="onCapacityChange($event)"
+                name="capacity" [disabled]="selectedType === HardwareSpecifications.Processor">
+                <option value="0">Select Capacity</option>
+                <option *ngFor="let cap of allCapacities" [value]="cap">
+                    {{ cap }}
+                </option>
+            </select>
+        </div>
+
+        <div class="col mb-3">
+            <label for="processor" class="required form-label">Unit</label>
+            <select class="form-select form-select-sm" id="processor" [(ngModel)]="hardwareSpecificationPayload.unit" (change)="onUnitChange($event)"
+                name="processor" [disabled]="selectedType === HardwareSpecifications.Processor">
+                <option value="">Select Unit</option>
+                <option value="MB">Megabyte (MB)</option>
+                <option value="GB">Gigabyte (GB)</option>
+                <option value="TB">Terabyte (TB)</option>
+                <option value="PB">Petabyte (PB)</option>
+            </select>
+        </div>
+    </div>
+      <div class="col mb-3">
+        <label for="processor" class="required form-label">Processor/RAM/Storage</label>
+        <input type="text" class="form-control form-control-sm" placeholder="Enter Processor/RAM/Storage"
+            aria-label="Enter Processor/RAM/Storage" [(ngModel)]="hardwareSpecificationPayload.hardwareSpecifications" [disabled]="selectedType != HardwareSpecifications.Processor"
+            name="serialNumber">
+    </div>
+</app-modal>
+
+<app-modal #modalCheckAssetConfiguration [modalConfig]="checkAssetConfigurationModalConfig">
+    <div class="row">
+        <div class="col mb-3">
+            <div class="input-group input-group-sm mt-3">
+                <input type="search" class="form-control text-uppercase" placeholder="Enter Serial Number"
+                    aria-label="Enter Serial Number" [(ngModel)]="assetConfigurationPayload.serialNumber"
+                    name="serialNumberCheck">
+                <button class="btn btn-primary" type="button" (click)="checkAssetConfiguration()">Check</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="checkedAssetConfiguration">
+        <div class="col-12">
+            <div class="card border shadow-sm mt-2 mb-3">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                        <div>
+                            <div class="fw-bold fs-6">{{ checkedAssetConfiguration?.asset }}</div>
+                            <div class="text-muted small">{{ checkedAssetConfiguration?.brand }} • {{ checkedAssetConfiguration?.model }}</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="text-muted small">Serial Number</div>
+                            <div class="fw-semibold">{{ checkedAssetConfiguration?.serialNumber }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mt-3">
+                        <div class="col-md-6">
+                            <div class="small text-muted">Processor</div>
+                            <div class="fw-semibold">{{ checkedAssetConfiguration?.processor }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="small text-muted">RAM</div>
+                            <div class="fw-semibold">{{ checkedAssetConfiguration?.ram }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="small text-muted">Storage</div>
+                            <div class="fw-semibold">{{ checkedAssetConfiguration?.storage }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="small text-muted">Purchase Date</div>
+                            <div class="fw-semibold">{{ checkedAssetConfiguration?.purchaseDate | date:'dd-MMM-yyyy' }}</div>
+                        </div>
+                    </div>
+
+                    <hr class="my-3" />
+
+                    <div class="row g-2">
+                        <div class="col-md-4"><span class="text-muted small">Data Card</span>: <span class="fw-semibold">{{ checkedAssetConfiguration?.hasDataCard ? 'Yes' : 'No' }}</span></div>
+                        <div class="col-md-4"><span class="text-muted small">Bag</span>: <span class="fw-semibold">{{ checkedAssetConfiguration?.hasLaptopBag ? 'Yes' : 'No' }}</span></div>
+                        <div class="col-md-4"><span class="text-muted small">Mouse</span>: <span class="fw-semibold">{{ checkedAssetConfiguration?.hasMouse ? 'Yes' : 'No' }}</span></div>
+                        <div class="col-md-4"><span class="text-muted small">Monitor</span>: <span class="fw-semibold">{{ checkedAssetConfiguration?.hasMonitor ? 'Yes' : 'No' }}</span></div>
+                        <div class="col-md-4"><span class="text-muted small">Keyboard</span>: <span class="fw-semibold">{{ checkedAssetConfiguration?.hasKeyboard ? 'Yes' : 'No' }}</span></div>
+                        <div class="col-md-4"><span class="text-muted small">Charger</span>: <span class="fw-semibold">{{ checkedAssetConfiguration?.hasCharger ? 'Yes' : 'No' }}</span></div>
+                        <div class="col-md-4"><span class="text-muted small">UPS</span>: <span class="fw-semibold">{{ checkedAssetConfiguration?.hasUPS ? 'Yes' : 'No' }}</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="row mt-4" *ngIf="checkedAccessoryMappings.length">
+  <div class="col-12">
+
+    <div class="card shadow-sm border-0 rounded-3">
+
+      <!-- Header -->
+      <div class="card-header bg-white border-bottom px-3 py-2">
+        <div class="fw-semibold text-primary">
+          Post-Purchase Hardware Installed
+        </div>
+        <div class="small text-muted">
+          Accessories added after asset purchase
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body p-0">
+        <div class="table-responsive">
+
+          <table class="table mb-0 align-middle">
+            <thead style="background:#f8f9fa">
+              <tr class="small text-muted">
+                <th class="ps-3">Accessory</th>
+                <th>Brand</th>
+                <th>Serial No</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let acc of checkedAccessoryMappings"
+                  class="border-top">
+                <td class="ps-3 fw-medium">
+                  {{ acc.accessoryName }}
+                </td>
+                <td>
+                  {{ acc.accessoryBrand }}
+                </td>
+                <td class="text-break">
+                  {{ acc.accessorySerialNumber }}
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+    <div class="row" *ngIf="!checkedAssetConfiguration && checkMessage">
+        <div class="col-12">
+            <div class="alert alert-warning mt-2 mb-0">{{ checkMessage }}</div>
+        </div>
+    </div>
+</app-modal>

@@ -1,0 +1,55 @@
+<div class="card mb-5">
+  <div class="card-header align-items-center d-flex justify-content-between">
+    <h3 class="card-title m-0">BM Approval Panel</h3>
+    <div class="d-flex gap-2">
+      <button class="btn btn-success" (click)="review(true)">Approve Selected</button>
+      <button class="btn btn-danger" (click)="review(false)">Reject Selected</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label">Review Comments</label>
+      <textarea class="form-control" rows="2" [(ngModel)]="reviewComments"
+        placeholder="Optional comments for BM action"></textarea>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-row-bordered align-middle">
+        <thead>
+          <tr class="fw-semibold text-muted">
+            <th>
+              <input type="checkbox" (change)="toggleAll($event)" />
+            </th>
+            <th>Asset Code</th>
+            <th>Asset</th>
+            <th>Serial No.</th>
+            <th>Verification Status</th>
+            <th>Remarks</th>
+            <th>Damage Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let asset of assets">
+            <td>
+              <input type="checkbox" [(ngModel)]="asset.selected" />
+            </td>
+            <td>{{ asset.departmentAssetCode }}</td>
+            <td>{{ asset.assetName }}</td>
+            <td>{{ asset.serialNumber }}</td>
+            <td>
+              <span class="badge badge-light-primary">{{ asset.verificationStatus }}</span>
+            </td>
+            <td>{{ asset.remarks || '-' }}</td>
+            <td>
+              <a *ngIf="asset.damageImagePath" [href]="asset.damageImagePath" target="_blank">View</a>
+              <span *ngIf="!asset.damageImagePath">-</span>
+            </td>
+          </tr>
+          <tr *ngIf="assets.length === 0">
+            <td colspan="7" class="text-center text-muted">No submitted records pending your review.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

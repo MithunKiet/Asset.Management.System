@@ -1,0 +1,284 @@
+<div class="card shadow-sm border-0 rounded-lg p-3">
+    <div class="card-body">
+        <div class="row gx-3  mb-2"> <!-- Added consistent gap -->
+            <!-- First Column -->
+            <div class="col-md-4 p-3 rounded border bg-light">
+                <h6 class="fw-bold mb-3 border-bottom pb-2">
+                    <i class="bi bi-box-seam"></i> Asset Details
+                </h6>
+
+
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> OAS Code:</strong> {{ asset.oasCode }}</p>
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> SAP Code:</strong> {{ asset.sapCode }}</p>
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> Asset Code:</strong> {{ asset.adminAssetCode }}</p>
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> IT Asset Code:</strong> {{ asset.departmentAssetCode
+                    }}</p>
+                <p class="mb-2"><strong><i class="bi bi-cpu"></i> Model:</strong> {{ asset.brand }} - {{ asset.model }}
+                </p>
+                <p class="mb-2"><strong><i class="bi bi-hash"></i> Serial Number:</strong> {{ asset.serialNumber }}</p>
+                <p class="mb-2"><strong><i class="bi bi-calendar"></i> Purchase Date:</strong> {{ asset.purchaseDate |
+                    date:'dd-MMM-yyyy' }}</p>
+                <p class="mb-0"><strong><i class="bi bi-currency-rupee"></i> Original Value:</strong> ₹{{
+                    asset.originalValue | number }}</p>
+            </div>
+
+            <!-- Second Column -->
+            <div class="col-md-8 p-3 rounded border bg-white">
+                <h6 class="fw-bold mb-3 border-bottom pb-2">
+                    <i class="bi bi-person-circle"></i> Employee Details
+                </h6>
+                <div class="mb-3">
+                    
+
+                    <input type="search" [(ngModel)]="selectedUser" [typeahead]="searchUserDto"
+                        [typeaheadOptionField]="'fullName'" (typeaheadOnSelect)="onSelect($event)"
+                        (input)="onSearch($event)" class="form-control form-control-sm w-75"
+                        placeholder="Search for an employee" aria-label="Search for an employee" [container]="'body'"
+                        [adaptivePosition]="false" [typeaheadScrollable]="true" [typeaheadOptionsLimit]="20" />
+                </div>
+
+                <p class="mb-2"><strong><i class="bi bi-person-badge"></i> WorkDayId:</strong> {{
+                    selectedUserObj.workdayId }}</p>
+                <p class="mb-2"><strong><i class="bi bi-person-badge"></i> Emp Code:</strong> {{
+                    selectedUserObj.employeeCode }}</p>
+                <p class="mb-2"><strong><i class="bi bi-person-badge"></i> Name:</strong> {{ selectedUserObj.firstName
+                    }} {{ selectedUserObj.lastName }}</p>
+                <p class="mb-2"><strong><i class="bi bi-geo-alt"></i> Branch/Location:</strong> {{
+                    selectedUserObj.branch }}/{{ selectedUserObj.location }}</p>
+                <p class="mb-0"><strong><i class="bi bi-building"></i> Department:</strong> {{
+                    selectedUserObj.department }}</p>
+            </div>
+
+
+
+
+
+
+        </div>
+        <div class="row gx-3 mb-2"> <!-- Added consistent gap -->
+            <!-- First Column -->
+            <div class="col-md-12 p-3 rounded border">
+                <div class="row">
+
+
+                    <!-- Issue Date -->
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="issueDate" class="required fw-semibold fs-8">Issue Date</label>
+                            <div class="input-group">
+
+                                <mat-form-field class="mat-datepicker-sm" appearance="outline">
+                                    <input matInput [matDatepicker]="picker"
+                                        [(ngModel)]="assetAllocationPayload.assignedDate" id="issueDate" readonly>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker></mat-datepicker>
+                                </mat-form-field>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Card Eligibility -->
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="dataCardEligibility" class="fw-semibold fs-8">Data Card
+                                Eligibility</label>
+                            <div class="input-group">
+                                <select id="dataCardEligibility" class="form-select form-select-sm"
+                                    [(ngModel)]="assetAllocationPayload.isDataCardEligible">
+                                    <option value="-1">Select Card Eligibility</option>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Old Serial No. -->
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="oldSerialNo" class="fw-semibold fs-8">Old Serial No.</label>
+                            <input type="text" id="oldSerialNo" class="form-control form-select-sm text-uppercase"
+                                [(ngModel)]="assetAllocationPayload.previousSerialNumber" name="oldSerialNo"
+                                placeholder="Old Asset Serial No." required minlength="10" maxlength="20" />
+                        </div>
+                    </div>
+                    <!-- Criteria Justification -->
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="criteriaJustification" class="fw-semibold fs-8">Criteria
+                                Justification</label>
+                            <div class="input-group">
+                                <select id="criteriaJustification" class="form-control form-select-sm"
+                                    [(ngModel)]="assetAllocationPayload.justificationCriteriaId">
+                                    <option value="0">Select Criteria Justification</option>
+                                    <option *ngFor="let item of criteriaJustification" [value]="item.id">
+                                        {{ item.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+
+
+                    <!-- Asset Age -->
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="assetAge" class="fw-semibold fs-8">Asset Age</label>
+                            <div class="input-group">
+                                <select id="assetAge" class="form-select form-select-sm"
+                                    [(ngModel)]="assetAllocationPayload.assetAgeId">
+                                    <option value="0">Select Asset Age</option>
+                                    <option *ngFor="let item of assetAge" [value]="item.id">
+                                        {{ item.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Remarks -->
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="remarks" class="fw-semibold fs-8">Remark</label>
+                            <textarea id="remarks" class="form-control form-control-sm"
+                                [(ngModel)]="assetAllocationPayload.remarks"></textarea>
+                        </div>
+                    </div>
+
+
+                    <!-- Remarks -->
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <div class="form-check form-switch form-switch-sm mt-11">
+                                <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked"
+                                    [(ngModel)]="assetAllocationPayload.hasAcknowledgement">
+                                <label class="form-check-label" for="flexSwitchCheckChecked">Acknowledgement</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 d-flex justify-content-end">
+                        <div class="fv-row mb-2 mt-11">
+                            <a class="btn btn-xs btn-primary" (click)="assetAllocation()">
+                                Allocate
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row gx-3 mb-2">
+  <!-- Left half -->
+  <div class="col-12 col-md-6 p-3 rounded border">
+    <h6 class="fw-bold mb-3 border-bottom pb-2">
+      <i class="bi bi-cpu-fill"></i> Accessories
+    </h6>
+
+    <div class="d-flex justify-content-center align-items-start gap-4 p-0">
+      <div class="list-container shadow-sm rounded border">
+        <h6 class="list-header text-primary fw-bold text-center">Available Items</h6>
+        <div>
+          <input type="search" class="form-control form-control-xs mb-2"
+                 placeholder="Search Available Items..." [(ngModel)]="availableFilterText">
+        </div>
+        <ul class="list-group item-list">
+          <li class="list-group-item list-item" *ngFor="let item of filteredAvailableItems()"
+              (dblclick)="moveToSelected(item)">
+            {{ item.accessory }} - {{ item.serialNumber || 'NA' }} -
+            {{ item.availableQuantity > 0 ? '(' + item.availableQuantity + ')' : '' }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="list-container shadow-sm rounded border">
+        <h6 class="list-header text-success fw-bold text-center">Selected Items</h6>
+        <div>
+          <input type="search" class="form-control form-control-xs mb-2"
+                 placeholder="Search Selected Items..." [(ngModel)]="selectedFilterText">
+        </div>
+        <ul class="list-group item-list">
+          <li class="list-group-item list-item" *ngFor="let item of filteredSelectedItems()"
+              (dblclick)="moveToAvailable(item)">
+            {{ item.accessory }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right half (replica) -->
+  <div class="col-12 col-md-6 p-3 rounded border">
+    <h6 class="fw-bold mb-3 border-bottom pb-2">
+      <i class="bi bi-cpu-fill"></i> Software
+    </h6>
+
+    <div class="d-flex justify-content-center align-items-start gap-4 p-0">
+      <div class="list-container shadow-sm rounded border">
+        <h6 class="list-header text-primary fw-bold text-center">Available Items</h6>
+        <div>
+          <input type="search" class="form-control form-control-xs mb-2"
+                 placeholder="Search Available Items..." [(ngModel)]="availableSoftwareFilterText">
+        </div>
+        <ul class="list-group item-list">
+          <li class="list-group-item list-item" *ngFor="let item of filteredSoftwareAvailableItems()"
+              (dblclick)="moveToSelectedSoftware(item)">
+            {{ item.softwareName }} - {{ item.invoiceNumber || 'NA' }}           
+          </li>
+        </ul>
+      </div>
+
+      <div class="list-container shadow-sm rounded border">
+        <h6 class="list-header text-success fw-bold text-center">Selected Items</h6>
+        <div>
+          <input type="search" class="form-control form-control-xs mb-2"
+                 placeholder="Search Selected Items..." [(ngModel)]="selectedSoftwareFilterText">
+        </div>
+        <ul class="list-group item-list">
+          <li class="list-group-item list-item" *ngFor="let item of filteredSoftwareSelectedItems()"
+              (dblclick)="moveToAvailableSoftware(item)">
+            {{ item.softwareName }} - {{ item.invoiceNumber || 'NA' }} 
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+        
+
+         <!-- <div class="row">
+        <div class="col-md-12 p-3 rounded border">
+            <div class="d-flex align-items-center border-bottom pb-2">
+            <h6 class="fw-bold mb-0">
+                <i class="bi bi-cpu-fill"></i> Accessories
+            </h6>
+            <a class="btn btn-primary btn-xxs ms-1" (click)="Accessoriesassign()">
+                Add
+            </a>
+            </div>
+        </div>
+      </div> -->
+
+       <!-- <div class="row">
+        <div class="col-md-12 p-3 rounded border">
+            <div class="d-flex align-items-center border-bottom pb-2">
+            <h6 class="fw-bold mb-0">
+                <i class="bi bi-cpu-fill"></i> Software License
+            </h6>
+            <a class="btn btn-primary btn-xxs ms-1" (click)="softwareLicense()">
+                Add
+            </a>
+            </div>
+        </div>
+      </div> -->
+
+
+
+    </div>
+</div>

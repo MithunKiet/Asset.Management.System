@@ -1,0 +1,12 @@
+<app-blm-asset-dispose 
+  *ngIf="currentUser.department?.toUpperCase() === 'LOGISTICS' && currentUser.role?.toUpperCase()==='BLM'">
+</app-blm-asset-dispose>
+
+<app-admin-asset-dispose 
+  *ngIf="currentUser.department?.toUpperCase() === 'LOGISTICS' && currentUser.role?.toUpperCase()==='ADMIN'">
+</app-admin-asset-dispose>
+
+<app-financer-asset-dispose 
+  *ngIf="currentUser.department?.toUpperCase() === 'FINANCE'">
+</app-financer-asset-dispose>
+ 

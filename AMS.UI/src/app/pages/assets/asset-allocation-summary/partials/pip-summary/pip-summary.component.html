@@ -1,0 +1,288 @@
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <img src="https://portal.haierindia.com/ITIMS/Content/img/Haier%20logo-05.jpg" alt="Haier Logo" width="120">
+    <div class="text-center flex-grow-1">
+        <h5 class="mb-0 fw-bold">IT Asset Allocation</h5>
+        <small class="mb-0 fw-bold">(Annexure A)</small>
+    </div>
+    <div class="text-end">
+        <p class="mb-1"><strong>Admin Code:</strong> {{assetAcknowledgeDetails?.currentAsset?.adminAssetCode||'N/A' }}
+        </p>
+        <p class="mb-1"><strong>IT Code:</strong> {{assetAcknowledgeDetails?.currentAsset?.departmentAssetCode}}</p>
+        <img *ngIf="qrCodeImageUrl" [src]="qrCodeImageUrl" width="80" alt="QR Code" class="img-thumbnail mt-2">
+
+    </div>
+</div>
+<hr class="hr">
+<!-- Employee Info -->
+<table class="table table-bordered mb-2">
+    <tr>
+        <td><strong>Employee Name:</strong> {{assetAcknowledgeDetails?.currentAsset?.lastAssignedUser}}</td>
+        <td><strong>EMP Code:</strong> {{assetAcknowledgeDetails?.currentAsset?.employeeCode}}</td>
+        <td><strong>Date:</strong> {{assetAcknowledgeDetails?.currentAsset?.allocatedDate| date:'dd-MMM-yyyy' }}</td>
+    </tr>
+    <tr>
+        <td><strong>Department:</strong> {{assetAcknowledgeDetails?.currentAsset?.department}}</td>
+        <td><strong>HR Position:</strong> {{assetAcknowledgeDetails?.currentAsset?.hrPosition}}</td>
+        <td><strong>Office/Location:</strong>
+            {{assetAcknowledgeDetails?.currentAsset?.branch}}/{{assetAcknowledgeDetails?.currentAsset?.location}}</td>
+    </tr>
+    <tr>
+        <td><strong>Workday Id:</strong> {{ assetAcknowledgeDetails?.currentAsset?.workdayId }}</td>
+        <td><strong>Email:</strong> {{ assetAcknowledgeDetails?.currentAsset?.email }} </td>
+        <td><strong>Mobile:</strong> {{ assetAcknowledgeDetails?.currentAsset?.contactNumber }}</td>
+    </tr>
+</table>
+
+<!-- Asset Eligibility -->
+<div class="bg-custom-light text-white text-center py-2 mb-3 fw-semibold">Asset Eligibility Verifications (To
+    be done by IT)</div>
+
+<!-- New Asset Details -->
+<!-- New Asset Details -->
+<table class="table table-bordered mb-2" style="table-layout: fixed;">
+    <colgroup>
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 10%;">
+        <col style="width: 22%;">
+        <col style="width: 20%;">
+    </colgroup>
+    <thead>
+        <tr class="bg-custom-light text-center">
+            <th colspan="6">New - Asset Details</th>
+        </tr>
+        <tr class="text-center">
+            <th>Asset Type</th>
+            <th>Make</th>
+            <th>Model</th>
+            <th>Qty</th>
+            <th>Serial No</th>
+            <th>SAP No</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="text-center">
+            <td class="table-cell-wrap">{{ assetAcknowledgeDetails?.currentAsset?.asset }}</td>
+            <td class="table-cell-wrap">{{ assetAcknowledgeDetails?.currentAsset?.brand }}</td>
+            <td class="table-cell-wrap">{{ assetAcknowledgeDetails?.currentAsset?.model }}</td>
+            <td class="table-cell-wrap">{{ assetAcknowledgeDetails?.currentAsset?.quantity }}</td>
+            <td class="table-cell-wrap">{{ assetAcknowledgeDetails?.currentAsset?.serialNumber }}</td>
+            <td class="table-cell-wrap">{{ assetAcknowledgeDetails?.currentAsset?.sapCode }}</td>
+        </tr>
+        <!-- Asset Configuration Row -->
+        <tr class="configuration-fs">
+            <td colspan="6">
+                <ng-container *ngIf="!assetAcknowledgeDetails?.currentAsset?.assetConfigurationId; else configBlock">
+                    <strong>Configuration:</strong> Not Available
+                </ng-container>
+
+                <ng-template #configBlock class="configuration-fs">
+                    <strong>Asset Configuration:</strong>
+                    <span>
+                        &nbsp;<strong>Processor:</strong> {{ assetAcknowledgeDetails?.currentAsset?.processor }}
+                        &nbsp;| <strong>RAM:</strong> {{ assetAcknowledgeDetails?.currentAsset?.ram }}
+                        &nbsp;| <strong>Storage:</strong> {{ assetAcknowledgeDetails?.currentAsset?.storage }}
+                        <!-- &nbsp;| <strong>Data Card:</strong> {{ assetAcknowledgeDetails?.currentAsset?.hasDataCard ? 'Yes' : 'No'}}
+              &nbsp;| <strong>Bag:</strong> {{ assetAcknowledgeDetails?.currentAsset?.hasLaptopBag ? 'Yes' : 'No' }}
+              &nbsp;| <strong>Mouse:</strong> {{ assetAcknowledgeDetails?.currentAsset?.hasMouse ? 'Yes' : 'No' }} -->
+                    </span>
+
+                </ng-template>
+            </td>
+        </tr>
+
+    </tbody>
+</table>
+
+<!-- Old Asset Details -->
+<table class="table table-bordered mb-2" style="table-layout: fixed;">
+    <colgroup>
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 10%;">
+        <col style="width: 22%;">
+        <col style="width: 20%;">
+    </colgroup>
+    <thead>
+        <tr class="bg-custom-light text-center">
+            <th colspan="6">Old - Asset Details</th>
+        </tr>
+        <tr class="text-center">
+            <th class="table-cell-wrap">Asset Type</th>
+            <th class="table-cell-wrap">Make</th>
+            <th class="table-cell-wrap">Model</th>
+            <th class="table-cell-wrap">Qty</th>
+            <th class="table-cell-wrap">Serial No</th>
+            <th class="table-cell-wrap">SAP No</th>
+        </tr>
+    </thead>
+    <tbody>
+        <ng-container *ngIf="assetAcknowledgeDetails?.previousAsset; else noOldAsset">
+            <!-- Old Asset Details -->
+            <tr class="text-center">
+                <td>{{ assetAcknowledgeDetails?.previousAsset?.asset }}</td>
+                <td>{{ assetAcknowledgeDetails?.previousAsset?.brand }}</td>
+                <td>{{ assetAcknowledgeDetails?.previousAsset?.model }}</td>
+                <td>{{ assetAcknowledgeDetails?.previousAsset?.quantity }}</td>
+                <td>{{ assetAcknowledgeDetails?.previousAsset?.serialNumber }}</td>
+                <td>{{ assetAcknowledgeDetails?.previousAsset?.sapCode }}</td>
+            </tr>
+
+            <!-- Asset Configuration Check -->
+            <tr class="configuration-fs">
+                <td colspan="6">
+                    <ng-container *ngIf="!assetAcknowledgeDetails?.previousAsset?.assetConfigurationId; else oldConfig">
+                        Not Available
+                    </ng-container>
+
+                    <ng-template #oldConfig>
+                        <strong>Asset Configuration:</strong>
+                        <span>
+                            &nbsp;<strong>Processor:</strong> {{ assetAcknowledgeDetails?.previousAsset?.processor }}
+                            &nbsp;| <strong>RAM:</strong> {{ assetAcknowledgeDetails?.previousAsset?.ram }}
+                            &nbsp;| <strong>Storage:</strong> {{ assetAcknowledgeDetails?.previousAsset?.storage }}
+
+                        </span>
+
+                    </ng-template>
+                </td>
+            </tr>
+        </ng-container>
+
+        <!-- No Old Asset Available -->
+        <ng-template #noOldAsset class="configuration-fs">
+            <tr class="text-center configuration-fs">
+                <td colspan="6">Not Available</td>
+            </tr>
+            <tr class="configuration-fs">
+                <td colspan="6"><strong>Configuration:</strong> Not Available</td>
+            </tr>
+        </ng-template>
+    </tbody>
+
+</table>
+
+
+
+<!-- Software/Hardware Details -->
+<table class="table table-bordered mb-2" style="table-layout: fixed;">
+    <colgroup>
+        <col style="width: 10%;">
+        <col style="width: 25%;">
+        <col style="width: 25%;">
+        <col style="width: 20%;">
+        <col style="width: 20%;">
+    </colgroup>
+    <thead>
+        <tr class="bg-custom-light text-center">
+            <th colspan="5">Software / Hardware Detail</th>
+        </tr>
+        <tr class="text-center">
+            <th>S.No.</th>
+            <th>Software Name</th>
+            <th>Invoice Number</th>
+            <th>Accessory Name</th>
+            <th>Serial No.</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let _ of maxLengthArray; let idx = index" class="text-center">
+            <!-- Row number -->
+            <td>{{ idx + 1 }}</td>
+
+            <!-- Software side -->
+            <td>{{ assetAcknowledgeDetails?.softwareInventories?.[idx]?.softwareName }}</td>
+            <td>{{ assetAcknowledgeDetails?.softwareInventories?.[idx]?.invoiceNumber }}</td>
+
+            <!-- Accessory side -->
+            <td>{{ assetAcknowledgeDetails?.userAccessoryTransaction?.[idx]?.accessoryName }}</td>
+            <td>{{ assetAcknowledgeDetails?.userAccessoryTransaction?.[idx]?.accessorySerialNumber }}</td>
+        </tr>
+
+        <!-- Show message if both are empty -->
+        <tr *ngIf="maxLengthArray.length === 0" class="text-center">
+            <td colspan="5">No software or accessories found</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<!-- Justification -->
+<div class="bg-custom-light text-white text-center py-2 mb-2 fw-semibold">
+    Justification for Replacement - Criteria
+</div>
+<div class="text-center mb-2">
+    <div>{{ assetAcknowledgeDetails?.transaction?.justificationCriteria || 'Not Applicable' }}</div>
+</div>
+
+
+<!-- Approval Matrix -->
+<div class="bg-custom-light text-white text-center py-2 mb-3 fw-semibold">Approval Matrix</div>
+
+
+<table class="table table-bordered mb-2 align-middle text-center">
+    <thead class="table-light">
+        <tr>
+            <th>
+                <div class="fw-bold">IT Engineer</div>
+                <div class="small text-muted">
+                    {{ assetAcknowledgeDetails?.assetAcknowledgement?.deptApproverUser || '—' }}
+                </div>
+            </th>
+            <th>
+                <div class="fw-bold">IT HOD</div>
+                <div class="small text-muted">
+                    {{ assetAcknowledgeDetails?.assetAcknowledgement?.itApproverUser || '—' }}
+                </div>
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngIf="assetAcknowledgeDetails?.transaction?.hasAcknowledgement">
+            <td>
+                <div [ngClass]="getStatusClass(assetAcknowledgeDetails?.assetAcknowledgement?.deptApprovalStatus)">{{
+                    assetAcknowledgeDetails?.assetAcknowledgement?.deptApprovalStatus || 'Pending' }}</div>
+                <div class="small text-muted">
+                    {{ assetAcknowledgeDetails?.assetAcknowledgement?.deptApprovalDate | date:'dd-MMM-yyyy hh:mm a' }}
+                </div>
+            </td>
+            <td>
+                <div [ngClass]="getStatusClass(assetAcknowledgeDetails?.assetAcknowledgement?.itApprovalStatus)">{{
+                    assetAcknowledgeDetails?.assetAcknowledgement?.itApprovalStatus || 'Pending' }}</div>
+                <div class="small text-muted">
+                    {{ assetAcknowledgeDetails?.assetAcknowledgement?.itApprovalDate | date:'dd-MMM-yyyy hh:mm a' }}
+                </div>
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+
+
+<!-- User Acceptance -->
+<div class="bg-custom-light text-white text-center py-2 mb-3 fw-semibold">User Acceptance</div>
+<table class="table table-bordered mb-2">
+    <tr>
+        <td style="width: 50%;"><strong>Signature & Date:</strong></td>
+        <td style="width: 50%;"><strong>Remark:</strong> {{assetAcknowledgeDetails?.transaction?.remarks}}</td>
+    </tr>
+</table>
+
+<small class="mb-0 fw-bold d-block mt-2">
+    Note: I confirm I have received the Asset as per the details mentioned above.<br>
+    Note: This request is digitally approved.
+</small>
+<!-- Acknowledged By Signature Block (Bottom Right) -->
+<div class="text-end mt-3" style="font-size: 0.75rem;">
+    <em>
+        Acknowledged by: {{ assetAcknowledgeDetails?.createdBy?.fullName || 'N/A' }}
+        (WD ID: {{ assetAcknowledgeDetails?.createdBy?.workdayId || 'N/A' }},
+        Emp Code: {{ assetAcknowledgeDetails?.createdBy?.employeeCode || 'N/A' }})
+        • Printed on: {{ currentDateTime | date:'dd-MMM-yyyy hh:mm a' }}
+    </em>
+</div>

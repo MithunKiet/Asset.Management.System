@@ -1,0 +1,151 @@
+<h5 class="fw-bold text-primary mb-3">
+    <i class="bi bi-shield-lock"></i> License Allocation
+</h5>
+<div class="card shadow-sm border-0 rounded-lg p-3">
+    <div class="card-body">
+        <div class="row gx-3  mb-2"> <!-- Added consistent gap -->
+            <!-- First Column -->
+            <div class="col-md-4 p-3 rounded border bg-light">
+                <h6 class="fw-bold mb-3 border-bottom pb-2">
+                    <i class="bi bi-box-seam"></i> License  Details
+                </h6>
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> Software Name:</strong> {{ viewLicesenceallocation.softwareName }}</p>
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> License Key:</strong> {{ viewLicesenceallocation.licenseKey }}</p>  
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> Invoice Number:</strong> {{ viewLicesenceallocation.invoiceNumber }}</p>
+                <p class="mb-2"><strong><i class="bi bi-tag"></i> Purchase Cost:</strong> {{ viewLicesenceallocation.cost }}</p>
+                <!-- <p class="mb-2"><strong><i class="bi bi-cpu"></i> Model:</strong> {{ viewLicesenceallocation.brand }} - {{ viewLicesenceallocation.model }}</p> -->
+                <!-- <p class="mb-2"><strong><i class="bi bi-hash"></i> Serial Number:</strong> {{ viewLicesenceallocation.serialNumber }}</p> -->
+                <p class="mb-2"><strong><i class="bi bi-calendar"></i> Purchase Date:</strong> {{ viewLicesenceallocation.purchaseDate |
+                    date:'dd-MMM-yyyy' }}</p>
+                <p class="mb-2"><strong><i class="bi bi-calendar"></i> From Date:</strong> {{ viewLicesenceallocation.fromDate |
+                    date:'dd-MMM-yyyy' }}</p>
+                <p class="mb-2"><strong><i class="bi bi-calendar"></i> To Date:</strong> {{ viewLicesenceallocation.toDate |
+                date:'dd-MMM-yyyy' }}</p>
+                <!-- <p class="mb-0"><strong><i class="bi bi-currency-rupee"></i> Original Value:</strong> ₹{{asset.originalValue | number }}</p> -->
+            </div>
+
+            <!-- Second Column -->
+            <div class="col-md-8 p-3 rounded border bg-white">
+                <h6 class="fw-bold mb-3 border-bottom pb-2">
+                    <i class="bi bi-person-circle"></i> Employee Details
+                </h6>
+                <div class="mb-3">
+                    <input type="search" [(ngModel)]="selectedUser" [typeahead]="searchUserDto"
+                        [typeaheadOptionField]="'fullName'" (typeaheadOnSelect)="onSelect($event)"
+                        (input)="onSearch($event)" class="form-control form-control-sm w-75"
+                        placeholder="Search for an employee" aria-label="Search for an employee" [container]="'body'"
+                        [adaptivePosition]="false" [typeaheadScrollable]="true" [typeaheadOptionsLimit]="20" />
+                </div>
+                <p class="mb-2"><strong><i class="bi bi-person-badge"></i> WorkDayId:</strong> {{
+                    selectedUserObj.workdayId }}</p>
+                 <p class="mb-2"><strong><i class="bi bi-person-badge"></i> Emp Code:</strong> {{
+                    selectedUserObj.employeeCode }}</p>
+                <p class="mb-2"><strong><i class="bi bi-person-badge"></i> Name:</strong> {{ selectedUserObj.firstName
+                    }} {{ selectedUserObj.lastName }}</p>
+                <p class="mb-2"><strong><i class="bi bi-geo-alt"></i> Branch/Location:</strong> {{
+                    selectedUserObj.branch }}/{{ selectedUserObj.location }}</p>
+                <p class="mb-0"><strong><i class="bi bi-building"></i> Department:</strong> {{
+                    selectedUserObj.department }}</p>
+            </div>
+        </div>
+        <div class="row gx-3 mb-2"> <!-- Added consistent gap -->
+            <!-- First Column -->
+            <div class="col-md-12 p-3 rounded border">
+                <div class="row">
+                    <!-- Transaction Type -->
+                    <!-- <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="transactionType" class="required fw-semibold fs-8">Transaction Type</label>
+                            <div class="input-group">
+                                <div class="input-group">
+                                    <select id="transactionType" [(ngModel)]="licenseAllocation.transactionTypeId" class="form-control form-select-sm">
+                                        <option value="0">Select Transaction Type</option>
+                                        <option *ngFor="let transType of transactionType" [value]="transType.id">{{ transType.name }}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                     <!-- Quantity -->
+                    <!-- <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="quantity" class="fw-semibold fs-8">Quantity</label>
+                            <input type="text" id="quantity" class="form-control form-select-sm text-uppercase" [(ngModel)]="licenseAllocation.quantity"
+                                name="quantity" placeholder="No of Quantity" required  maxlength="1" />
+                        </div>
+                    </div> -->
+                </div>
+
+                                <div *ngIf="selectedUserObj.workdayId">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h6 class="fw-bold mb-0 text-gray-700">
+                            <i class="fas fa-laptop me-2 text-danger opacity-50"></i> Available Assets (Select anyone)
+                        </h6>
+
+                    </div>
+
+                    <div class="table-responsive rounded border mb-3">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light bg-opacity-50">
+                                <tr class="fw-bold fs-7 text-muted text-uppercase">
+                                    <th class="ps-4 min-w-150px">Asset</th>
+                                    <th class="min-w-80px">Type</th>
+                                    <th class="min-w-120px">Serial No.</th>
+                                    <th class="text-end pe-4 min-w-50px">Select</th>
+                                </tr>
+                            </thead>
+                            <tbody class="border-top-0">
+                                <tr *ngFor="let asset of assetsInventory"
+                                    [class.table-active]="isAccessorySelected(asset.transactionId,'Asset')">
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-gray-800">{{asset.asset}}</div>
+                                        <div class="text-muted fs-8">{{asset.model}}</div>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="badge bg-info bg-opacity-10 text-info fw-semibold">{{asset.assetType
+                                            || 'N/A'}}</span>
+                                    </td>
+                                    <td class="font-mono text-gray-600">{{asset.serialNumber}}</td>
+                                    <td class="text-end pe-4">
+                                        <div class="form-check d-flex justify-content-end">
+                                            <input class="form-check-input" type="checkbox"
+                                                [checked]="isAccessorySelected(asset.transactionId,'Asset')"
+                                                [disabled]="isDisabled(asset.transactionId, 'Asset')"
+                                                (change)="toggleAssetSelection('Asset',asset.transactionId, $event)"
+                                                style="width: 1.2em; height: 1.2em; cursor: pointer;">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="assetsInventory.length === 0">
+                                    <td colspan="4" class="text-center py-8">
+                                        <div class="text-muted fs-6">
+                                            <i class="fas fa-inbox fa-2x opacity-25 mb-2"></i><br>
+                                            No assets assigned to this employee
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                                </div>
+                <div class="row">
+                    <div class="col-md-3 col-sm-12">
+                        <div class="fv-row mb-2">
+                            <label for="remarks" class="fw-semibold fs-8">Remark</label>
+                            <textarea id="remarks" class="form-control form-control-sm" [(ngModel)]="licenseAllocation.remarks" ></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 d-flex justify-content-end">
+                        <div class="fv-row mb-2 mt-11">
+                            <a class="btn btn-xs btn-primary" (click)="allocateLicense()">
+                              License  Allocate
+                            </a>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

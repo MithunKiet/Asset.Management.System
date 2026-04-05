@@ -1,0 +1,363 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Raise Request</span>
+                </h3>
+
+                <!-- begin::Toolbar -->
+                <div
+                    class="card-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 bg-light rounded-top">
+                    <!-- Action Buttons -->
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openRaiseRequestCreation()">
+                            <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                            Raise Request
+                        </a>
+                    </div>
+                </div>
+                <!-- end::Toolbar -->
+            </div>
+            <!-- end::Header -->
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+<div class="row">
+    <div class="card-body">
+        <div style="height: 100%; display: flex; flex-direction: column">
+            <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                [paginationPageSize]="gridOptions.paginationPageSize"
+                [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                (gridReady)="onGridReady($event)" [rowHeight]="rowHeight" [style.height]="gridHeight">
+            </ag-grid-angular>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Raise Request -->
+<app-modal #modalRaiseRequest [modalConfig]="raiseRequestModalConfig">
+    <form [formGroup]="requestForm">
+        <!-- Type Selection -->
+        <div class="row mb-3" [hidden]="true">
+            <div class="col text-center">
+                <label class="me-2 mb-0 fw-bold">Type</label>
+
+                <label class="me-2 mb-0">
+                    <input type="radio" formControlName="itemType" [value]="ItemType.Asset" />
+                    Asset
+                </label>
+
+                <label class="me-2 mb-0">
+                    <input type="radio" formControlName="itemType" [value]="ItemType.Accessory" />
+                    Accessory
+                </label>
+
+                <label class="me-2 mb-0">
+                    <input type="radio" formControlName="itemType" [value]="ItemType.Software" />
+                    Software
+                </label>
+            </div>
+        </div>
+
+        <!-- Item Selection Row -->
+        <div class="row">
+            <div class="d-flex align-items-center border rounded p-2 bg-light">
+                <!-- Item Dropdown -->
+                <div class="flex-grow-1 me-2">
+                    <label class="form-label small mb-0">Accessory</label>
+                    <select #itemSelect class="form-control form-control-sm" formControlName="id">
+                        <option [ngValue]="0">--Select--</option>
+                        <option *ngFor="let item of (requestableItems$ | async)" [ngValue]="item.id">
+                            {{ item.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Quantity -->
+                <div class="flex-grow-1 me-2" style="max-width: 100px;">
+                    <label class="form-label small mb-0">Quantity</label>
+                    <input type="number" class="form-control form-control-sm" formControlName="quantity" min="1" />
+                </div>
+
+                <!-- Remarks -->
+                <div class="flex-grow-1 me-2">
+                    <label class="form-label small mb-0">Remark</label>
+                    <textarea class="form-control form-control-sm" rows="1" formControlName="remarks"
+                        placeholder="Add remarks..."></textarea>
+                </div>
+
+                <!-- Add Button -->
+                <div class="ms-2 align-self-end">
+                    <button type="button" class="btn btn-sm btn-primary" title="Add another"
+                        (click)="addRequestableItem()" [disabled]="!canAdd">
+                        <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Items List -->
+        <div *ngIf="selectedItems.length > 0" class="mt-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary p-2">
+                    <h5 class="mb-0 text-white">Selected Items</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table
+                            class="table table-sm table-hover table-bordered table-nowrap align-middle mb-0 compact-table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="50px" class="ps-3">#</th>
+                                    <th width="140px">Type</th>
+                                    <th>Item Details</th>
+                                    <th width="110px" class="text-center">Quantity</th>
+                                    <th width="200px">Remarks</th>
+                                    <th width="130px" class="text-center pe-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let s of selectedItems; let i = index" class="border-top-1">
+                                    <td class="ps-3 text-muted">{{ i + 1 }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="bullet bullet-vertical me-2" [ngClass]="{
+                                                    'bg-primary': s.itemType === 0,
+                                                    'bg-success': s.itemType === 1,
+                                                    'bg-info': s.itemType === 2
+                                                    }">
+                                            </span>
+                                            <span class="text-uppercase small fw-bold">{{ ItemType[s.itemType] }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-semibold text-dark">{{ s.name }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="quantity-display">
+                                            <span class="badge bg-light text-dark border">{{ s.quantity }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="remarks-container text-truncate"
+                                            [title]="s.remarks || 'No remarks'">
+                                            {{ s.remarks || '-' }}
+                                        </div>
+                                    </td>
+                                    <td class="pe-3 text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <button type="button" class="btn btn-icon btn-sm btn-outline-danger"
+                                                (click)="removeSelectedItem(i)" ngbTooltip="Remove item"
+                                                placement="top">
+                                                <i class="far fa-trash-alt"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+
+                </div>
+                <div class="card-footer bg-light text-end compact-footer">
+                    <small class="text-muted">
+                        Total: <strong>{{ selectedItems.length }}</strong> item{{ selectedItems.length !== 1 ? 's' : ''
+                        }}
+                    </small>
+                </div>
+
+            </div>
+            <div *ngIf="!canAdd" class="mt-2">
+                <small class="text-danger">Only one item can be added per request.</small>
+            </div>
+        </div>
+
+        <div *ngIf="pendingItems && pendingItems.length > 0" class="mt-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning p-2">
+                    <h5 class="mb-0 text-dark">Pending Approval Requests</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table
+                            class="table table-sm table-hover table-bordered table-nowrap align-middle mb-0 compact-table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="50px" class="ps-2 py-1">#</th>
+                                    <th width="140px" class="py-1">Request No</th>
+                                    <th width="140px" class="py-1">Type</th>
+                                    <th class="py-1">Item Name</th>
+                                    <th class="py-1">Request Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let p of pendingItems; let i = index">
+                                    <td class="ps-2 py-1 text-muted">{{ i + 1 }}</td>
+                                    <td class="py-1">{{ p.requestNumber }}</td>
+                                    <td class="text-uppercase small fw-bold py-1">{{ p.itemType }}</td>
+                                    <td class="py-1">{{ p.itemName }}</td>
+                                    <td class="py-1">{{ p.requestDate | date:'dd-MMM-yyyy hh:mm:ss a' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-end compact-footer py-1">
+                    <small class="text-muted">
+                        Total Pending: <strong>{{ pendingItems.length }}</strong> item{{ pendingItems.length !== 1 ? 's'
+                        : '' }}
+                    </small>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+        <div *ngIf="replacementCycle && replacementCycle.length > 0" class="mt-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning p-2">
+                    <h5 class="mb-0 text-dark">Accessory Replacement Cycle</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th scope="col" class="ps-4">
+                                    <i class="bi bi-tag me-1"></i>Accessory Name
+                                </th>
+                                <th scope="col">
+                                    <i class="bi bi-arrow-repeat me-1"></i>Replacement Cycle
+                                    <span class="d-block small text-muted fw-normal">(Years)</span>
+                                </th>
+                                <th scope="col">
+                                    <i class="bi bi-calendar-event me-1"></i>Allocated Date
+                                </th>
+                                <th scope="col" class="pe-4">
+                                    <i class="bi bi-calendar-check me-1"></i>Next Eligible Date
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let asset of replacementCycle" class="align-middle">
+                                <td class="ps-4 fw-medium">{{ asset.accessoryName }}</td>
+                                <td>
+                                    <span class="badge bg-light text-dark rounded-pill px-3 py-2">
+                                        {{ asset.replacementCycleInYears }} years
+                                    </span>
+                                </td>
+                                <td>{{ asset.allocatedDate | date: 'dd MMM yyyy' }}</td>
+                                <td class="pe-4">
+                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">
+                                        {{ asset.nextEligibleDate | date: 'dd MMM yyyy' }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </form>
+</app-modal>
+
+
+
+<app-modal #modalUpdateRequest [modalConfig]="updateRequestModalConfig">
+
+
+    <!-- Selected Items List -->
+    <div *ngIf="requestedItems.length > 0" class="mt-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary p-2">
+                <h5 class="mb-0 text-white">Selected Items</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table
+                        class="table table-sm table-hover table-bordered table-nowrap align-middle mb-0 compact-table">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="50px" class="ps-3">#</th>
+                                <th width="140px">Type</th>
+                                <th>Item Details</th>
+                                <th width="110px" class="text-center">Quantity</th>
+                                <th width="300px">Remarks</th>
+                                <th width="80px" class="text-center pe-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let s of requestedItems; let i = index" class="border-top-1">
+                                <td class="ps-3 text-muted">{{ i + 1 }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="bullet bullet-vertical me-2" [ngClass]="{
+                                                    'bg-primary': s.itemType === 0,
+                                                    'bg-success': s.itemType === 1,
+                                                    'bg-info': s.itemType === 2
+                                                    }">
+                                        </span>
+                                        <span class="text-uppercase small fw-bold">{{ s.itemType }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-semibold text-dark">{{ s.itemName }}</span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="quantity-display">
+                                        <input type="number" class="form-control form-control-sm text-center"
+                                            [(ngModel)]="s.quantity" min="1" />
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="remarks-container">
+                                        <textarea class="form-control form-control-sm" rows="1" [(ngModel)]="s.remarks"
+                                            placeholder="Enter remarks"></textarea>
+                                    </div>
+                                </td>
+                                <td class="pe-3 text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <button type="button" class="btn btn-icon btn-sm btn-outline-danger"
+                                            (click)="removeRequestedItem(s.id)" ngbTooltip="Remove item"
+                                            placement="top">
+                                            <i class="far fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+            </div>
+            <div class="card-footer bg-light text-end compact-footer">
+                <small class="text-muted">
+                    Total: <strong>{{ requestedItems.length }}</strong> item{{ requestedItems.length !== 1 ? 's' : ''
+                    }}
+                </small>
+            </div>
+
+        </div>
+    </div>
+
+
+</app-modal>

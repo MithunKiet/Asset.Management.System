@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-center gap-3">
+    <!-- Repair & Maintenance -->
+    <div class="assetProcess-card-small" for="assetRM" [class.selected]="assetProcessType === 'RepairMaintenance'"
+        data-type="RepairMaintenance">
+        <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="RepairMaintenance" id="assetRM"
+            class="assetProcess-radio" (change)="selectAssetProcess('RepairMaintenance')" />
+        <label for="assetRM" class="assetProcess-label-small">
+            <i class="fas fa-tools"></i>
+            <span>Repair &amp; Maintenance</span>
+        </label>
+    </div>
+
+    <!-- Amortization -->
+    <div class="assetProcess-card-small" for="assetAmortization" [class.selected]="assetProcessType === 'Amortization'"
+        data-type="Amortization">
+        <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="Amortization"
+            id="assetAmortization" class="assetProcess-radio" (change)="selectAssetProcess('Amortization')" />
+        <label for="assetAmortization" class="assetProcess-label-small">
+            <i class="fas fa-calculator"></i>
+            <span>Amortization</span>
+        </label>
+    </div>
+
+    <!-- Transfer -->
+    <div class="assetProcess-card-small" for="assetTransfer" [class.selected]="assetProcessType === 'Transfer'"
+        data-type="Transfer">
+        <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="Transfer" id="assetTransfer"
+            class="assetProcess-radio" (change)="selectAssetProcess('Transfer')" />
+        <label for="assetTransfer" class="assetProcess-label-small">
+            <i class="fas fa-exchange-alt"></i>
+            <span>Transfer</span>
+        </label>
+    </div>
+
+    <!-- Disposal -->
+    <div class="assetProcess-card-small" for="assetDisposal" [class.selected]="assetProcessType === 'Disposal'"
+        data-type="Disposal">
+        <input type="radio" name="assetProcess" [(ngModel)]="assetProcessType" value="Disposal" id="assetDisposal"
+            class="assetProcess-radio" (change)="selectAssetProcess('Disposal')" />
+        <label for="assetDisposal" class="assetProcess-label-small">
+            <i class="fas fa-trash-alt"></i>
+            <span>Disposal</span>
+        </label>
+    </div>
+</div>
+<ng-container [ngSwitch]="assetProcessType">
+    <app-view-repaire-maintainance *ngSwitchCase="'RepairMaintenance'"></app-view-repaire-maintainance>
+    <app-view-amortization *ngSwitchCase="'Amortization'"></app-view-amortization>
+    <app-view-asset-transfer *ngSwitchCase="'Transfer'"></app-view-asset-transfer>
+    <app-view-asset-disposal *ngSwitchCase="'Disposal'"></app-view-asset-disposal>
+</ng-container>

@@ -1,0 +1,190 @@
+<!-- ASSET SELECTION -->
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label class="required fw-semibold fs-7 mb-1">Asset</label>
+        <div class="input-group">
+            <select class="form-select form-select-sm" [(ngModel)]="selectedAssetId">
+                <option [ngValue]="0">Select Asset</option>
+                <option *ngFor="let a of assets" [ngValue]="a.id">
+                    {{ a.name }}
+                </option>
+            </select>
+
+            <!-- Add Button -->
+            <button class="btn btn-primary btn-sm" (click)="onAddClick()">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SELECTED ASSET TABLE -->
+<div class="row">
+    <div class="col-12">
+        <div class="table-responsive" style="max-height: 550px;">
+            <table class="table table-bordered table-hover table-sm align-middle sticky-header-table">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Asset</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th style="width: 80px;">Qty</th>
+                        <th class="text-center" style="width: 60px;">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let x of selectedAsset; index as i">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ x.name }}</td>
+                        <td>{{ x.categoryName }}</td>
+                        <td>{{ x.type }}</td>
+
+                        <!-- Quantity -->
+                        <td>
+                            <input type="number" min="1" class="form-control form-control-xs"
+                                [(ngModel)]="x.quantity" />
+                        </td>
+
+                        <!-- Remove -->
+                        <td class="text-center">
+                            <button class="btn btn-danger btn-xs" (click)="removeAsset(x)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- REMARK + ACTIONS -->
+<div class="row mt-3">
+
+    <!-- Remark -->
+    <div class="col-md-9">
+        <textarea class="form-control form-control-sm" rows="2" [(ngModel)]="remarks"
+            placeholder="Enter Remark (required)" required>
+</textarea>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="col-md-3 text-end mt-2 mt-md-0">
+        <button *ngIf="existingAssets.length" class="btn btn-warning me-2" (click)="openDetails()">
+            Show Details
+        </button>
+
+        <button class="btn btn-success" (click)="submit()" [disabled]="selectedAsset.length === 0">
+            <i class="fas fa-paper-plane me-1"></i> Submit
+        </button>
+    </div>
+
+</div>
+
+
+<div *ngIf="filteredDetails.length > 0; else noData" class="table-responsive mt-3">
+    <h4>Previous Request</h4>
+    <div class="table-responsive" style="max-width:100%; overflow-x:auto; max-height: 570px;">
+        <table class="table table-bordered table-hover table-sm align-middle w-auto text-nowrap">
+            <thead class="table-light" style="position: sticky; top: 0; z-index: 2;">
+                <tr>
+                    <th>#</th>
+                    <th>Request No.</th>
+                    <th>Request Date</th>
+                    <th>Asset</th>
+                    <th class="text-center">Qty</th>
+                    <th>Type</th>
+                    <th>Warehouse</th>
+                    <th>Requester</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of filteredDetails; let i = index">
+                    <td>{{ i + 1 }}</td>
+
+                    <td>{{ item.requestNumber}}</td>
+                    <td>{{ item.requestDate | date: 'dd-MMM-yyyy' }}</td>
+                    <td>{{ item.asset }}</td>
+                    <td class="text-center">{{ item.quantity }}</td>
+                    <td>{{ item.type }}</td>
+                    <td>{{ item.warehouse }}</td>
+                    <td>{{ item.createdName }} ({{item.workdayId }})</td>
+                    <td>
+                        <span class="status-badge" [ngClass]="{
+                        'pending': item.status?.toLowerCase() === 'pending',
+                        'approved': item.status === 'Approved',
+                        'rejected': item.status === 'Rejected',
+                        'pouploded': item.status === 'POUploded'
+                        }">
+                            {{ item.status }}
+                        </span>
+                    </td>
+
+
+                    <td>
+                        {{item.approverRemarks}}
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<ng-template #noData>
+    <div class="text-center text-muted py-5">
+        No items found for this request.
+    </div>
+</ng-template>
+
+<!-- MODAL -->
+<div class="modal fade" id="existingRequestPendingData" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header p-3 bg-light">
+                <h5 class="modal-title">Pending Asset Repair Requests</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm">
+
+                        <thead class="table-secondary">
+                            <tr>
+                                <th>#</th>
+                                <th>Request No</th>
+                                <th>Date</th>
+                                <th>Asset</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr *ngFor="let r of existingAssets; index as i">
+                                <td>{{ i + 1 }}</td>
+                                <td>{{ r.requestNumber }}</td>
+                                <td>{{ r.requestDate | date:'dd-MMM-yyyy HH:mm' }}</td>
+                                <td>{{ r.asset }}</td>
+                                <td>{{ r.category }}</td>
+                                <td>{{ r.type || '-' }}</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

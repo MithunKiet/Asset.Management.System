@@ -1,0 +1,539 @@
+<div class="row">
+    <!-- begin::Col -->
+    <div class="col-xl-12">
+        <div class="card card-xl-stretch mb-xl-8">
+            <!-- begin::Header -->
+            <div class="card-header border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder fs-5 mb-1">Asset Inventory(Logistics)</span>
+                </h3>
+
+                <div
+                    class="card-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 bg-light rounded-top">
+                    <!-- Show Disposed Toggle -->
+                    <div class="form-check form-switch form-check-custom form-check-solid">
+                        <input class="form-check-input" type="checkbox" id="chkDisposed" [(ngModel)]="isDisposedOnly"
+                            (change)="onDisposedToggle()">
+                        <label class="form-check-label fw-semibold text-muted small" for="chkDisposed">
+                            Show Disposed Assets
+                        </label>
+                    </div>
+                    <!-- Show End of Life Toggle -->
+                    <div class="form-check form-switch form-check-custom form-check-solid">
+                        <input class="form-check-input" type="checkbox" id="chkEndOfLife" [(ngModel)]="isEndOfLifeOnly"
+                            (change)="onEndOfLifeToggle()">
+                        <label class="form-check-label fw-semibold text-muted small" for="chkEndOfLife">
+                            End of Life Assets
+                        </label>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="btn-group">
+                        <a class="btn btn-xs btn-light-primary" (click)="openCreateAsset()">
+                            <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                            Add Asset
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadAssetInventoryTemplate()">
+                            <i class="bi bi-box-arrow-down text-info fs-7"></i>
+                            Template
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="openImport()">
+                            <i class="bi bi-upload text-info fs-7"></i>
+                            Import
+                        </a>
+                        <a class="btn btn-xs btn-light-primary" (click)="downloadAssetInventoryExcel()">
+                            <i class="bi bi-download text-info fs-7"></i>
+                            Export
+                        </a>
+
+                        <a class="btn btn-xs btn-light-danger" (click)="clearAllFilters()">
+                            <i class="bi bi-filter text-info fs-7"></i>
+                            Clear Filters
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="p-1" style="height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1 1 0%">
+                    <ag-grid-angular class="ag-theme-balham" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                        [theme]="theme" [rowModelType]="'infinite'" [pagination]="true"
+                        [paginationPageSize]="gridOptions.paginationPageSize"
+                        [paginationPageSizeSelector]="gridOptions.paginationPageSizeSelector"
+                        [cacheBlockSize]="gridOptions.cacheBlockSize" [maxBlocksInCache]="gridOptions.maxBlocksInCache"
+                        (gridReady)="onGridReady($event)" style="width: 100%; height: 700px" [rowHeight]="rowHeight"
+                        [style.height]="gridHeight">
+                    </ag-grid-angular>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end::Col -->
+</div>
+<ng-template #ownershipTooltip>
+    <div>Admin → will create <strong>HIL</strong> assets only</div>
+    <div>BLM → will create <strong>Non-HIL</strong> and <strong>CFA</strong> assets only</div>
+</ng-template>
+
+<!-- Add Asset Modal -->
+<app-modal #modalNewAssetInventory [modalConfig]="createAssetModalConfig">
+    <div class="row mb-4 p-1 border rounded bg-light shadow-sm small-rbtn">
+        <!-- Ownership Section -->
+        <div class="col-md-6 text-center border-end">
+            <h6 class="mb-2 required fw-semibold fs-6">
+                Ownership Type
+                <i class="bi bi-info-circle text-primary ms-1" placement="right" [ngbTooltip]="ownershipTooltip">
+                </i>
+            </h6>
+
+            <div class="d-flex justify-content-center">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input small-radio" type="radio" [(ngModel)]="ownerShip"
+                        [value]="ownership.HIL" id="ownershipHIL" name="ownerShip"
+                        (change)="onOwnershipChange(ownership.HIL)" [disabled]="userRole != 'Admin'" />
+                    <label for="ownershipHIL" class="form-check-label fw-semibold">HIL</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input small-radio" type="radio" [(ngModel)]="ownerShip"
+                        [value]="ownership.NONHIL" id="ownershipNONHIL" name="ownerShip"
+                        (change)="onOwnershipChange(ownership.NONHIL)" />
+                    <label for="ownershipNONHIL" class="form-check-label fw-semibold">NON-HIL</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input small-radio" type="radio" [(ngModel)]="ownerShip"
+                        [value]="ownership.CFA" id="ownershipCFA" name="ownerShip"
+                        (change)="onOwnershipChange(ownership.CFA)" [disabled]="userRole === 'Admin'" />
+                    <label for="ownershipCFA" class="form-check-label fw-semibold">CFA</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acquisition Section -->
+        <div class="col-md-6 text-center">
+            <h6 class="mb-2 required fw-semibold fs-6">Acquisition Type</h6>
+            <div class="d-flex justify-content-center">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input small-radio" type="radio" [(ngModel)]="selectedType"
+                        [value]="acquisitionType.Asset" id="acquisitionAsset" name="acquisitionType" />
+                    <label for="acquisitionAsset" class="form-check-label fw-semibold">Asset</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input small-radio" type="radio" [(ngModel)]="selectedType"
+                        [value]="acquisitionType.Rent" id="acquisitionRent" name="acquisitionType" />
+                    <label for="acquisitionRent" class="form-check-label fw-semibold">Rent</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="row">
+
+        <!-- Region Selection -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="assetId" class="required fw-semibold fs-6 mb-2">Region</label>
+                <div class="input-group">
+                    <select id="assetId" class="form-select form-select-sm"
+                        [(ngModel)]="assetInventoryFormData.regionId" [ngModelOptions]="{standalone: true}"
+                        (change)="onRegionChange($event)" [disabled]="userRole != 'Admin'">
+                        <option value="0">Select Region</option>
+                        <option *ngFor="let region of regions" [value]="region.id">
+                            {{ region.name }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <!-- Warehouse Selection -->
+
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="warehouseId" class="required fw-semibold fs-6 mb-2">Warehouse</label>
+                <div class="input-group">
+                    <select id="warehouseId" class="form-select form-select-sm"
+                        [(ngModel)]="assetInventoryFormData.warehouseId" [disabled]="userRole != 'Admin'">
+                        <option value="0">Select Warehouse</option>
+                        <option *ngFor="let warehouse of warehouses" [value]="warehouse.id">
+                            {{ warehouse.name }} - ({{ warehouse.fixSpace }})
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <!-- Vendor Code (CFA) -->
+        <div class="col-md-3 col-sm-12" *ngIf="userRole != 'Admin'">
+            <div class="fv-row mb-4">
+                <label for="vendorId" class="required fw-semibold fs-6 mb-2">CFA</label>
+                <select id="vendorId" class="form-select form-select-sm" [(ngModel)]="assetInventoryFormData.vendorId"
+                    [disabled]="ownerShip !== ownership.CFA">
+                    <option value="0">Select Vendor</option>
+                    <option *ngFor="let vendor of vendors" [value]="vendor.id">
+                        {{ vendor.name }} - [{{ vendor.sapCode }}]
+                    </option>
+                </select>
+            </div>
+        </div>
+
+
+        <!-- Asset Selection -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="assetId" class="required fw-semibold fs-6 mb-2">Asset</label>
+
+                <select id="assetId" class="form-select form-select-sm" [(ngModel)]="assetInventoryFormData.assetId"
+                    [ngModelOptions]="{standalone: true}" (change)="onAssetChange($event)">
+                    <option value="0">Select Asset</option>
+                    <option *ngFor="let asset of assets" [value]="asset.id">
+                        {{ asset.name }}
+                    </option>
+                </select>
+                <a class="btn btn-sm btn-light-primary" (click)="openNewAsset()" hidden="true">
+                    <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- IT Asset Code -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="itAssetCode" class="fw-semibold fs-6 mb-2">{{ OwnerShipDisplay[ownerShip] }} Asset
+                    Code</label>
+                <input type="text" id="itAssetCode" class="form-control form-control-sm"
+                    [(ngModel)]="assetInventoryFormData.departmentAssetCode" name="itAssetCode"
+                    placeholder="{{ OwnerShipDisplay[ownerShip] }} Asset Code" required minlength="4"
+                    [disabled]="isDisabled()" />
+
+            </div>
+        </div>
+        <!-- Brand Selection -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="brandId" class="required fw-semibold fs-6 mb-2">Brand</label>
+
+                <select id="brandId" class="form-control form-control-sm" [(ngModel)]="assetInventoryFormData.brandId"
+                    [ngModelOptions]="{standalone: true}" (change)="onBrandChange($event)">
+                    <option value="0">Select Brand</option>
+                    <option *ngFor="let brand of brands" [value]="brand.brandId">
+                        {{ brand.brandName }}
+                    </option>
+                </select>
+                <a class="btn btn-sm btn-light-primary" (click)="openNewBrand()" hidden="true">
+                    <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                </a>
+
+            </div>
+        </div>
+        <!-- Model Selection -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="modelId" class="required fw-semibold fs-6 mb-2">Model</label>
+
+                <select id="modelId" class="form-select form-select-sm" [(ngModel)]="assetInventoryFormData.modelId"
+                    [ngModelOptions]="{standalone: true}">
+                    <option value="0">Select Model</option>
+                    <option *ngFor="let model of models" [value]="model.id">
+                        {{ model.model }}
+                    </option>
+                </select>
+                <a class="btn btn-sm btn-sm btn-light-primary" (click)="openNewModel()" hidden="true">
+                    <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                </a>
+
+            </div>
+        </div>
+        <!-- Based on Radio Button -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label class="fw-semibold fs-6 mb-2">Asset Tracking Type</label>
+
+                <div class="d-flex align-items-center gap-3  rbtn-border ">
+                    <!-- Serial No radio -->
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input small-radio" name="BasedOn"
+                            [(ngModel)]="assetInventoryFormData.IsSerialized" [value]="true" id="entrySerial"
+                            (change)="onBasedOnChange()">
+                        <label class="form-check-label fw-semibold" for="entrySerial">Serial No.</label>
+                    </div>
+
+                    <!-- Quantity radio -->
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input small-radio" name="BasedOn"
+                            [(ngModel)]="assetInventoryFormData.IsSerialized" [value]="false" id="entryQuantity"
+                            (change)="onBasedOnChange()">
+                        <label class="form-check-label fw-semibold" for="entryQuantity">Quantity</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Serial Number -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="serialNumber" class="fw-semibold fs-6 mb-2">Serial No</label>
+                <input type="text" id="serialNumber" class="form-control form-control-sm text-uppercase"
+                    [(ngModel)]="assetInventoryFormData.serialNumber" name="serialNumber" placeholder="Enter Serial No"
+                    required minlength="4" [disabled]="assetInventoryFormData.IsSerialized === false" />
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="serialNumber" class="fw-semibold fs-6 mb-2">Quantity</label>
+                <input type="number" id="Quantity" class="form-control form-control-sm text-end"
+                    [(ngModel)]="assetInventoryFormData.quantity" name="Warranty" placeholder="Enter Quantity" min="1"
+                    [disabled]="assetInventoryFormData.IsSerialized === true" />
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Purchase Date -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="serialNumber" class="required fw-semibold fs-6 mb-2">Purchase Date</label>
+
+                <div class="input-group">
+                    <mat-form-field appearance="outline">
+                        <input matInput [matDatepicker]="picker" disabled="true" [(ngModel)]="selectedDate">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker disabled="false"></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Of life Date -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="endOflifeDate" class="fw-semibold fs-6 mb-2">End Of Life Date</label>
+                <div class="input-group">
+                    <mat-form-field appearance="outline">
+                        <input matInput [matDatepicker]="endOflifeDate" disabled="true"
+                            [(ngModel)]="selectedEndOfLifeDate">
+                        <mat-datepicker-toggle matIconSuffix [for]="endOflifeDate"></mat-datepicker-toggle>
+                        <mat-datepicker #endOflifeDate disabled="false"></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <!-- Original Value -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="originalValue" class="required fw-semibold fs-6 mb-2">Original Value</label>
+                <input type="number" id="originalValue" class="form-control form-control-sm text-end"
+                    [(ngModel)]="assetInventoryFormData.originalValue" name="originalValue"
+                    placeholder="Enter Original Value" />
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="originalValue" class="required fw-semibold fs-6 mb-2">Warranty (In Month)</label>
+                <input type="number" id="Warranty" class="form-control form-control-sm text-end"
+                    [(ngModel)]="assetInventoryFormData.warranty" name="Warranty" placeholder="Enter Warranty" />
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-12" *ngIf="userRole === 'Admin'">
+            <div class="fv-row mb-4">
+                <label for="sapCode" class="fw-semibold fs-6 mb-2">SAP Code</label>
+                <input type="text" id="sapCode" class="form-control form-control-sm text-uppercase"
+                    [(ngModel)]="assetInventoryFormData.sapCode" name="sapCode" placeholder="Enter SAP Code" required
+                    minlength="4" />
+            </div>
+        </div>
+
+
+
+        <!-- Location Selection -->
+        <div class="col-md-3 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="locationId" class="required fw-semibold fs-6 mb-2">Location</label>
+
+                <select id="locationId" class="form-select form-select-sm"
+                    [(ngModel)]="assetInventoryFormData.locationId" [ngModelOptions]="{standalone: true}">
+                    <option value="0">Select Location</option>
+                    <option *ngFor="let locations of locations" [value]="locations.id">
+                        {{ locations.name }}
+                    </option>
+                </select>
+                <a class="btn btn-sm btn-light-primary" (click)="openNewLocationModel()" hidden="true">
+                    <app-keenicon name="plus" class="fs-7"></app-keenicon>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- OAS Code -->
+        <div class="col-md-3 col-sm-12" *ngIf="userRole === 'Admin'">
+            <div class="fv-row mb-4">
+                <label for="oasCode" class="fw-semibold fs-6 mb-2">OAS Code</label>
+                <i class="bi bi-info-circle text-primary ms-1" placement="right" ngbTooltip="Tooltip on top"
+                    ngbTooltip="Enter only numbers. The prefix 'HIL-H-' is automatically added. Format: HIL-H-XXXX-XXXXX">
+                </i>
+                <input type="text" mask="0000-00000000" [prefix]="'HIL-H-'" id="oasCode"
+                    class="form-control form-control-sm text-uppercase" [(ngModel)]="oasCodeValue"
+                    (ngModelChange)="updateOasCode($event)" name="oasCode" placeholder="Enter OAS Code" required
+                    minlength="10" maxlength="20" />
+                <span *ngIf="!oasCodeValid" class="text-danger">Format: HIL-H-XXXX-XXXXX</span>
+            </div>
+
+        </div>
+        <!-- OAS File -->
+        <div class="col-md-3 col-sm-12" *ngIf="userRole === 'Admin'">
+            <div class="fv-row mb-4">
+                <label for="oasFile" class="fw-semibold fs-6 mb-2">OAS File</label>
+                <input type="file" #fileOas class="form-control form-control-sm" id="oasFile" name="oasFile" />
+            </div>
+        </div>
+
+        <!-- Department Selection -->
+        <div class="col-md-3 col-sm-12" *ngIf="isConditionDropdownVisible">
+            <div class="fv-row mb-4">
+                <label for="departmentId" class="required fw-semibold fs-6 mb-2">Condition</label>
+                <select id="departmentId" class="form-select form-select-sm"
+                    [(ngModel)]="assetInventoryFormData.conditionId" [ngModelOptions]="{standalone: true}">
+                    <option value="0">Asset Status</option>
+                    <option *ngFor="let condition of conditionObj" [value]="condition.id">
+                        {{ condition.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Remarks -->
+        <div class="col-md-6 col-sm-12">
+            <div class="fv-row mb-4">
+                <label for="remarks" class="fw-semibold fs-6 mb-2">Remarks</label>
+                <textarea id="remarks" class="form-control form-control-sm"
+                    [(ngModel)]="assetInventoryFormData.remarks"></textarea>
+            </div>
+        </div>
+        <!-- 🔹 Under AMC Checkbox -->
+        <div class="col-md-3 col-sm-12 mt-10">
+            <div class="fv-row">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="isAmc"
+                        [(ngModel)]="assetInventoryFormData.isAMC" [ngModelOptions]="{ standalone: true }" />
+                    <label class="form-check-label fw-semibold" for="isAmc">Under AMC</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</app-modal>
+
+
+<app-modal #modalImportInventory [modalConfig]="importInventoryModalConfig">
+    <div class="row">
+        <div class="col-12">
+            <div class="fv-row mb-3 form-check form-check-custom form-check-success form-switch form-switch-xs">
+                <input type="checkbox" class="form-check-input" id="flexSwitchCheckDefault"
+                    [checked]="updateSapAdminCode" (change)="onCheckboxChange($event)">
+                <label class="form-check-label fw-bold text-gray-600" for="flexSwitchCheckDefault">Update SAP/Admin
+                    Asset Code only</label>
+            </div>
+
+        </div>
+        <div class="col mb-3">
+            <div class="fv-row">
+                <input type="file" class="form-control form-control-sm" #fileImport id="fileImport" name="fileImport"
+                    (change)="onFileSelected($event)" />
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a *ngIf="showInvalidMastserBtn" class="btn btn-xs btn-danger" (click)="showInvalidMaster()">
+                Show Invalid Master
+            </a>
+            <a class="btn btn-xs btn-primary" (click)="validateFile()">
+                Validate File
+            </a>
+        </div>
+    </div>
+    <!-- </form> -->
+</app-modal>
+
+
+
+
+
+<app-modal #modalInvalidMaster [modalConfig]="invalidMasterModalConfig">
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">S.No</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let invalid of invalidMasterList; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ invalid.type }}</td>
+                        <td>{{ invalid.value }}</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- </form> -->
+</app-modal>
+
+
+
+<app-modal #modalAssetHistory [modalConfig]="assetHistoryModalConfig">
+    <div class="row">
+        <div class="row">
+            <div class="card-body pt-5">
+                <!-- begin::Timeline-->
+                <div class="timeline-label">
+                    <!-- begin::Item-->
+                    <div *ngFor="let asset of userAssetTransactionHistory" class="timeline-item">
+                        <!-- begin::Label-->
+                        <div class="timeline-label fw-bolder text-gray-800 fs-6">{{asset.transactionType}}</div>
+                        <!-- end::Label-->
+                        <!-- begin::Badge-->
+                        <div class="timeline-badge">
+                            <i class="fa fa-genderless fs-1" [ngClass]="{
+                                'text-success': asset.transactionTypeId === 1,
+                                'text-warning': asset.transactionTypeId !== 1
+                            }"></i>
+
+                        </div>
+                        <!-- end::Badge-->
+                        <!-- begin::Text-->
+                        <div class="fw-normal timeline-content text-muted ps-3">
+                            {{ asset.userName }},
+                            {{ asset.transactionTimestamp | date: 'dd-MM-yyyy' }}
+                            {{ asset.transactionTypeId == 2 ? '[' + asset.returnCondition + ']' : '' }}
+                        </div>
+
+                        <!-- end::Text-->
+                    </div>
+                    <!-- end::Item-->
+
+
+                </div>
+                <!-- end::Timeline-->
+            </div>
+            <div *ngIf="userAssetTransactionHistory.length === 0" class="alert alert-info mb-0">
+                <i class="fas fa-info-circle me-2"></i> No history found for this asset.
+            </div>
+        </div>
+    </div>
+</app-modal>
